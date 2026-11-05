@@ -1,11 +1,11 @@
 import type { Inline, Message, Sender } from "@/data/conversation";
 import { getPosition, type Position } from "@/lib/chat";
 import { Bubble } from "./Bubble";
-import { ProjectStack } from "./ProjectStack";
 import { CardBubble } from "./CardBubble";
 import { Suspense } from "react";
 import { PresenceLoader } from "./PresenceLoader";
 import { ChatList, ChatItem } from "./ChatList";
+import { ProjectLinks } from "./ProjectLinks";
 
 type ConversationProps = {
   messages: Message[];
@@ -46,7 +46,11 @@ function MessageContent({
         </Bubble>
       );
     case "projects":
-      return <ProjectStack projects={message.projects} />;
+      return (
+        <Bubble from="elijah" tail={tail}>
+          <ProjectLinks projects={message.projects} />
+        </Bubble>
+      );
     case "card":
       return <CardBubble message={message} tail={tail} />;
     case "presence":
