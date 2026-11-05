@@ -48,7 +48,7 @@ export function Spotify({ spotify, tail }: SpotifyProps) {
             transition={{ duration: 0.18 }}
             className="flex flex-col gap-px px-4 pt-2.5 pb-3"
           >
-            <span className="font-semibold">{spotify.song}</span>
+            <span className="font-medium">{spotify.song}</span>
             {spotify.artist !== null && (
               <span className="text-sm text-gray-11">{spotify.artist}</span>
             )}

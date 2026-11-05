@@ -31,10 +31,10 @@ export async function ProjectDetails({
       )}
 
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-gray-12">
+        <h1 className="text-[26px] leading-tight font-medium tracking-[-0.02em] text-gray-12">
           {project.title}
         </h1>
-        <p className="text-gray-11">{project.summary}</p>
+        <p className="text-gray-11 tracking-normal">{project.summary}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           <span className="text-gray-9">{project.year}</span>
           {project.url !== undefined && (

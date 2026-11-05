@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { PresenceLoader } from "./PresenceLoader";
 import { ChatList, ChatItem } from "./ChatList";
 import { ProjectLinks } from "./ProjectLinks";
+import { TextLink } from "../TextLink";
 
 type ConversationProps = {
   messages: Message[];
@@ -79,15 +80,13 @@ function InlineText({ text, from }: { text: string | Inline[]; from: Sender }) {
     typeof part === "string" ? (
       part
     ) : (
-      <a
+      <TextLink
         key={i}
         href={part.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${from === "elijah" ? "text-bubble-blue" : "text-white"} underline underline-offset-2 `}
+        className={`${from === "elijah" ? "text-bubble-blue" : "text-white"} underline underline-offset-2`}
       >
         {part.label}
-      </a>
+      </TextLink>
     ),
   );
 }

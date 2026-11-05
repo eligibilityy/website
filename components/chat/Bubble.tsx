@@ -32,7 +32,7 @@ export function Bubble({
 
   return (
     <div
-      className={`relative rounded-[18px] text-base ${shape} ${color} ${tailClass}`}
+      className={`relative rounded-[18px] text-base tracking-normal ${shape} ${color} ${tailClass}`}
     >
       {children}
     </div>
