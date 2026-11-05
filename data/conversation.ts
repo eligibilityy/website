@@ -6,7 +6,7 @@ export type Sender = "elijah" | "visitor";
 
 export type Inline = string | { label: string; href: string };
 
-import { projects, type NonEmpty, type Project } from "./projects";
+import { projects, type Project } from "@/content/projects";
 
 export type CardItem = {
   title: string;
@@ -16,7 +16,7 @@ export type CardItem = {
 
 export type Message =
   | { kind: "text"; from: Sender; text: string | Inline[] }
-  | { kind: "projects"; from: "elijah"; projects: NonEmpty<Project> }
+  | { kind: "projects"; from: "elijah"; projects: Project[] }
   | { kind: "card"; from: "elijah"; title: string; items: CardItem[] }
   | { kind: "presence"; from: "elijah"; discordID: Types.Snowflake };
 

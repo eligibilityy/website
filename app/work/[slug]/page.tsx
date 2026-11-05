@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BackLink } from "@/components/project/BackLink";
-import { getProject, projects } from "@/data/projects";
+import { getProject, projects } from "@/content/projects";
 import { Suspense } from "react";
 import {
   ProjectDetails,

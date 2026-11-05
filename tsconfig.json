@@ -22,6 +22,9 @@
       "@/*": ["./*"]
     }
   },
+  "mdx": {
+    "plugins": [["remark-frontmatter", ["yaml"]], "remark-mdx-frontmatter"]
+  },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
