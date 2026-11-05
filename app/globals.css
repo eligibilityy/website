@@ -36,7 +36,10 @@
 
   --color-green-9: var(--green-9);
 
-  --font-sans: var(--font-inter);
+  --font-sans:
+    var(--font-helvetica), Helvetica, Arial, var(--font-baybayin), sans-serif;
+  --font-mono: var(--font-iosevka), ui-monospace, monospace;
+
   --text-body: 0.9375rem;
   --text-body--line-height: 1.65;
 
@@ -130,8 +133,4 @@
     );
     backdrop-filter: blur(20px) saturate(180%);
   }
-}
-
-body {
-  font-feature-settings: "cv11", "ss01";
 }
