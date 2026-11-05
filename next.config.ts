@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "i.scdn.co", pathname: "/image/**" },
     ],
