@@ -1,38 +1,24 @@
 import type { MDXContent } from "mdx/types";
-import type { StaticImageData } from "next/image";
+import type { Collection, Entry, EntryFile } from "@/content/types";
 
-import * as baypy from "./baypy.mdx";
-import * as crouie from "./crouie.mdx";
-import * as jukebox from "./jukebox.mdx";
-import * as wingspan from "./wingspan.mdx";
+import * as baypy from "./baypy/index.mdx";
+import * as crouie from "./crouie/index.mdx";
+import * as jukebox from "./jukebox/index.mdx";
+import * as wingspan from "./wingspan/index.mdx";
 
-export type Frontmatter = {
-  title: string;
-  summary: string;
-  year: number;
-  url?: string;
-  repo?: string;
-};
+export type { Frontmatter } from "@/content/types";
+export type Project = Entry;
 
-type ProjectFile = {
-  default: MDXContent;
-  frontmatter: Frontmatter;
-  cover?: StaticImageData;
-};
-
-const files: Record<string, ProjectFile> = {
+const files: Record<string, EntryFile> = {
   baypy,
   wingspan,
   crouie,
   jukebox,
 };
 
-export type Project = Frontmatter & { slug: string; cover?: StaticImageData };
-
 export const projects: Project[] = Object.entries(files).map(([slug, file]) => {
-  // TypeScript can't read .mdx files, so check what the types only promise.
   if (!file.frontmatter?.title || !file.frontmatter.summary) {
-    throw new Error(`${slug}.mdx needs a title and summary`);
+    throw new Error(`${slug}/index.mdx needs a title and summary`);
   }
   return { ...file.frontmatter, slug, cover: file.cover };
 });
@@ -42,6 +28,7 @@ export function getProject(slug: string) {
 }
 
 export function getNextProject(slug: string) {
+  if (projects.length < 2) return undefined;
   const index = projects.findIndex((project) => project.slug === slug);
   return projects[(index + 1) % projects.length];
 }
@@ -50,3 +37,12 @@ export const projectContent: Record<string, MDXContent | undefined> =
   Object.fromEntries(
     Object.entries(files).map(([slug, file]) => [slug, file.default]),
   );
+
+export const collection: Collection = {
+  entries: projects,
+  content: projectContent,
+  basePath: "/work",
+  nextLabel: "Next project",
+  getEntry: getProject,
+  getNextEntry: getNextProject,
+};

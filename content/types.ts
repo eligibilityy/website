@@ -1,0 +1,31 @@
+import type { MDXContent } from "mdx/types";
+import type { StaticImageData } from "next/image";
+
+export type Frontmatter = {
+  title: string;
+  summary: string;
+  year: number;
+  url?: string;
+  repo?: string;
+  tags?: string[];
+};
+
+export type Entry = Frontmatter & {
+  slug: string;
+  cover?: StaticImageData;
+};
+
+export type EntryFile = {
+  default: MDXContent;
+  frontmatter: Frontmatter;
+  cover?: StaticImageData;
+};
+
+export type Collection = {
+  entries: Entry[];
+  content: Record<string, MDXContent | undefined>;
+  basePath: "/work" | "/writing";
+  nextLabel: string;
+  getEntry(slug: string): Entry | undefined;
+  getNextEntry(slug: string): Entry | undefined;
+};
