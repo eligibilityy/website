@@ -10,7 +10,7 @@ const components: MDXComponents = {
     />
   ),
   h3: (props) => <h3 {...props} className="mt-4 font-medium text-gray-12" />,
-  p: (props) => <p {...props} className="text-gray-11 tracking-normal" />,
+  p: (props) => <p {...props} className="tracking-normal" />,
   code: (props) => (
     <code
       {...props}
