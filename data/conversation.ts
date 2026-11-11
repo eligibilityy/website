@@ -48,6 +48,19 @@ export const conversation: Message[] = [
   {
     kind: "text",
     from: "visitor",
+    text: "Have you written about anything?",
+  },
+  {
+    kind: "text",
+    from: "elijah",
+    text: [
+      "I wrote about graphs and trees from my Discrete Math class, using my Last.fm history as the demo: ",
+      { label: "Graphs & Trees", href: "/writing/graphs-and-trees" },
+    ],
+  },
+  {
+    kind: "text",
+    from: "visitor",
     text: "Have you participated in anything?",
   },
   {
