@@ -6,25 +6,9 @@ import { discordID } from "@/util/constants";
 import localFont from "next/font/local";
 import { Iosevka_Charon_Mono, Noto_Sans_Tagalog } from "next/font/google";
 
-const helvetica = localFont({
-  src: [
-    {
-      path: "./fonts/helvetica/HelveticaNeue-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "./fonts/helvetica/HelveticaNeue-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/helvetica/HelveticaNeue.woff2",
-      weight: "400",
-      style: "normal",
-    },
-  ],
-  variable: "--font-helvetica",
+const intern = localFont({
+  src: "./fonts/intern/Intern.woff2",
+  variable: "--font-intern",
 });
 
 const iosevka = Iosevka_Charon_Mono({
@@ -50,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${helvetica.variable} ${iosevka.variable} ${baybayin.variable} h-full antialiased`}
+      className={`${intern.variable} ${iosevka.variable} ${baybayin.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground text-body min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />

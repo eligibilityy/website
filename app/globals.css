@@ -37,7 +37,7 @@
   --color-green-9: var(--green-9);
 
   --font-sans:
-    var(--font-helvetica), Helvetica, Arial, var(--font-baybayin), sans-serif;
+    var(--font-intern), Helvetica, Arial, var(--font-baybayin), sans-serif;
   --font-mono: var(--font-iosevka), ui-monospace, monospace;
 
   --text-body: 0.9375rem;
