@@ -11,7 +11,6 @@ export type Project = Entry;
 
 const files: Record<string, EntryFile> = {
   baypy,
-  wingspan,
   crouie,
   jukebox,
 };
