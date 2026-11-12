@@ -9,11 +9,11 @@ export const statusDot: Record<Types.DiscordStatus, string> = {
 
 export function describePresence(presence: Types.Presence): string {
   if (presence.spotify !== null) {
-    // const { song, artist } = presence.spotify;
-    return "I'm listening to this rn:";
-    // return artist !== null
-    //   ? `I'm listening to ${song} by ${artist}`
-    //   : `I'm listening to ${song}`;
+    const { song, artist } = presence.spotify;
+    // Lanyard joins multiple artists with "; ".
+    return artist !== null
+      ? `Listening to ${song} by ${artist.replaceAll("; ", ", ")}`
+      : `Listening to ${song}`;
   }
 
   const playing = presence.activities.find((a) => a.type === 0);
