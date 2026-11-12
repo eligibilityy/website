@@ -4,7 +4,6 @@ import type { Collection, Entry, EntryFile } from "@/content/types";
 import * as baypy from "./baypy/index.mdx";
 import * as crouie from "./crouie/index.mdx";
 import * as jukebox from "./jukebox/index.mdx";
-import * as wingspan from "./wingspan/index.mdx";
 
 export type { Frontmatter } from "@/content/types";
 export type Project = Entry;
