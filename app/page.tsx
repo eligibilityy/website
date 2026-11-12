@@ -16,9 +16,7 @@ const links = [
 
 export default function Home() {
   return (
-    <div className="dark flex flex-col gap-12 text-sm leading-relaxed text-gray-11">
-      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-gray-1" />
-
+    <>
       <header className="flex flex-col gap-3">
         <h1 className="font-medium text-gray-12">Elijah Panique</h1>
         <p>
@@ -61,6 +59,6 @@ export default function Home() {
           </a>
         ))}
       </nav>
-    </div>
+    </>
   );
 }

@@ -23,7 +23,7 @@ export function BackLink() {
   }
 
   return (
-    <Link href="/" onClick={handleClick} className="text-sm text-bubble-blue">
+    <Link href="/" onClick={handleClick} className="self-start transition-colors duration-150 ease-out hover:text-gray-12">
       ‹ Back
     </Link>
   );
