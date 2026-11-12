@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LanyardKeepAlive } from "@/components/chat/LanyardKeepAlive";
+import { LanyardKeepAlive } from "@/components/presence/LanyardKeepAlive";
 import { discordID } from "@/util/constants";
 
 import localFont from "next/font/local";
