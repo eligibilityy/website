@@ -30,9 +30,14 @@ export function EntryList({ collection }: { collection: Collection }) {
                 <span className="h-7 w-10 shrink-0 rounded-[5px] border border-gray-4 bg-gray-2" />
               )
             )}
-            <span>{entry.title}</span>
+            <div className="flex flex-col max-w-md">
+              <span>{entry.title}</span>
+              <span className="text-gray-11 text-sm truncate">
+                {entry.summary}
+              </span>
+            </div>
             {entry.year !== undefined && (
-              <span className="ml-auto text-gray-9 tabular-nums">
+              <span className="ml-auto text-xs text-gray-9 tabular-nums">
                 {entry.year}
               </span>
             )}
