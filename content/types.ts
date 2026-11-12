@@ -4,7 +4,7 @@ import type { StaticImageData } from "next/image";
 export type Frontmatter = {
   title: string;
   summary: string;
-  year: number;
+  year?: number;
   url?: string;
   repo?: string;
   tags?: string[];
