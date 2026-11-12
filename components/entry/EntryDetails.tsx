@@ -30,16 +30,16 @@ export async function EntryDetails({
           preload
           quality={90}
           sizes="(min-width: 768px) 640px, 100vw"
-          className="h-auto w-full rounded-[18px] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_24px_rgb(0_0_0/0.08)]"
+          className="h-auto w-full rounded-lg"
         />
       )}
 
       <header className="flex flex-col gap-1.5">
-        <h1 className="text-[26px] leading-tight font-medium tracking-[-0.02em] text-gray-12">
+        <h1 className="font-medium text-gray-12">
           {entry.title}
         </h1>
-        <p className="text-gray-11 tracking-normal">{entry.summary}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+        <p>{entry.summary}</p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="text-gray-9">{entry.year}</span>
           {entry.url !== undefined && (
             <ExternalLink href={entry.url}>Visit site</ExternalLink>
@@ -49,7 +49,7 @@ export async function EntryDetails({
           )}
         </div>
         {entry.tags !== undefined && entry.tags.length > 0 && (
-          <p className="text-sm text-gray-9">{entry.tags.join(" · ")}</p>
+          <p className="text-gray-9">{entry.tags.join(" · ")}</p>
         )}
       </header>
 
@@ -58,25 +58,26 @@ export async function EntryDetails({
       </div>
 
       {next !== undefined && (
-        <Link
-          href={`${collection.basePath}/${next.slug}`}
-          className="mt-4 flex items-center gap-3.5 rounded-[18px] border border-gray-4 bg-gray-2 p-3 transition-colors duration-150 ease-out hover:bg-gray-3"
-        >
-          {next.cover !== undefined && (
-            <Image
-              src={next.cover}
-              alt=""
-              placeholder="blur"
-              sizes="72px"
-              className="aspect-4/3 w-18 shrink-0 rounded-[10px] object-cover"
-            />
-          )}
-          <span className="flex flex-col">
-            <span className="text-xs text-gray-9">{collection.nextLabel}</span>
-            <span className="font-medium text-gray-12">{next.title}</span>
-          </span>
-          <ChevronRightIcon className="ml-auto size-4 text-gray-9" />
-        </Link>
+        <div className="mt-4 border-t border-gray-4">
+          <Link
+            href={`${collection.basePath}/${next.slug}`}
+            className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-12 transition-colors duration-150 ease-out hover:bg-gray-3"
+          >
+            {next.cover !== undefined && (
+              <Image
+                src={next.cover}
+                alt=""
+                sizes="40px"
+                className="h-7 w-10 shrink-0 rounded-[5px] object-cover"
+              />
+            )}
+            <span>{next.title}</span>
+            <span className="ml-auto flex items-center gap-1 text-gray-9">
+              {collection.nextLabel}
+              <ChevronRightIcon className="size-4" />
+            </span>
+          </Link>
+        </div>
       )}
     </div>
   );
@@ -85,8 +86,8 @@ export async function EntryDetails({
 export function EntrySkeleton() {
   return (
     <div className="flex flex-col gap-7" aria-hidden="true">
-      <div className="aspect-4/3 w-full animate-pulse rounded-[18px] bg-gray-3 motion-reduce:animate-none" />
-      <div className="h-6 w-40 animate-pulse rounded-md bg-gray-3 motion-reduce:animate-none" />
+      <div className="aspect-4/3 w-full animate-pulse rounded-lg bg-gray-3 motion-reduce:animate-none" />
+      <div className="h-4 w-40 animate-pulse rounded-md bg-gray-3 motion-reduce:animate-none" />
       <div className="h-4 w-64 animate-pulse rounded-md bg-gray-3 motion-reduce:animate-none" />
     </div>
   );
@@ -104,7 +105,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 text-bubble-blue"
+      className="inline-flex items-center gap-0.5 transition-colors duration-150 ease-out hover:text-gray-12"
     >
       {children}
       <ArrowUpRightIcon className="size-3.5" />

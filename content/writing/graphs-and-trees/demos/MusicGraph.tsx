@@ -51,7 +51,7 @@ export function MusicGraph() {
 
 function EmptyGraph() {
   return (
-    <div className="rounded-[18px] border border-dashed border-gray-6 bg-gray-2 p-6 text-sm text-gray-11">
+    <div className="rounded-lg border border-dashed border-gray-6 bg-gray-2 p-6 text-sm text-gray-11">
       No listening data yet. Run{" "}
       <code className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.95em] text-gray-12">
         bun scripts/fetch-lastfm-snapshot.mjs
@@ -396,7 +396,7 @@ function Graph({
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-[18px] border border-gray-4 bg-gray-2 p-4">
+    <div className="flex flex-col gap-4 rounded-lg border border-gray-4 bg-gray-2 p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ToggleGroup
           aria-label="Graph view"
@@ -416,14 +416,14 @@ function Graph({
           <Toggle
             value="graph"
             aria-label="Taste graph"
-            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-white data-pressed:font-medium data-pressed:text-gray-12 data-pressed:shadow-sm data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
+            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-gray-4 data-pressed:font-medium data-pressed:text-gray-12 data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
           >
             Taste graph
           </Toggle>
           <Toggle
             value="tree"
             aria-label="Spanning tree"
-            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-white data-pressed:font-medium data-pressed:text-gray-12 data-pressed:shadow-sm data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
+            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-gray-4 data-pressed:font-medium data-pressed:text-gray-12 data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
           >
             Spanning tree
           </Toggle>
@@ -702,7 +702,7 @@ function Graph({
                 >
                   <circle
                     r={r}
-                    fill="#fff"
+                    fill="var(--gray-1)"
                     stroke={
                       isSelected
                         ? nodeColor
@@ -728,7 +728,7 @@ function Graph({
                     textAnchor="middle"
                     fontSize="11"
                     fill={isSelected ? nodeColor : "var(--color-gray-11)"}
-                    stroke="#fff"
+                    stroke="var(--gray-2)"
                     strokeWidth="3.5"
                     style={{ paintOrder: "stroke" }}
                     className="pointer-events-none select-none"
@@ -741,7 +741,7 @@ function Graph({
           </svg>
         )}
         {hoveredEdgeVisible && hoveredEdge && (
-          <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-gray-4 bg-white px-3 py-2 text-xs shadow-sm">
+          <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-gray-4 bg-gray-1 px-3 py-2 text-xs">
             <div className="font-medium text-gray-12">
               {hoveredEdge.source} ↔ {hoveredEdge.target}
             </div>
@@ -763,7 +763,7 @@ function Graph({
             <select
               value={from}
               onChange={(e) => setFrom(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-white px-2 py-1.5 text-sm text-gray-12"
+              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-gray-1 px-2 py-1.5 text-sm text-gray-12"
               aria-label="Path start artist"
             >
               {nameList.map((name) => (
@@ -776,7 +776,7 @@ function Graph({
             <select
               value={to}
               onChange={(e) => setTo(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-white px-2 py-1.5 text-sm text-gray-12"
+              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-gray-1 px-2 py-1.5 text-sm text-gray-12"
               aria-label="Path end artist"
             >
               {nameList.map((name) => (
@@ -814,7 +814,7 @@ function Graph({
                 return (
                   <div
                     key={neighbor}
-                    className="flex items-center gap-2 rounded-md border border-gray-4 bg-white px-2 py-1"
+                    className="flex items-center gap-2 rounded-md border border-gray-4 bg-gray-2 px-2 py-1"
                   >
                     <span className="text-gray-12">{neighbor}</span>
                     <span className="text-xs text-gray-9">
@@ -885,7 +885,7 @@ function Graph({
                   return (
                     <div
                       key={neighbor}
-                      className="flex items-center gap-2 rounded-md border border-gray-4 bg-white px-2 py-1"
+                      className="flex items-center gap-2 rounded-md border border-gray-4 bg-gray-2 px-2 py-1"
                     >
                       <span className="text-gray-12">{neighbor}</span>
                       <span className="text-xs text-gray-9">

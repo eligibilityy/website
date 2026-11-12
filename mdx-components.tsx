@@ -6,7 +6,7 @@ const components: MDXComponents = {
   h2: (props) => (
     <h2
       {...props}
-      className="mt-6 text-[17px] font-medium tracking-tight text-gray-12"
+      className="mt-6 font-medium text-gray-12"
     />
   ),
   h3: (props) => <h3 {...props} className="mt-4 font-medium text-gray-12" />,
