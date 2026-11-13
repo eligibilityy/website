@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T17:08:18.409Z",
+  "generatedAt": "2026-11-13T07:13:38.277Z",
   "source": "last.fm",
   "period": "overall",
   "artists": [
@@ -7,1654 +7,1282 @@
       "name": "Tyler, The Creator",
       "plays": 2234,
       "url": "https://www.last.fm/music/Tyler,+The+Creator",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/5eceecd683beab6dd901a7931294a121/250x250-000000-80-0-0.jpg",
       "tags": [
         "Hip-Hop",
         "rap",
         "ofwgkta",
         "underground hip-hop",
-        "swag"
+        "swag",
+        "alternative hip-hop",
+        "Horrorcore",
+        "experimental hip-hop"
       ]
     },
     {
       "name": "Brent Faiyaz",
       "plays": 1708,
       "url": "https://www.last.fm/music/Brent+Faiyaz",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/b8e169149cdba38bbabcb8ec9d0388a8/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "soul",
         "Neo-Soul",
         "electronic",
-        "alternative rnb"
+        "alternative rnb",
+        "contemporary rnb",
+        "hip hop",
+        "maryland"
       ]
     },
     {
       "name": "Daniel Caesar",
-      "plays": 1366,
+      "plays": 1367,
       "url": "https://www.last.fm/music/Daniel+Caesar",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/973809864ad1c52d8c61238662400089/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "soul",
         "Neo-Soul",
-        "Canadian",
-        "alternative rnb"
+        "alternative rnb",
+        "gospel",
+        "singer-songwriter",
+        "Psychedelic Soul",
+        "bedroom pop"
       ]
     },
     {
       "name": "MIMIDEATH",
       "plays": 1112,
       "url": "https://www.last.fm/music/MIMIDEATH",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/cb076131518b269cea0ad208303a9294/250x250-000000-80-0-0.jpg",
       "tags": [
         "breakcore",
         "plunderphonics",
         "hyperpop",
         "jungle",
-        "glitchcore"
+        "glitchcore",
+        "Drum and bass",
+        "dutch",
+        "escape room"
       ]
     },
     {
       "name": "Don Toliver",
       "plays": 988,
       "url": "https://www.last.fm/music/Don+Toliver",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/2670219ffd5035c27aab2295dca242dd/250x250-000000-80-0-0.jpg",
       "tags": [
         "trap",
         "rap",
         "Hip-Hop",
         "rnb",
-        "texas"
+        "texas",
+        "Houston",
+        "alternative rnb",
+        "United States"
       ]
     },
     {
       "name": "Steve Lacy",
       "plays": 949,
       "url": "https://www.last.fm/music/Steve+Lacy",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/764faf639b092f385a5d56ac89c05294/250x250-000000-80-0-0.jpg",
       "tags": [
         "free jazz",
         "jazz",
         "rnb",
         "saxophone",
-        "Avant-Garde Jazz"
+        "Avant-Garde Jazz",
+        "soul",
+        "Avant-Garde",
+        "soprano sax"
       ]
     },
     {
       "name": "Frank Ocean",
       "plays": 748,
       "url": "https://www.last.fm/music/Frank+Ocean",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/882155c08dc31d6464d6d580083c968c/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "soul",
         "Hip-Hop",
-        "r&b",
-        "ofwgkta"
+        "ofwgkta",
+        "Neo-Soul",
+        "alternative rnb",
+        "pop"
       ]
     },
     {
       "name": "The Marías",
       "plays": 740,
       "url": "https://www.last.fm/music/The+Mar%C3%ADas",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/9a81e875aa2689278b4ad8c385aacd12/250x250-000000-80-0-0.jpg",
       "tags": [
         "dream pop",
         "indie pop",
         "bedroom pop",
         "indie",
-        "Sophisti-Pop"
+        "Sophisti-Pop",
+        "alternative",
+        "pop",
+        "my top songs"
       ]
     },
     {
       "name": "The Weeknd",
       "plays": 719,
       "url": "https://www.last.fm/music/The+Weeknd",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/581693b4724a7fcfa754455101e13a44/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "electronic",
         "dubstep",
-        "Canadian",
-        "prog-rnb"
+        "prog-rnb",
+        "pop",
+        "alternative rnb",
+        "soul",
+        "Hip-Hop"
       ]
     },
     {
       "name": "PinkPantheress",
       "plays": 682,
       "url": "https://www.last.fm/music/PinkPantheress",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/dbf10322b8c415487c9caa678f4d82f6/250x250-000000-80-0-0.jpg",
       "tags": [
         "pop",
         "electronic",
         "2-step",
         "rnb",
-        "dance-pop"
+        "dance-pop",
+        "alt-pop",
+        "UK Garage",
+        "bedroom pop"
       ]
     },
     {
       "name": "Kendrick Lamar",
       "plays": 654,
       "url": "https://www.last.fm/music/Kendrick+Lamar",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/be0a7c550567f4af0ed202d7235b74d6/250x250-000000-80-0-0.jpg",
       "tags": [
         "Hip-Hop",
         "rap",
         "west coast",
-        "hip hop",
-        "compton"
-      ]
-    },
-    {
-      "name": "d4vd",
-      "plays": 602,
-      "url": "https://www.last.fm/music/d4vd",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "pop",
-        "rnb",
-        "dream pop",
-        "rock",
-        "bedroom pop"
+        "compton",
+        "California",
+        "jazz rap",
+        "west coast hip hop",
+        "conscious"
       ]
     },
     {
       "name": "SZA",
       "plays": 550,
       "url": "https://www.last.fm/music/SZA",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/8ced041da2bed70d5715f0860956169b/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "soul",
         "alternative rnb",
         "electronic",
-        "Neo-Soul"
+        "Neo-Soul",
+        "alternative",
+        "pop",
+        "Hip-Hop"
       ]
     },
     {
       "name": "Malcolm Todd",
       "plays": 503,
       "url": "https://www.last.fm/music/Malcolm+Todd",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/5ecb8fe8b0335deeff7434fd3160199c/250x250-000000-80-0-0.jpg",
       "tags": [
         "alternative rnb",
         "rnb",
-        "USA",
         "indie",
-        "american"
+        "indie rock",
+        "indie pop",
+        "yo",
+        "los angeles",
+        "queer"
       ]
     },
     {
       "name": "TV Girl",
       "plays": 488,
       "url": "https://www.last.fm/music/TV+Girl",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/9cec5aa40642063a408ba52be1310b20/250x250-000000-80-0-0.jpg",
       "tags": [
         "indie pop",
         "Lo-Fi",
         "indie",
         "chillwave",
-        "pop"
+        "pop",
+        "san diego",
+        "California",
+        "Neo-Psychedelia"
       ]
     },
     {
       "name": "kanii",
       "plays": 458,
       "url": "https://www.last.fm/music/kanii",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/8e1d4c1aa360c3827b1aeb4efdf85fbc/250x250-000000-80-0-0.jpg",
       "tags": [
         "electronic",
         "pop",
         "rap",
         "electropop",
-        "synthpop"
+        "synthpop",
+        "rnb",
+        "Hip-Hop",
+        "alternative rnb"
       ]
     },
     {
       "name": "Laufey",
       "plays": 457,
       "url": "https://www.last.fm/music/Laufey",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/0eca5dd5f8ac336e55bf390da9ce13d0/250x250-000000-80-0-0.jpg",
       "tags": [
         "jazz",
         "Bossa Nova",
         "jazz pop",
         "pop",
-        "female vocalists"
+        "icelandic",
+        "soul",
+        "Traditional Pop",
+        "singer-songwriter"
       ]
     },
     {
       "name": "Playboi Carti",
       "plays": 454,
       "url": "https://www.last.fm/music/Playboi+Carti",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/b90097972a60d9d8598a79a786be1a3a/250x250-000000-80-0-0.jpg",
       "tags": [
         "trap",
         "cloud rap",
         "Hip-Hop",
         "rap",
-        "rage"
+        "rage",
+        "opium",
+        "plugg",
+        "atlanta"
       ]
     },
     {
       "name": "PARTYNEXTDOOR",
       "plays": 440,
       "url": "https://www.last.fm/music/PARTYNEXTDOOR",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/c37e32022ac1dbec04461da3af1bf504/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "Hip-Hop",
-        "r&b",
         "soul",
-        "canada"
+        "canada",
+        "alternative rnb",
+        "ovo",
+        "contemporary rnb"
       ]
     },
     {
       "name": "Clairo",
       "plays": 421,
       "url": "https://www.last.fm/music/Clairo",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/933a9fcd1f1b4eae73e3f75bdf5fd3a0/250x250-000000-80-0-0.jpg",
       "tags": [
         "bedroom pop",
         "indie pop",
         "dream pop",
         "Lo-Fi",
-        "pop"
+        "pop",
+        "indie",
+        "singer-songwriter",
+        "soft rock"
       ]
     },
     {
       "name": "Mac DeMarco",
       "plays": 411,
       "url": "https://www.last.fm/music/Mac+DeMarco",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/b468329467ac01256a85e0925026715d/250x250-000000-80-0-0.jpg",
       "tags": [
         "Lo-Fi",
         "indie",
         "post-punk",
         "experimental",
-        "jangle pop"
+        "jangle pop",
+        "indie rock",
+        "Jizz Jazz",
+        "80s-influenced"
       ]
     },
     {
       "name": "Sonder",
       "plays": 409,
       "url": "https://www.last.fm/music/Sonder",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/4828cb3c848c485963a59ca0a673f5bb/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "soul",
         "Neo-Soul",
         "alternative rnb",
-        "electronic"
+        "electronic",
+        "Progressive metal",
+        "emo",
+        "us"
       ]
     },
     {
       "name": "Odetari",
       "plays": 394,
       "url": "https://www.last.fm/music/Odetari",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/e076de0c7cb98826accf988868a8aab8/250x250-000000-80-0-0.jpg",
       "tags": [
         "hyperpop",
         "ass",
         "odecore",
         "krushclub",
-        "tiktok"
+        "tiktok",
+        "jersey club",
+        "WORST ARTIST OAT",
+        "texas"
       ]
     },
     {
       "name": "Doja Cat",
       "plays": 383,
       "url": "https://www.last.fm/music/Doja+Cat",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "pop",
-        "rnb",
-        "rap",
-        "Hip-Hop",
-        "hip hop"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/9e3a3b8792a04c4578da7b905ffeaf2b/250x250-000000-80-0-0.jpg",
+      "tags": ["pop", "rnb", "rap", "Hip-Hop", "pop rap", "trap"]
     },
     {
       "name": "Drake",
       "plays": 374,
       "url": "https://www.last.fm/music/Drake",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "Hip-Hop",
-        "rap",
-        "rnb",
-        "hip hop",
-        "Canadian"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/eb0ed5b21d1ea5af021fc074ded0e91f/250x250-000000-80-0-0.jpg",
+      "tags": ["Hip-Hop", "rap", "rnb", "Drake", "pop", "canada", "young money"]
     },
     {
       "name": "Avenoir",
       "plays": 357,
       "url": "https://www.last.fm/music/Avenoir",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/07fa82f3b0e11391cc02322045b86d67/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "alternative rnb",
-        "Canadian",
         "Edmonton",
-        "canada"
+        "canada",
+        "experimental rnb",
+        "alternative",
+        "indie rnb",
+        "funk_add_to_lidarr_batch_2"
       ]
     },
     {
       "name": "ODECORE",
       "plays": 350,
       "url": "https://www.last.fm/music/ODECORE",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/30f02956a7ea696c7406a13eafc862b4/250x250-000000-80-0-0.jpg",
       "tags": []
     },
     {
       "name": "grentperez",
       "plays": 346,
       "url": "https://www.last.fm/music/grentperez",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/0131c339e49fac1b632653a7aa96ca9e/250x250-000000-80-0-0.jpg",
       "tags": [
         "indie",
         "pop",
         "singer-songwriter",
         "Mellow",
-        "australian"
+        "romantic",
+        "alternative",
+        "Filipino",
+        "seen live x2"
       ]
     },
     {
       "name": "beabadoobee",
       "plays": 343,
       "url": "https://www.last.fm/music/beabadoobee",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/9a677342b08c4ce2ed2d75e8ebfd5b85/250x250-000000-80-0-0.jpg",
       "tags": [
         "indie pop",
         "indie rock",
         "bedroom pop",
         "indie",
-        "dream pop"
+        "dream pop",
+        "alternative rock",
+        "Lo-Fi",
+        "philippines"
       ]
     },
     {
       "name": "Leon Thomas",
       "plays": 336,
       "url": "https://www.last.fm/music/Leon+Thomas",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/3c13469bb27fb3bf3facc945404addf5/250x250-000000-80-0-0.jpg",
       "tags": [
         "jazz",
         "soul",
         "funk",
         "spiritual jazz",
-        "free jazz"
+        "free jazz",
+        "rnb",
+        "vocal jazz",
+        "Post-Bop"
       ]
     },
     {
       "name": "Anar",
       "plays": 327,
       "url": "https://www.last.fm/music/Anar",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/6f57a972b12e13af35afccc82a207736/250x250-000000-80-0-0.jpg",
       "tags": [
         "Anarjuana",
         "brazilian funk",
-        "japanese",
         "funk",
-        "funm"
+        "funm",
+        "Italy",
+        "black metal"
       ]
     },
     {
       "name": "LE SSERAFIM",
       "plays": 324,
       "url": "https://www.last.fm/music/LE+SSERAFIM",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/e789ab2d16cad9a738cd83722940512b/250x250-000000-80-0-0.jpg",
       "tags": [
         "k-pop",
-        "Kpop",
-        "Korean",
         "pop",
-        "female vocalists"
+        "girl group",
+        "LE SSERAFIM",
+        "k-pop girl group",
+        "rnb",
+        "4th gen"
       ]
     },
     {
       "name": "Travi$ Scott",
       "plays": 316,
       "url": "https://www.last.fm/music/Travi$+Scott",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/250x250-000000-80-0-0.jpg",
       "tags": [
         "Hip-Hop",
         "trap",
         "rap",
         "travis scott",
-        "hip hop"
+        "Houston",
+        "Dirty South",
+        "pop rap",
+        "experimental hip hop"
       ]
     },
     {
       "name": "Chase Atlantic",
       "plays": 315,
       "url": "https://www.last.fm/music/Chase+Atlantic",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/2e427a2e26a088f3717b092a01506289/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "indie",
-        "australian",
         "alternative",
-        "rock"
+        "rock",
+        "alternative rnb",
+        "pop",
+        "alternative pop",
+        "dark pop"
       ]
     },
     {
       "name": "Kanye West",
       "plays": 314,
       "url": "https://www.last.fm/music/Kanye+West",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/250x250-000000-80-0-0.jpg",
       "tags": [
         "Hip-Hop",
         "rap",
-        "hip hop",
         "rnb",
-        "Kanye West"
+        "Kanye West",
+        "Gay Fish",
+        "pop",
+        "chicago",
+        "electronic"
       ]
     },
     {
       "name": "Luke Chiang",
       "plays": 307,
       "url": "https://www.last.fm/music/Luke+Chiang",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "rnb",
-        "soul",
-        "pop",
-        "taiwanese"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/54663b577bbfceaf378f26a743fec86c/250x250-000000-80-0-0.jpg",
+      "tags": ["rnb", "soul", "pop", "taiwanese"]
     },
     {
       "name": "Ariana Grande",
       "plays": 306,
       "url": "https://www.last.fm/music/Ariana+Grande",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/721d8fab84b315502de422b8d0901509/250x250-000000-80-0-0.jpg",
       "tags": [
         "pop",
         "rnb",
-        "female vocalists",
         "Ariana Grande",
-        "american"
+        "dance",
+        "nickelodeon",
+        "soul",
+        "dance-pop"
       ]
     },
     {
       "name": "Cigarettes After Sex",
       "plays": 302,
       "url": "https://www.last.fm/music/Cigarettes+After+Sex",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/78a73789b4017103858b9261b8a701d5/250x250-000000-80-0-0.jpg",
       "tags": [
         "dream pop",
         "shoegaze",
         "slowcore",
         "Lo-Fi",
-        "indie"
+        "indie",
+        "ambient pop",
+        "indie pop",
+        "ambient"
       ]
     },
     {
       "name": "Giveon",
       "plays": 302,
       "url": "https://www.last.fm/music/Giveon",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/ed28a8c3779e98280ebfb7a581f214d3/250x250-000000-80-0-0.jpg",
       "tags": [
         "rnb",
         "Neo-Soul",
         "soul",
         "pop",
-        "contemporary rnb"
+        "contemporary rnb",
+        "3",
+        "long beach",
+        "United States"
       ]
     },
     {
       "name": "The Neighbourhood",
       "plays": 300,
       "url": "https://www.last.fm/music/The+Neighbourhood",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/8fdcc9f74aa9f930c28f5b9ea0da0fd4/250x250-000000-80-0-0.jpg",
       "tags": [
         "indie",
         "indie rock",
         "indie pop",
         "rock",
-        "alternative"
+        "alternative",
+        "alternative rock",
+        "10s",
+        "pop"
       ]
     },
     {
       "name": "Tame Impala",
       "plays": 289,
       "url": "https://www.last.fm/music/Tame+Impala",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/879015e713cc6ad6ffaeec154c027505/250x250-000000-80-0-0.jpg",
       "tags": [
         "Psychedelic Rock",
         "psychedelic",
         "indie rock",
-        "australian",
-        "rock"
+        "rock",
+        "indie",
+        "Neo-Psychedelia",
+        "psychedelic pop",
+        "alternative"
       ]
     },
     {
       "name": "Yeat",
       "plays": 282,
       "url": "https://www.last.fm/music/Yeat",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/87f49e3c06e20dcb431717d5ed502bf6/250x250-000000-80-0-0.jpg",
       "tags": [
         "trap",
         "rap",
         "rage",
         "cloud rap",
-        "plugg"
+        "plugg",
+        "pop rap",
+        "Hip-Hop",
+        "Twizzy"
       ]
     },
     {
       "name": "jnhygs",
       "plays": 265,
       "url": "https://www.last.fm/music/jnhygs",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "hexd",
-        "USA",
-        "emo rap",
-        "surge",
-        "crushed trap"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/2ff7813551daec04d8260fb386d7d301/250x250-000000-80-0-0.jpg",
+      "tags": ["hexd", "emo rap", "surge", "crushed trap"]
     },
     {
       "name": "Kyra",
       "plays": 259,
       "url": "https://www.last.fm/music/Kyra",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/3c777c61bd0178f9c53e38e8181939d2/250x250-000000-80-0-0.jpg",
       "tags": [
         "post-hardcore",
         "german",
         "rnb",
         "pop",
-        "post hardcore"
+        "rock",
+        "hardcore",
+        "j-pop",
+        "anime"
       ]
     },
     {
       "name": "Adie",
       "plays": 258,
       "url": "https://www.last.fm/music/Adie",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/7ed601f9448d2df48f59f923eb450c0f/250x250-000000-80-0-0.jpg",
       "tags": [
         "pop",
         "christian",
-        "female vocalists",
         "kgrl",
-        "soft rock"
+        "soft rock",
+        "singer-songwriter",
+        "rock",
+        "ccm",
+        "south african"
       ]
     },
     {
       "name": "wave to earth",
       "plays": 253,
       "url": "https://www.last.fm/music/wave+to+earth",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/d27a4c2c28addd9d63bc141683839fdf/250x250-000000-80-0-0.jpg",
       "tags": [
-        "Korean",
         "indie pop",
         "k-indie",
         "indie rock",
-        "Korean Pop"
+        "Korean Pop",
+        "no skips",
+        "soul",
+        "rnb",
+        "blues"
       ]
     },
     {
       "name": "Faye Webster",
       "plays": 252,
       "url": "https://www.last.fm/music/Faye+Webster",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/ea1fa4f988fe65bb876126acbfdf8ad8/250x250-000000-80-0-0.jpg",
       "tags": [
         "indie folk",
         "singer-songwriter",
         "indie",
         "folk",
-        "indie pop"
+        "indie pop",
+        "country",
+        "atlanta",
+        "country soul"
       ]
     },
     {
       "name": "PR1SVX",
       "plays": 252,
       "url": "https://www.last.fm/music/PR1SVX",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "instrumental",
-        "electronic",
-        "hexd",
-        "hex",
-        "tiktokcore"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/618be70cc87deef3573ed34604c664a4/250x250-000000-80-0-0.jpg",
+      "tags": ["instrumental", "electronic", "hexd", "hex", "tiktokcore"]
     },
     {
       "name": "Softwilly",
       "plays": 248,
       "url": "https://www.last.fm/music/Softwilly",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
-      "tags": [
-        "USA",
-        "comedy",
-        "youtuber"
-      ]
+      "image": "https://cdn-images.dzcdn.net/images/artist/d04f6cda7b482caebe3fbfb7048ceed6/250x250-000000-80-0-0.jpg",
+      "tags": ["comedy", "youtuber"]
     },
     {
       "name": "KAYTRANADA",
       "plays": 243,
       "url": "https://www.last.fm/music/KAYTRANADA",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png",
+      "image": "https://cdn-images.dzcdn.net/images/artist/419700a883e298d30cfbada1fabda5a1/250x250-000000-80-0-0.jpg",
       "tags": [
         "electronic",
         "Hip-Hop",
         "experimental",
         "beats",
-        "House"
+        "House",
+        "rnb",
+        "canada",
+        "alternative rnb"
       ]
     }
   ],
   "edges": [
     {
-      "source": "SZA",
-      "target": "Sonder",
-      "weight": 227,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "alternative rnb",
-        "Neo-Soul",
-        "electronic"
-      ]
-    },
-    {
-      "source": "Frank Ocean",
-      "target": "PARTYNEXTDOOR",
-      "weight": 220,
-      "sharedTags": [
-        "rnb",
-        "Hip-Hop",
-        "soul",
-        "r&b",
-        "alternative rnb"
-      ]
-    },
-    {
       "source": "Drake",
       "target": "Kanye West",
-      "weight": 219,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop",
-        "rnb",
-        "pop"
-      ]
+      "weight": 0.858,
+      "sharedTags": ["Hip-Hop", "rap", "rnb", "pop"]
     },
     {
       "source": "Daniel Caesar",
       "target": "Sonder",
-      "weight": 208,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Frank Ocean",
-      "target": "Sonder",
-      "weight": 206,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb",
-        "american"
-      ]
-    },
-    {
-      "source": "Daniel Caesar",
-      "target": "SZA",
-      "weight": 201,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Sonder",
-      "target": "Luke Chiang",
-      "weight": 200,
-      "sharedTags": [
-        "rnb",
-        "soul"
-      ]
-    },
-    {
-      "source": "Playboi Carti",
-      "target": "Yeat",
-      "weight": 199,
-      "sharedTags": [
-        "trap",
-        "rap",
-        "cloud rap",
-        "rage",
-        "Hip-Hop"
-      ]
-    },
-    {
-      "source": "Frank Ocean",
-      "target": "SZA",
-      "weight": 196,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb",
-        "american"
-      ]
-    },
-    {
-      "source": "Daniel Caesar",
-      "target": "Frank Ocean",
-      "weight": 195,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "The Marías",
-      "target": "Clairo",
-      "weight": 192,
-      "sharedTags": [
-        "indie pop",
-        "dream pop",
-        "bedroom pop",
-        "indie",
-        "pop"
-      ]
-    },
-    {
-      "source": "Frank Ocean",
-      "target": "Luke Chiang",
-      "weight": 190,
-      "sharedTags": [
-        "rnb",
-        "soul"
-      ]
-    },
-    {
-      "source": "Playboi Carti",
-      "target": "Travi$ Scott",
-      "weight": 187,
-      "sharedTags": [
-        "trap",
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
-    },
-    {
-      "source": "Brent Faiyaz",
-      "target": "SZA",
-      "weight": 186,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "electronic",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Kendrick Lamar",
-      "target": "Drake",
-      "weight": 186,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
-    },
-    {
-      "source": "Kendrick Lamar",
-      "target": "Kanye West",
-      "weight": 185,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
-    },
-    {
-      "source": "Don Toliver",
-      "target": "Travi$ Scott",
-      "weight": 184,
-      "sharedTags": [
-        "trap",
-        "rap",
-        "Hip-Hop",
-        "hip hop",
-        "Houston"
-      ]
-    },
-    {
-      "source": "Daniel Caesar",
-      "target": "Luke Chiang",
-      "weight": 183,
-      "sharedTags": [
-        "rnb",
-        "soul"
-      ]
-    },
-    {
-      "source": "Don Toliver",
-      "target": "Playboi Carti",
-      "weight": 182,
-      "sharedTags": [
-        "trap",
-        "rap",
-        "Hip-Hop",
-        "hip hop"
-      ]
-    },
-    {
-      "source": "Brent Faiyaz",
-      "target": "Sonder",
-      "weight": 180,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "electronic",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Don Toliver",
-      "target": "Yeat",
-      "weight": 175,
-      "sharedTags": [
-        "trap",
-        "rap",
-        "Hip-Hop",
-        "american"
-      ]
-    },
-    {
-      "source": "The Marías",
-      "target": "beabadoobee",
-      "weight": 174,
-      "sharedTags": [
-        "indie pop",
-        "bedroom pop",
-        "indie",
-        "dream pop"
-      ]
+      "weight": 0.74,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "alternative rnb"]
     },
     {
       "source": "Brent Faiyaz",
       "target": "Daniel Caesar",
-      "weight": 173,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "alternative rnb"
-      ]
+      "weight": 0.695,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "alternative rnb"]
+    },
+    {
+      "source": "SZA",
+      "target": "Sonder",
+      "weight": 0.687,
+      "sharedTags": ["rnb", "soul", "alternative rnb", "Neo-Soul", "electronic"]
+    },
+    {
+      "source": "Kendrick Lamar",
+      "target": "Kanye West",
+      "weight": 0.684,
+      "sharedTags": ["Hip-Hop", "rap"]
+    },
+    {
+      "source": "Sonder",
+      "target": "Luke Chiang",
+      "weight": 0.683,
+      "sharedTags": ["rnb", "soul"]
+    },
+    {
+      "source": "Brent Faiyaz",
+      "target": "Sonder",
+      "weight": 0.674,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "electronic", "alternative rnb"]
+    },
+    {
+      "source": "Kendrick Lamar",
+      "target": "Drake",
+      "weight": 0.669,
+      "sharedTags": ["Hip-Hop", "rap"]
+    },
+    {
+      "source": "Frank Ocean",
+      "target": "PARTYNEXTDOOR",
+      "weight": 0.657,
+      "sharedTags": ["rnb", "Hip-Hop", "soul", "alternative rnb"]
+    },
+    {
+      "source": "Frank Ocean",
+      "target": "Sonder",
+      "weight": 0.643,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "alternative rnb"]
+    },
+    {
+      "source": "Daniel Caesar",
+      "target": "Luke Chiang",
+      "weight": 0.642,
+      "sharedTags": ["rnb", "soul"]
+    },
+    {
+      "source": "Daniel Caesar",
+      "target": "Frank Ocean",
+      "weight": 0.641,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "alternative rnb"]
     },
     {
       "source": "Daniel Caesar",
       "target": "Giveon",
-      "weight": 166,
-      "sharedTags": [
-        "rnb",
-        "Neo-Soul",
-        "soul"
-      ]
+      "weight": 0.626,
+      "sharedTags": ["rnb", "Neo-Soul", "soul"]
     },
     {
-      "source": "Clairo",
-      "target": "beabadoobee",
-      "weight": 165,
-      "sharedTags": [
-        "indie pop",
-        "bedroom pop",
-        "dream pop",
-        "indie",
-        "Lo-Fi"
-      ]
+      "source": "Brent Faiyaz",
+      "target": "SZA",
+      "weight": 0.621,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "electronic", "alternative rnb"]
     },
     {
-      "source": "Tyler, The Creator",
-      "target": "Kendrick Lamar",
-      "weight": 163,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
+      "source": "Frank Ocean",
+      "target": "Luke Chiang",
+      "weight": 0.612,
+      "sharedTags": ["rnb", "soul", "pop"]
     },
     {
-      "source": "Tyler, The Creator",
-      "target": "Drake",
-      "weight": 163,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
+      "source": "Daniel Caesar",
+      "target": "SZA",
+      "weight": 0.611,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "alternative rnb"]
     },
     {
       "source": "Tyler, The Creator",
       "target": "Kanye West",
-      "weight": 163,
+      "weight": 0.563,
+      "sharedTags": ["Hip-Hop", "rap"]
+    },
+    {
+      "source": "Brent Faiyaz",
+      "target": "Giveon",
+      "weight": 0.562,
+      "sharedTags": ["rnb", "soul", "Neo-Soul", "contemporary rnb"]
+    },
+    {
+      "source": "Playboi Carti",
+      "target": "Yeat",
+      "weight": 0.561,
+      "sharedTags": ["trap", "rap", "cloud rap", "rage", "Hip-Hop"]
+    },
+    {
+      "source": "Tyler, The Creator",
+      "target": "Kendrick Lamar",
+      "weight": 0.555,
+      "sharedTags": ["Hip-Hop", "rap"]
+    },
+    {
+      "source": "Brent Faiyaz",
+      "target": "PARTYNEXTDOOR",
+      "weight": 0.551,
       "sharedTags": [
-        "Hip-Hop",
-        "rap",
+        "rnb",
+        "soul",
+        "alternative rnb",
+        "contemporary rnb",
         "hip hop"
       ]
     },
     {
       "source": "Doja Cat",
       "target": "Ariana Grande",
-      "weight": 163,
-      "sharedTags": [
-        "pop",
-        "rnb",
-        "female vocalists",
-        "american"
-      ]
+      "weight": 0.549,
+      "sharedTags": ["pop", "rnb"]
     },
     {
-      "source": "Kendrick Lamar",
-      "target": "Travi$ Scott",
-      "weight": 160,
-      "sharedTags": [
-        "Hip-Hop",
-        "rap",
-        "hip hop"
-      ]
+      "source": "Tyler, The Creator",
+      "target": "Drake",
+      "weight": 0.547,
+      "sharedTags": ["Hip-Hop", "rap"]
     },
     {
-      "source": "beabadoobee",
-      "target": "The Neighbourhood",
-      "weight": 159,
-      "sharedTags": [
-        "indie rock",
-        "indie pop",
-        "indie",
-        "alternative rock"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "Clairo",
-      "weight": 158,
-      "sharedTags": [
-        "indie pop",
-        "Lo-Fi",
-        "indie",
-        "pop"
-      ]
-    },
-    {
-      "source": "d4vd",
-      "target": "Doja Cat",
-      "weight": 156,
-      "sharedTags": [
-        "pop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "d4vd",
-      "weight": 154,
-      "sharedTags": [
-        "pop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "Doja Cat",
-      "weight": 154,
-      "sharedTags": [
-        "pop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "Ariana Grande",
-      "weight": 152,
-      "sharedTags": [
-        "pop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "d4vd",
-      "target": "Ariana Grande",
-      "weight": 152,
-      "sharedTags": [
-        "pop",
-        "rnb"
-      ]
+      "source": "Don Toliver",
+      "target": "Yeat",
+      "weight": 0.481,
+      "sharedTags": ["trap", "rap", "Hip-Hop"]
     },
     {
       "source": "Sonder",
       "target": "Giveon",
-      "weight": 149,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "american"
-      ]
+      "weight": 0.481,
+      "sharedTags": ["rnb", "soul", "Neo-Soul"]
     },
     {
-      "source": "Travi$ Scott",
-      "target": "Yeat",
-      "weight": 148,
-      "sharedTags": [
-        "trap",
-        "rap",
-        "Hip-Hop",
-        "pop rap"
-      ]
+      "source": "Don Toliver",
+      "target": "Travi$ Scott",
+      "weight": 0.472,
+      "sharedTags": ["trap", "rap", "Hip-Hop", "Houston"]
+    },
+    {
+      "source": "Don Toliver",
+      "target": "Playboi Carti",
+      "weight": 0.467,
+      "sharedTags": ["trap", "rap", "Hip-Hop"]
+    },
+    {
+      "source": "The Marías",
+      "target": "Clairo",
+      "weight": 0.46,
+      "sharedTags": ["indie pop", "dream pop", "bedroom pop", "indie", "pop"]
+    },
+    {
+      "source": "Daniel Caesar",
+      "target": "PARTYNEXTDOOR",
+      "weight": 0.458,
+      "sharedTags": ["rnb", "soul", "alternative rnb"]
     },
     {
       "source": "SZA",
       "target": "Avenoir",
-      "weight": 146,
-      "sharedTags": [
-        "rnb",
-        "alternative rnb",
-        "alternative"
-      ]
+      "weight": 0.456,
+      "sharedTags": ["rnb", "alternative rnb", "alternative"]
+    },
+    {
+      "source": "The Marías",
+      "target": "beabadoobee",
+      "weight": 0.45,
+      "sharedTags": ["indie pop", "bedroom pop", "indie", "dream pop"]
+    },
+    {
+      "source": "Playboi Carti",
+      "target": "Travi$ Scott",
+      "weight": 0.44,
+      "sharedTags": ["trap", "Hip-Hop", "rap"]
+    },
+    {
+      "source": "Travi$ Scott",
+      "target": "Kanye West",
+      "weight": 0.431,
+      "sharedTags": ["Hip-Hop", "rap"]
     },
     {
       "source": "The Weeknd",
       "target": "SZA",
-      "weight": 145,
-      "sharedTags": [
-        "rnb",
-        "electronic",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "SZA",
-      "target": "Giveon",
-      "weight": 145,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Neo-Soul",
-        "american"
-      ]
-    },
-    {
-      "source": "Daniel Caesar",
-      "target": "PARTYNEXTDOOR",
-      "weight": 143,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "Canadian",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "beabadoobee",
-      "weight": 140,
-      "sharedTags": [
-        "indie pop",
-        "indie",
-        "Lo-Fi"
-      ]
+      "weight": 0.41,
+      "sharedTags": ["rnb", "electronic", "pop", "alternative rnb", "soul"]
     },
     {
       "source": "Brent Faiyaz",
-      "target": "PARTYNEXTDOOR",
-      "weight": 139,
-      "sharedTags": [
-        "rnb",
-        "soul",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "Mac DeMarco",
-      "weight": 135,
-      "sharedTags": [
-        "Lo-Fi",
-        "indie"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "kanii",
-      "weight": 133,
-      "sharedTags": [
-        "electronic",
-        "pop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "The Weeknd",
-      "target": "PinkPantheress",
-      "weight": 131,
-      "sharedTags": [
-        "electronic",
-        "rnb",
-        "pop"
-      ]
-    },
-    {
-      "source": "The Marías",
-      "target": "TV Girl",
-      "weight": 130,
-      "sharedTags": [
-        "indie pop",
-        "indie",
-        "pop"
-      ]
-    },
-    {
-      "source": "beabadoobee",
-      "target": "wave to earth",
-      "weight": 129,
-      "sharedTags": [
-        "indie pop",
-        "indie rock"
-      ]
-    },
-    {
-      "source": "Sonder",
       "target": "Avenoir",
-      "weight": 122,
-      "sharedTags": [
-        "rnb",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Ariana Grande",
-      "target": "Adie",
-      "weight": 122,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
+      "weight": 0.409,
+      "sharedTags": ["rnb", "alternative rnb"]
     },
     {
       "source": "Brent Faiyaz",
       "target": "The Weeknd",
-      "weight": 114,
-      "sharedTags": [
-        "rnb",
-        "electronic",
-        "alternative rnb"
-      ]
+      "weight": 0.403,
+      "sharedTags": ["rnb", "electronic", "alternative rnb", "soul", "hip hop"]
     },
     {
-      "source": "kanii",
-      "target": "KAYTRANADA",
-      "weight": 114,
-      "sharedTags": [
-        "electronic",
-        "Hip-Hop",
-        "rnb"
-      ]
-    },
-    {
-      "source": "SZA",
-      "target": "Chase Atlantic",
-      "weight": 113,
-      "sharedTags": [
-        "rnb",
-        "alternative",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "Laufey",
-      "target": "Leon Thomas",
-      "weight": 111,
-      "sharedTags": [
-        "jazz",
-        "soul"
-      ]
-    },
-    {
-      "source": "PARTYNEXTDOOR",
+      "source": "Sonder",
       "target": "Avenoir",
-      "weight": 110,
-      "sharedTags": [
-        "rnb",
-        "Canadian",
-        "alternative rnb",
-        "canada"
-      ]
+      "weight": 0.403,
+      "sharedTags": ["rnb", "alternative rnb"]
     },
     {
-      "source": "Steve Lacy",
-      "target": "Leon Thomas",
-      "weight": 109,
-      "sharedTags": [
-        "jazz",
-        "soul",
-        "free jazz",
-        "rnb"
-      ]
-    },
-    {
-      "source": "The Marías",
-      "target": "Cigarettes After Sex",
-      "weight": 109,
-      "sharedTags": [
-        "dream pop",
-        "indie",
-        "indie pop"
-      ]
-    },
-    {
-      "source": "Doja Cat",
-      "target": "Adie",
-      "weight": 109,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "KAYTRANADA",
-      "weight": 106,
-      "sharedTags": [
-        "electronic",
-        "rnb"
-      ]
+      "source": "beabadoobee",
+      "target": "The Neighbourhood",
+      "weight": 0.398,
+      "sharedTags": ["indie rock", "indie pop", "indie", "alternative rock"]
     },
     {
       "source": "Avenoir",
       "target": "Chase Atlantic",
-      "weight": 106,
-      "sharedTags": [
-        "rnb",
-        "alternative rnb",
-        "alternative"
-      ]
-    },
-    {
-      "source": "Brent Faiyaz",
-      "target": "Chase Atlantic",
-      "weight": 104,
-      "sharedTags": [
-        "rnb",
-        "alternative rnb"
-      ]
-    },
-    {
-      "source": "grentperez",
-      "target": "The Neighbourhood",
-      "weight": 104,
-      "sharedTags": [
-        "indie",
-        "alternative"
-      ]
-    },
-    {
-      "source": "d4vd",
-      "target": "Adie",
-      "weight": 101,
-      "sharedTags": [
-        "pop",
-        "rock"
-      ]
-    },
-    {
-      "source": "Steve Lacy",
-      "target": "Laufey",
-      "weight": 100,
-      "sharedTags": [
-        "jazz",
-        "soul"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "PR1SVX",
-      "weight": 100,
-      "sharedTags": [
-        "electronic"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "wave to earth",
-      "weight": 100,
-      "sharedTags": [
-        "indie pop"
-      ]
-    },
-    {
-      "source": "kanii",
-      "target": "PR1SVX",
-      "weight": 100,
-      "sharedTags": [
-        "electronic"
-      ]
-    },
-    {
-      "source": "PR1SVX",
-      "target": "KAYTRANADA",
-      "weight": 100,
-      "sharedTags": [
-        "electronic"
-      ]
+      "weight": 0.396,
+      "sharedTags": ["rnb", "alternative rnb", "alternative"]
     },
     {
       "source": "Clairo",
-      "target": "wave to earth",
-      "weight": 98,
-      "sharedTags": [
-        "indie pop"
-      ]
+      "target": "beabadoobee",
+      "weight": 0.381,
+      "sharedTags": ["indie pop", "bedroom pop", "dream pop", "indie", "Lo-Fi"]
     },
     {
-      "source": "TV Girl",
-      "target": "The Neighbourhood",
-      "weight": 97,
-      "sharedTags": [
-        "indie",
-        "indie pop",
-        "american"
-      ]
+      "source": "PinkPantheress",
+      "target": "Ariana Grande",
+      "weight": 0.377,
+      "sharedTags": ["pop", "rnb", "dance-pop"]
     },
     {
-      "source": "Mac DeMarco",
-      "target": "The Neighbourhood",
-      "weight": 88,
-      "sharedTags": [
-        "indie",
-        "indie rock"
-      ]
+      "source": "The Weeknd",
+      "target": "Avenoir",
+      "weight": 0.364,
+      "sharedTags": ["rnb", "alternative rnb"]
+    },
+    {
+      "source": "kanii",
+      "target": "KAYTRANADA",
+      "weight": 0.364,
+      "sharedTags": ["electronic", "Hip-Hop", "rnb", "alternative rnb"]
     },
     {
       "source": "Malcolm Todd",
       "target": "Avenoir",
-      "weight": 81,
-      "sharedTags": [
-        "alternative rnb",
-        "rnb"
-      ]
+      "weight": 0.363,
+      "sharedTags": ["alternative rnb", "rnb"]
+    },
+    {
+      "source": "Travi$ Scott",
+      "target": "Yeat",
+      "weight": 0.363,
+      "sharedTags": ["trap", "rap", "Hip-Hop", "pop rap"]
+    },
+    {
+      "source": "Ariana Grande",
+      "target": "Adie",
+      "weight": 0.36,
+      "sharedTags": ["pop"]
+    },
+    {
+      "source": "Brent Faiyaz",
+      "target": "Chase Atlantic",
+      "weight": 0.356,
+      "sharedTags": ["rnb", "alternative rnb"]
+    },
+    {
+      "source": "beabadoobee",
+      "target": "wave to earth",
+      "weight": 0.342,
+      "sharedTags": ["indie pop", "indie rock"]
+    },
+    {
+      "source": "PARTYNEXTDOOR",
+      "target": "Chase Atlantic",
+      "weight": 0.337,
+      "sharedTags": ["rnb", "alternative rnb"]
+    },
+    {
+      "source": "TV Girl",
+      "target": "Clairo",
+      "weight": 0.333,
+      "sharedTags": ["indie pop", "Lo-Fi", "indie", "pop"]
+    },
+    {
+      "source": "TV Girl",
+      "target": "beabadoobee",
+      "weight": 0.315,
+      "sharedTags": ["indie pop", "indie", "Lo-Fi"]
+    },
+    {
+      "source": "TV Girl",
+      "target": "Mac DeMarco",
+      "weight": 0.31,
+      "sharedTags": ["Lo-Fi", "indie"]
+    },
+    {
+      "source": "PinkPantheress",
+      "target": "Doja Cat",
+      "weight": 0.309,
+      "sharedTags": ["pop", "rnb"]
+    },
+    {
+      "source": "PinkPantheress",
+      "target": "kanii",
+      "weight": 0.3,
+      "sharedTags": ["electronic", "pop", "rnb"]
+    },
+    {
+      "source": "grentperez",
+      "target": "The Neighbourhood",
+      "weight": 0.285,
+      "sharedTags": ["indie", "alternative", "pop"]
+    },
+    {
+      "source": "The Weeknd",
+      "target": "kanii",
+      "weight": 0.282,
+      "sharedTags": ["electronic", "rnb", "pop", "alternative rnb", "Hip-Hop"]
+    },
+    {
+      "source": "The Marías",
+      "target": "TV Girl",
+      "weight": 0.28,
+      "sharedTags": ["indie pop", "indie", "pop"]
+    },
+    {
+      "source": "Steve Lacy",
+      "target": "Leon Thomas",
+      "weight": 0.271,
+      "sharedTags": ["jazz", "soul", "free jazz", "rnb"]
+    },
+    {
+      "source": "Doja Cat",
+      "target": "Adie",
+      "weight": 0.27,
+      "sharedTags": ["pop"]
+    },
+    {
+      "source": "The Marías",
+      "target": "Cigarettes After Sex",
+      "weight": 0.268,
+      "sharedTags": ["dream pop", "indie", "indie pop"]
+    },
+    {
+      "source": "Laufey",
+      "target": "Leon Thomas",
+      "weight": 0.254,
+      "sharedTags": ["jazz", "soul"]
+    },
+    {
+      "source": "TV Girl",
+      "target": "wave to earth",
+      "weight": 0.227,
+      "sharedTags": ["indie pop"]
+    },
+    {
+      "source": "kanii",
+      "target": "PR1SVX",
+      "weight": 0.222,
+      "sharedTags": ["electronic"]
+    },
+    {
+      "source": "Clairo",
+      "target": "wave to earth",
+      "weight": 0.215,
+      "sharedTags": ["indie pop"]
     },
     {
       "source": "Mac DeMarco",
       "target": "grentperez",
-      "weight": 79,
-      "sharedTags": [
-        "indie"
-      ]
+      "weight": 0.212,
+      "sharedTags": ["indie"]
     },
     {
-      "source": "grentperez",
-      "target": "Faye Webster",
-      "weight": 78,
-      "sharedTags": [
-        "indie",
-        "singer-songwriter"
-      ]
+      "source": "The Weeknd",
+      "target": "KAYTRANADA",
+      "weight": 0.208,
+      "sharedTags": ["electronic", "rnb", "alternative rnb", "Hip-Hop"]
     },
     {
-      "source": "Clairo",
-      "target": "Cigarettes After Sex",
-      "weight": 76,
-      "sharedTags": [
-        "dream pop",
-        "Lo-Fi",
-        "indie",
-        "indie pop"
-      ]
+      "source": "Kanye West",
+      "target": "KAYTRANADA",
+      "weight": 0.206,
+      "sharedTags": ["Hip-Hop", "rnb", "electronic"]
+    },
+    {
+      "source": "Steve Lacy",
+      "target": "Laufey",
+      "weight": 0.198,
+      "sharedTags": ["jazz", "soul"]
+    },
+    {
+      "source": "TV Girl",
+      "target": "The Neighbourhood",
+      "weight": 0.196,
+      "sharedTags": ["indie", "indie pop", "pop"]
+    },
+    {
+      "source": "PR1SVX",
+      "target": "KAYTRANADA",
+      "weight": 0.196,
+      "sharedTags": ["electronic"]
     },
     {
       "source": "Daniel Caesar",
       "target": "Leon Thomas",
-      "weight": 75,
-      "sharedTags": [
-        "soul",
-        "rnb"
-      ]
+      "weight": 0.195,
+      "sharedTags": ["soul", "rnb"]
+    },
+    {
+      "source": "Mac DeMarco",
+      "target": "The Neighbourhood",
+      "weight": 0.193,
+      "sharedTags": ["indie", "indie rock"]
+    },
+    {
+      "source": "Ariana Grande",
+      "target": "Kyra",
+      "weight": 0.191,
+      "sharedTags": ["rnb", "pop"]
     },
     {
       "source": "SZA",
       "target": "Malcolm Todd",
-      "weight": 71,
-      "sharedTags": [
-        "alternative rnb",
-        "rnb",
-        "american"
-      ]
+      "weight": 0.189,
+      "sharedTags": ["alternative rnb", "rnb"]
+    },
+    {
+      "source": "grentperez",
+      "target": "Faye Webster",
+      "weight": 0.188,
+      "sharedTags": ["indie", "singer-songwriter"]
+    },
+    {
+      "source": "Clairo",
+      "target": "Cigarettes After Sex",
+      "weight": 0.159,
+      "sharedTags": ["dream pop", "Lo-Fi", "indie", "indie pop"]
+    },
+    {
+      "source": "Luke Chiang",
+      "target": "Kyra",
+      "weight": 0.158,
+      "sharedTags": ["rnb", "pop"]
+    },
+    {
+      "source": "PinkPantheress",
+      "target": "PR1SVX",
+      "weight": 0.152,
+      "sharedTags": ["electronic"]
     },
     {
       "source": "jnhygs",
       "target": "PR1SVX",
-      "weight": 66,
-      "sharedTags": [
-        "hexd"
-      ]
-    },
-    {
-      "source": "d4vd",
-      "target": "Kyra",
-      "weight": 65,
-      "sharedTags": [
-        "rnb",
-        "pop",
-        "rock"
-      ]
-    },
-    {
-      "source": "Laufey",
-      "target": "Ariana Grande",
-      "weight": 64,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
-    },
-    {
-      "source": "PinkPantheress",
-      "target": "Kyra",
-      "weight": 63,
-      "sharedTags": [
-        "rnb",
-        "pop"
-      ]
-    },
-    {
-      "source": "Doja Cat",
-      "target": "Kyra",
-      "weight": 63,
-      "sharedTags": [
-        "rnb",
-        "pop"
-      ]
-    },
-    {
-      "source": "The Neighbourhood",
-      "target": "Tame Impala",
-      "weight": 59,
-      "sharedTags": [
-        "indie rock",
-        "rock",
-        "indie"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "Faye Webster",
-      "weight": 58,
-      "sharedTags": [
-        "indie",
-        "indie pop",
-        "american"
-      ]
-    },
-    {
-      "source": "The Neighbourhood",
-      "target": "Faye Webster",
-      "weight": 58,
-      "sharedTags": [
-        "indie",
-        "indie pop",
-        "american"
-      ]
-    },
-    {
-      "source": "Chase Atlantic",
-      "target": "Tame Impala",
-      "weight": 49,
-      "sharedTags": [
-        "australian",
-        "rock",
-        "indie"
-      ]
+      "weight": 0.15,
+      "sharedTags": ["hexd"]
     },
     {
       "source": "Malcolm Todd",
       "target": "Sonder",
-      "weight": 48,
-      "sharedTags": [
-        "rnb",
-        "alternative rnb",
-        "american"
-      ]
+      "weight": 0.136,
+      "sharedTags": ["rnb", "alternative rnb"]
+    },
+    {
+      "source": "The Neighbourhood",
+      "target": "Tame Impala",
+      "weight": 0.125,
+      "sharedTags": ["indie rock", "rock", "indie", "alternative"]
+    },
+    {
+      "source": "The Neighbourhood",
+      "target": "Faye Webster",
+      "weight": 0.108,
+      "sharedTags": ["indie", "indie pop"]
+    },
+    {
+      "source": "Chase Atlantic",
+      "target": "Faye Webster",
+      "weight": 0.107,
+      "sharedTags": ["indie"]
+    },
+    {
+      "source": "Laufey",
+      "target": "Ariana Grande",
+      "weight": 0.104,
+      "sharedTags": ["pop", "soul"]
     },
     {
       "source": "beabadoobee",
       "target": "Tame Impala",
-      "weight": 46,
-      "sharedTags": [
-        "indie rock",
-        "indie"
-      ]
+      "weight": 0.095,
+      "sharedTags": ["indie rock", "indie"]
     },
     {
       "source": "Brent Faiyaz",
       "target": "Steve Lacy",
-      "weight": 39,
-      "sharedTags": [
-        "rnb",
-        "soul"
-      ]
-    },
-    {
-      "source": "MIMIDEATH",
-      "target": "Odetari",
-      "weight": 29,
-      "sharedTags": [
-        "hyperpop"
-      ]
-    },
-    {
-      "source": "TV Girl",
-      "target": "Cigarettes After Sex",
-      "weight": 28,
-      "sharedTags": [
-        "Lo-Fi",
-        "indie",
-        "indie pop",
-        "american"
-      ]
-    },
-    {
-      "source": "Laufey",
-      "target": "LE SSERAFIM",
-      "weight": 26,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
-    },
-    {
-      "source": "Doja Cat",
-      "target": "LE SSERAFIM",
-      "weight": 26,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
+      "weight": 0.09,
+      "sharedTags": ["rnb", "soul"]
     },
     {
       "source": "LE SSERAFIM",
       "target": "Ariana Grande",
-      "weight": 26,
-      "sharedTags": [
-        "pop",
-        "female vocalists"
-      ]
+      "weight": 0.08,
+      "sharedTags": ["pop", "rnb"]
     },
     {
-      "source": "jnhygs",
-      "target": "Softwilly",
-      "weight": 25,
-      "sharedTags": [
-        "USA"
-      ]
+      "source": "kanii",
+      "target": "LE SSERAFIM",
+      "weight": 0.075,
+      "sharedTags": ["pop", "rnb"]
     },
     {
-      "source": "Malcolm Todd",
-      "target": "jnhygs",
-      "weight": 17,
-      "sharedTags": [
-        "USA"
-      ]
-    },
-    {
-      "source": "Malcolm Todd",
-      "target": "Softwilly",
-      "weight": 17,
-      "sharedTags": [
-        "USA"
-      ]
-    },
-    {
-      "source": "Malcolm Todd",
+      "source": "MIMIDEATH",
       "target": "Odetari",
-      "weight": 5,
-      "sharedTags": [
-        "USA"
-      ]
+      "weight": 0.067,
+      "sharedTags": ["hyperpop"]
     },
     {
-      "source": "Odetari",
-      "target": "jnhygs",
-      "weight": 5,
-      "sharedTags": [
-        "USA"
-      ]
+      "source": "Tame Impala",
+      "target": "wave to earth",
+      "weight": 0.063,
+      "sharedTags": ["indie rock"]
     },
     {
-      "source": "Odetari",
-      "target": "Softwilly",
-      "weight": 5,
-      "sharedTags": [
-        "USA"
-      ]
+      "source": "Mac DeMarco",
+      "target": "Cigarettes After Sex",
+      "weight": 0.056,
+      "sharedTags": ["Lo-Fi", "indie"]
     },
     {
       "source": "Leon Thomas",
       "target": "Anar",
-      "weight": 4,
-      "sharedTags": [
-        "funk"
-      ]
+      "weight": 0.011,
+      "sharedTags": ["funk"]
+    },
+    {
+      "source": "Don Toliver",
+      "target": "Odetari",
+      "weight": 0.002,
+      "sharedTags": ["texas"]
     }
   ]
 }

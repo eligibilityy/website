@@ -10,11 +10,13 @@ A month ago, I learned about graphs and trees in my Discrete Mathematics class. 
 
 ## Vertices and Edges
 
-In my graph, each artist is represented by a vertex, while an edge connects two artists that share one or more Last.fm tags.
+In my graph, each artist is represented by a vertex, while an edge connects two artists that share one or more Last.fm tags. To keep the graph readable, each artist keeps only its three strongest connections, so two artists can share a tag without being directly connected.
 
 These tags describe how listeners associate an artist with particular genres, styles, and musical characteristics. Artists with overlapping tags are connected, forming relationships that might not be immediately obvious from their names or genres alone.
 
-Each edge also has a weight representing the strength of that shared association. For every tag shared by two artists, I take the smaller of their respective tag weights and add these values together. This means a connection becomes stronger when both artists have a strong association with the same tags.
+Each edge also has a weight representing the strength of that shared association. For every tag, I take the smaller of the two artists' weights for it and add these up, then divide by the sum of the larger weights. This is called the weighted Jaccard similarity: it ranges from 0 (nothing in common) to 1 (identical tags), so a connection is strong only when both artists lean on the same tags, and an artist with many strong tags doesn't end up looking similar to everyone.
+
+Before comparing, I merge different spellings of the same tag, so "hip-hop" and "hip hop" count as one, and ignore tags that say nothing about the sound, like "seen live" or a country.
 
 The result is a weighted, undirected graph where artists are vertices and shared musical associations determine the connections between them.
 
