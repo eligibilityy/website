@@ -48,14 +48,40 @@ async function lastfm(method, params = {}) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function pickImage(images) {
-  for (const size of ["extralarge", "large", "medium"]) {
-    const hit = images.find((img) => img.size === size && img["#text"]);
-    if (!hit) continue;
-    const url = hit["#text"];
-    return url.startsWith("//") ? `https:${url}` : url;
+const tagKey = (name) =>
+  name.toLowerCase().replaceAll("&", "n").replace(/[^a-z0-9]/g, "");
+
+const IGNORED_TAGS = new Set(
+  [
+    "seen live", "favorites", "favourites", "favorite", "albums i own",
+    "american", "british", "canadian", "australian", "korean", "japanese",
+    "usa", "uk", "male vocalists", "female vocalists",
+  ].map(tagKey),
+);
+
+const artistKey = (name) =>
+  name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replaceAll("$", "s")
+    .replace(/[^a-z0-9]/g, "");
+
+async function deezerImage(name) {
+  const url = new URL("https://api.deezer.com/search/artist");
+  url.search = new URLSearchParams({
+    q: name.replaceAll("$", "s"),
+    limit: "5",
+  }).toString();
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const hits = (await res.json()).data ?? [];
+    const hit = hits.find((h) => artistKey(h.name) === artistKey(name));
+    return hit?.picture_medium ?? null;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 console.log(`Fetching top ${artistLimit} artists for ${username} (${period})…`);
@@ -67,26 +93,30 @@ const topArtists = await lastfm("user.getTopArtists", {
 const rawArtists = topArtists.topartists?.artist ?? [];
 
 const artists = [];
-const tagMaps = new Map(); // lowercase name -> { name, tags }
+const tagMaps = new Map(); // artist name -> Map(tagKey -> { name, weight })
 
 for (const [i, a] of rawArtists.entries()) {
   const name = a.name;
   const tagsData = await lastfm("artist.getTopTags", {
     artist: name,
-    limit: String(tagLimit),
+    limit: String(tagLimit * 2),
   });
-  const tags = (tagsData.toptags?.tag ?? []).slice(0, tagLimit).map((t) => ({
-    name: t.name,
-    weight: Number(t.count ?? t.weight) || 0,
-  }));
-  tagMaps.set(name.toLowerCase(), { name, tags });
+  const tags = new Map();
+  for (const t of tagsData.toptags?.tag ?? []) {
+    const key = tagKey(t.name);
+    const weight = Number(t.count ?? t.weight) || 0;
+    if (!key || IGNORED_TAGS.has(key) || weight <= 0) continue;
+    if ((tags.get(key)?.weight ?? -1) < weight) tags.set(key, { name: t.name, weight });
+    if (tags.size === tagLimit) break;
+  }
+  tagMaps.set(name, tags);
 
   artists.push({
     name,
     plays: Number.parseInt(a.playcount, 10) || 0,
     url: a.url || null,
-    image: pickImage(a.image ?? []),
-    tags: tags.slice(0, 5).map((t) => t.name),
+    image: await deezerImage(name),
+    tags: [...tags.values()].map((t) => t.name),
   });
 
   process.stdout.write(`\r  tags ${i + 1}/${rawArtists.length}: ${name}`);
@@ -97,27 +127,27 @@ console.log();
 const candidates = [];
 for (let i = 0; i < artists.length; i++) {
   for (let j = i + 1; j < artists.length; j++) {
-    const a = tagMaps.get(artists[i].name.toLowerCase());
-    const b = tagMaps.get(artists[j].name.toLowerCase());
+    const a = tagMaps.get(artists[i].name);
+    const b = tagMaps.get(artists[j].name);
     if (!a || !b) continue;
-    const weightsB = new Map(
-      b.tags.map((t) => [t.name.toLowerCase(), t.weight]),
-    );
+    let min = 0;
+    let max = 0;
     const shared = [];
-    let weight = 0;
-    for (const t of a.tags) {
-      const other = weightsB.get(t.name.toLowerCase());
-      if (other !== undefined) {
-        weight += Math.min(t.weight, other);
-        shared.push({ name: t.name, w: Math.min(t.weight, other) });
+    for (const key of new Set([...a.keys(), ...b.keys()])) {
+      const wa = a.get(key)?.weight ?? 0;
+      const wb = b.get(key)?.weight ?? 0;
+      min += Math.min(wa, wb);
+      max += Math.max(wa, wb);
+      if (wa > 0 && wb > 0) {
+        shared.push({ name: a.get(key).name, w: Math.min(wa, wb) });
       }
     }
-    if (weight <= 0) continue;
+    if (min <= 0 || max <= 0) continue;
     shared.sort((x, y) => y.w - x.w);
     candidates.push({
       source: artists[i].name,
       target: artists[j].name,
-      weight: Math.round(weight * 100) / 100,
+      weight: Math.round((min / max) * 1000) / 1000,
       sharedTags: shared.slice(0, 5).map((t) => t.name),
     });
   }
