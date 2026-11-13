@@ -7,7 +7,7 @@ export function PlayIntroOnce() {
     const intro = document
       .getAnimations()
       .filter(
-        (a) => a instanceof CSSAnimation && a.animationName == "stagger-in",
+        (a) => a instanceof CSSAnimation && a.animationName === "stagger-in",
       );
 
     Promise.all(intro.map((a) => a.finished))
