@@ -13,8 +13,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.scdn.co", pathname: "/image/**" },
     ],
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

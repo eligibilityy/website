@@ -1,11 +1,9 @@
-import { Suspense } from "react";
 import { EntryList } from "@/components/entry/EntryList";
-import { PresenceLoader } from "@/components/presence/PresenceLoader";
-import { StatusText } from "@/components/presence/StatusLine";
+import { PlayIntroOnce } from "@/components/PlayIntroOnce";
+import { StatusLine } from "@/components/presence/StatusLine";
 import { TextLink } from "@/components/TextLink";
 import { collection as work } from "@/content/projects";
 import { collection as writing } from "@/content/writing";
-import { statusDot } from "@/lib/presence";
 import { discordID } from "@/util/constants";
 
 const links = [
@@ -15,9 +13,18 @@ const links = [
 ];
 
 export default function Home() {
+  const workFrom = 2;
+  const writingHeading = workFrom + work.entries.length;
+  const writingFrom = writingHeading + 1;
+  const navIndex = writingFrom + writing.entries.length;
+
   return (
     <>
-      <header className="flex flex-col gap-3">
+      <PlayIntroOnce />
+      <header
+        className="stagger flex flex-col gap-3"
+        style={{ "--stagger": 0 }}
+      >
         <h1 className="font-medium text-gray-12">Elijah Panique</h1>
         <p>
           I&apos;m a first-year CS student at{" "}
@@ -25,38 +32,40 @@ export default function Home() {
           and the first-year representative for the Junior Philippine Computer
           Society chapter there. I build things I hope other people enjoy.
         </p>
-        <Suspense
-          fallback={<StatusText dot={statusDot.offline}>…</StatusText>}
-        >
-          <PresenceLoader discordID={discordID} />
-        </Suspense>
+        <StatusLine discordID={discordID} />
       </header>
 
       <section aria-labelledby="work" className="flex flex-col gap-2">
-        <h2 id="work" className="font-medium text-gray-12">
+        <h2
+          id="work"
+          className="stagger font-medium text-gray-12"
+          style={{ "--stagger": 1 }}
+        >
           Work
         </h2>
-        <EntryList collection={work} />
+        <EntryList collection={work} staggerFrom={workFrom} />
       </section>
 
       <section aria-labelledby="writing" className="flex flex-col gap-2">
-        <h2 id="writing" className="font-medium text-gray-12">
+        <h2
+          id="writing"
+          className="stagger font-medium text-gray-12"
+          style={{ "--stagger": writingHeading }}
+        >
           Writing
         </h2>
-        <EntryList collection={writing} />
+        <EntryList collection={writing} staggerFrom={writingFrom} />
       </section>
 
-      <nav aria-label="Elsewhere" className="flex gap-4">
+      <nav
+        aria-label="Elsewhere"
+        className="stagger flex gap-4"
+        style={{ "--stagger": navIndex }}
+      >
         {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors duration-150 ease-out hover:text-gray-12"
-          >
+          <TextLink key={link.href} href={link.href}>
             {link.label}
-          </a>
+          </TextLink>
         ))}
       </nav>
     </>

@@ -5,18 +5,12 @@ import { useLanyard, type Types } from "use-lanyard";
 import { statusDot, describePresence } from "@/lib/presence";
 import { useHydrated } from "@/lib/useHydrated";
 
-// The socket reports no errors, so silence past this point counts as a failure.
 const SOCKET_GRACE_MS = 4000;
 
-type StatusLineProps = {
-  discordID: Types.Snowflake;
-  initialData: Types.Presence | undefined;
-};
-
-export function StatusLine({ discordID, initialData }: StatusLineProps) {
-  const live = useLanyard(discordID, { initialData });
+export function StatusLine({ discordID }: { discordID: Types.Snowflake }) {
+  const live = useLanyard(discordID);
   const hydrated = useHydrated();
-  const presence = hydrated ? live : initialData;
+  const presence = hydrated ? live : undefined;
 
   const [socketGaveUp, setSocketGaveUp] = useState(false);
   useEffect(() => {
