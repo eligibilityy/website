@@ -2,17 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Collection } from "@/content/types";
 
-export function EntryList({ collection }: { collection: Collection }) {
+export function EntryList({
+  collection,
+  staggerFrom = 0,
+}: {
+  collection: Collection;
+  staggerFrom?: number;
+}) {
   const { entries, basePath } = collection;
-  // Rows only reserve a thumbnail slot when the collection uses covers at all.
   const hasCovers = entries.some((entry) => entry.cover !== undefined);
 
   return (
     <ul>
-      {entries.map((entry) => (
+      {entries.map((entry, i) => (
         <li
           key={entry.slug}
-          className="border-t border-gray-4 first:border-t-0"
+          className="stagger border-t border-gray-4 first:border-t-0"
+          style={{ "--stagger": staggerFrom + i }}
         >
           <Link
             href={`${basePath}/${entry.slug}`}
