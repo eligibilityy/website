@@ -2,94 +2,78 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { getSnapshot, type SnapshotArtist, type SnapshotEdge } from "./data";
+import type { SnapshotArtist, SnapshotEdge } from "./data";
+import { HEIGHT, WIDTH, nodeRadius, type Point } from "./layout";
 import {
   connectedComponents,
   dijkstra,
   edgeKey,
+  forestAfter,
   kruskalSteps,
   maximumSpanningEdges,
   neighborsOf,
 } from "./graph";
-import { Toggle } from "@base-ui/react/toggle";
-import { ToggleGroup } from "@base-ui/react/toggle-group";
+import { ArtistCombobox, ModeTabs, WeightSlider, type Mode } from "./controls";
 import { Button } from "@base-ui/react/button";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ArrowPathIcon,
+  ArrowsPointingInIcon,
+  MinusIcon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
 } from "@heroicons/react/24/solid";
 
-const WIDTH = 720;
-const HEIGHT = 460;
-const MAX_NODES = 48;
+type Camera = { x: number; y: number; w: number };
 
-type SimNode = {
-  name: string;
-  plays: number;
-  image: string | null;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-};
+const HOME: Camera = { x: 0, y: 0, w: WIDTH };
 
-export function MusicGraph() {
-  const snapshot = getSnapshot();
-  if (snapshot.artists.length === 0) return <EmptyGraph />;
-  return (
-    <Graph
-      artists={snapshot.artists}
-      edges={snapshot.edges}
-      period={snapshot.period}
-      generatedAt={snapshot.generatedAt}
-    />
-  );
+const LABELLED_BY_DEFAULT = 15;
+
+const clamp = (v: number, min: number, max: number) =>
+  Math.min(Math.max(v, min), max);
+
+function zoomCamera(prev: Camera, fx: number, fy: number, factor: number) {
+  const h = (prev.w * HEIGHT) / WIDTH;
+  const px = prev.x + fx * prev.w;
+  const py = prev.y + fy * h;
+  const w = clamp(prev.w * factor, 80, WIDTH * 2);
+  const scale = w / prev.w;
+  const nh = (w * HEIGHT) / WIDTH;
+  return {
+    w,
+    x: clamp(px - (px - prev.x) * scale, -w, WIDTH),
+    y: clamp(py - (py - prev.y) * scale, -nh, HEIGHT),
+  };
 }
 
-function EmptyGraph() {
-  return (
-    <div className="rounded-lg border border-dashed border-gray-6 bg-gray-2 p-6 text-sm text-gray-11">
-      No listening data yet. Run{" "}
-      <code className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.95em] text-gray-12">
-        bun scripts/fetch-lastfm-snapshot.mjs
-      </code>{" "}
-      with <code className="font-mono text-gray-12">LASTFM_API_KEY</code> and{" "}
-      <code className="font-mono text-gray-12">LASTFM_USERNAME</code> set to
-      generate the snapshot this demo reads.
-    </div>
-  );
-}
-
-function Graph({
-  artists,
+export function GraphView({
+  artists: nodes,
   edges: allEdges,
+  positions,
   period,
   generatedAt,
 }: {
   artists: SnapshotArtist[];
   edges: SnapshotEdge[];
+  positions: Record<string, Point>;
   period: string;
   generatedAt: string | null;
 }) {
-  const nodes = useMemo(() => artists.slice(0, MAX_NODES), [artists]);
-  const names = useMemo(() => new Set(nodes.map((a) => a.name)), [nodes]);
   const nameList = useMemo(() => nodes.map((a) => a.name), [nodes]);
 
-  const [positions, setPositions] = useState<SimNode[] | null>(null);
-  const [mode, setMode] = useState<"graph" | "tree">("graph");
-  const [from, setFrom] = useState(nameList[0] ?? "");
-  const [to, setTo] = useState(nameList[1] ?? "");
+  const [mode, setMode] = useState<Mode>("graph");
+  const [from, setFrom] = useState<string | null>(null);
+  const [to, setTo] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [cam, setCam] = useState({ x: 0, y: 0, w: WIDTH });
-  const [selected, setSelected] = useState<string[]>([]);
+  const [cam, setCam] = useState<Camera>(HOME);
+  const [zoomHint, setZoomHint] = useState(false);
   const [kruskalStep, setKruskalStep] = useState<number | null>(null);
   const [isPlayingKruskal, setIsPlayingKruskal] = useState(false);
   const [hoveredEdge, setHoveredEdge] = useState<SnapshotEdge | null>(null);
   const [weightThreshold, setWeightThreshold] = useState(0);
-  const [detailsNode, setDetailsNode] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const graphId = useId();
   const dragRef = useRef<{
@@ -105,114 +89,42 @@ function Graph({
   const camH = (cam.w * HEIGHT) / WIDTH;
 
   const edges = useMemo(
-    () =>
-      allEdges.filter(
-        (e) =>
-          names.has(e.source) &&
-          names.has(e.target) &&
-          e.weight >= weightThreshold,
-      ),
-    [allEdges, names, weightThreshold],
+    () => allEdges.filter((e) => e.weight >= weightThreshold),
+    [allEdges, weightThreshold],
   );
 
   useEffect(() => {
-    const sim: SimNode[] = nodes.map((artist, i) => {
-      const angle = (i / Math.max(nodes.length, 1)) * Math.PI * 2;
-      return {
-        name: artist.name,
-        plays: artist.plays,
-        image: artist.image,
-        x: Math.cos(angle) * 380,
-        y: Math.sin(angle) * 260,
-        vx: 0,
-        vy: 0,
-      };
-    });
-    const byName = new Map(sim.map((n) => [n.name, n]));
-    const REPULSION = 90000;
-    const LINK = 0.02;
-    const REST = 150;
-    const GRAVITY = 0.012;
-    let alpha = 1;
-    let raf = 0;
-
-    const tick = () => {
-      for (let i = 0; i < sim.length; i++) {
-        for (let j = i + 1; j < sim.length; j++) {
-          const a = sim[i];
-          const b = sim[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const d2 = dx * dx + dy * dy + 900;
-          const d = Math.sqrt(d2);
-          const f = Math.min(REPULSION / d2, 8) * alpha;
-          const ux = dx / d;
-          const uy = dy / d;
-          a.vx -= ux * f;
-          a.vy -= uy * f;
-          b.vx += ux * f;
-          b.vy += uy * f;
-        }
-      }
-      for (const edge of edges) {
-        const a = byName.get(edge.source);
-        const b = byName.get(edge.target);
-        if (!a || !b) continue;
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const d = Math.hypot(dx, dy) || 1;
-        const f = ((d - REST) * LINK) / d;
-        a.vx += dx * f * alpha;
-        a.vy += dy * f * alpha;
-        b.vx -= dx * f * alpha;
-        b.vy -= dy * f * alpha;
-      }
-      for (const n of sim) {
-        n.vx = (n.vx + (0 - n.x) * GRAVITY) * 0.8;
-        n.vy = (n.vy + (0 - n.y) * GRAVITY) * 0.8;
-        n.x += n.vx;
-        n.y += n.vy;
-      }
-      alpha *= 0.972;
-      setPositions(sim.map((n) => ({ ...n })));
-      if (alpha > 0.015) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [nodes, edges]);
-
-  // Wheel zoom needs a non-passive listener so the page doesn't scroll.
-  // The <svg> only mounts once the simulation produces positions.
-  const hasPositions = positions !== null;
-  useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
+    let hintTimer: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) {
+        setZoomHint(true);
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => setZoomHint(false), 1200);
+        return;
+      }
       e.preventDefault();
+      setZoomHint(false);
       const rect = svg.getBoundingClientRect();
-      setCam((prev) => {
-        const h = (prev.w * HEIGHT) / WIDTH;
-        const px = ((e.clientX - rect.left) / rect.width) * prev.w + prev.x;
-        const py = ((e.clientY - rect.top) / rect.height) * h + prev.y;
-        const w = Math.min(
-          Math.max(prev.w * Math.exp(e.deltaY * 0.0016), 80),
-          WIDTH * 2,
-        );
-        const scale = w / prev.w;
-        const nh = (w * HEIGHT) / WIDTH;
-        return {
-          w,
-          x: Math.min(Math.max(px - (px - prev.x) * scale, -w), WIDTH),
-          y: Math.min(Math.max(py - (py - prev.y) * scale, -nh), HEIGHT),
-        };
-      });
+      setCam((prev) =>
+        zoomCamera(
+          prev,
+          (e.clientX - rect.left) / rect.width,
+          (e.clientY - rect.top) / rect.height,
+          Math.exp(e.deltaY * 0.0016),
+        ),
+      );
     };
     svg.addEventListener("wheel", onWheel, { passive: false });
-    return () => svg.removeEventListener("wheel", onWheel);
-  }, [hasPositions]);
+    return () => {
+      svg.removeEventListener("wheel", onWheel);
+      clearTimeout(hintTimer);
+    };
+  }, []);
 
   function onPointerDown(e: ReactPointerEvent<SVGSVGElement>) {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.pointerType === "touch") return;
     dragRef.current = {
       x: e.clientX,
       y: e.clientY,
@@ -232,9 +144,10 @@ function Graph({
     const dy = e.clientY - drag.startY;
     const distance = Math.sqrt(dx * dx + dy * dy);
 
-    if (distance > 5) {
+    if (!drag.moved && distance > 5) {
       drag.moved = true;
       justDraggedRef.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
     }
 
     if (drag.moved) {
@@ -243,15 +156,14 @@ function Graph({
       const dyWorld = ((e.clientY - drag.y) / rect.height) * camH;
       setCam((prev) => ({
         ...prev,
-        x: Math.min(Math.max(drag.vx - dxWorld, -prev.w), WIDTH),
-        y: Math.min(Math.max(drag.vy - dyWorld, -camH), HEIGHT),
+        x: clamp(drag.vx - dxWorld, -prev.w, WIDTH),
+        y: clamp(drag.vy - dyWorld, -(prev.w * HEIGHT) / WIDTH, HEIGHT),
       }));
     }
   }
 
   function onPointerUp() {
     dragRef.current = null;
-    // Reset justDragged after a short delay to allow click to fire
     setTimeout(() => {
       justDraggedRef.current = false;
     }, 0);
@@ -311,14 +223,24 @@ function Graph({
   );
   const maxKruskalStep = kruskal.length;
 
-  // When Kruskal is stepped, compute which edge is currently highlighted
-  const kruskalCurrentEdge = useMemo(() => {
-    if (kruskalStep === null || kruskal.length === 0) return null;
-    const step = kruskal[Math.min(kruskalStep, kruskal.length - 1)];
-    return step?.edge ?? null;
-  }, [kruskalStep, kruskal]);
+  const forest = useMemo(
+    () =>
+      mode === "tree"
+        ? forestAfter(nameList, kruskal, kruskalStep ?? kruskal.length - 1)
+        : null,
+    [mode, nameList, kruskal, kruskalStep],
+  );
+  const indexByName = useMemo(
+    () => new Map(nameList.map((name, i) => [name, i])),
+    [nameList],
+  );
+  function treeColor(name: string): string | null {
+    const tree = forest?.get(name);
+    if (!tree || tree.size < 2) return null; // a lone vertex isn't a tree yet
+    const hue = ((indexByName.get(tree.root) ?? 0) * 137.508) % 360;
+    return `hsl(${hue.toFixed(1)} 70% 62%)`;
+  }
 
-  // Handle Kruskal animation playback
   useEffect(() => {
     if (!isPlayingKruskal) return;
     if (kruskalStep === null) return;
@@ -327,49 +249,49 @@ function Graph({
       setIsPlayingKruskal(false);
       return;
     }
-    const timeout = setTimeout(() => {
-      setKruskalStep((prev) => (prev === null ? 0 : prev + 1));
-    }, 150);
+    const timeout = setTimeout(
+      () => setKruskalStep((prev) => (prev === null ? 0 : prev + 1)),
+      kruskal[kruskalStep]?.accepted ? 180 : 70,
+    );
     return () => clearTimeout(timeout);
-  }, [isPlayingKruskal, kruskalStep, maxKruskalStep]);
-
-  const view = useMemo(() => {
-    if (!positions) return null;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const n of positions) {
-      minX = Math.min(minX, n.x);
-      maxX = Math.max(maxX, n.x);
-      minY = Math.min(minY, n.y);
-      maxY = Math.max(maxY, n.y);
-    }
-    const pad = 90;
-    const spanX = Math.max(maxX - minX + pad * 2, 1);
-    const spanY = Math.max(maxY - minY + pad * 2, 1);
-    const scale = Math.min(WIDTH / spanX, HEIGHT / spanY);
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
-    const project = (x: number, y: number) => ({
-      x: WIDTH / 2 + (x - cx) * scale,
-      y: HEIGHT / 2 + (y - cy) * scale,
-    });
-    const byName = new Map(positions.map((n) => [n.name, n]));
-    return { project, byName };
-  }, [positions]);
+  }, [isPlayingKruskal, kruskalStep, maxKruskalStep, kruskal]);
 
   const maxPlays = nodes[0]?.plays ?? 1;
   const maxWeight = useMemo(
-    () => Math.max(...edges.map((e) => e.weight), 1),
-    [edges],
+    () => allEdges.reduce((max, e) => Math.max(max, e.weight), 0) || 1,
+    [allEdges],
   );
   const artistByName = useMemo(
     () => new Map(nodes.map((a) => [a.name, a])),
     [nodes],
   );
 
+  const topByPlays = useMemo(
+    () =>
+      new Set(
+        [...nodes]
+          .sort((a, b) => b.plays - a.plays)
+          .slice(0, LABELLED_BY_DEFAULT)
+          .map((a) => a.name),
+      ),
+    [nodes],
+  );
+  const zoomedIn = cam.w <= WIDTH * 0.6;
+
   const hoveredArtist = hovered ? artistByName.get(hovered) : undefined;
+  const hoveredLinks = useMemo(
+    () =>
+      hovered === null
+        ? []
+        : edges
+            .filter((e) => e.source === hovered || e.target === hovered)
+            .sort((a, b) => b.weight - a.weight)
+            .map((e) => ({
+              neighbor: e.source === hovered ? e.target : e.source,
+              weight: e.weight,
+            })),
+    [edges, hovered],
+  );
   const hoveredEdgeVisible =
     hoveredEdge !== null &&
     edges.some(
@@ -395,39 +317,45 @@ function Graph({
     return componentColors[compId % componentColors.length];
   }
 
+  const detailsNode = to ?? from;
+
+  function isPicked(name: string) {
+    return mode === "graph" && (name === from || name === to);
+  }
+
+  function isDimmed(name: string) {
+    return hovered !== null && hovered !== name && !hoverNeighbors?.has(name);
+  }
+
+  function pick(name: string) {
+    if (from === null) {
+      setFrom(name);
+    } else if (to === null) {
+      if (name === from) setFrom(null);
+      else setTo(name);
+    } else {
+      setFrom(name);
+      setTo(null);
+    }
+  }
+
+  function clearPick() {
+    setFrom(null);
+    setTo(null);
+  }
+
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-gray-4 bg-gray-2 p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ToggleGroup
-          aria-label="Graph view"
-          value={[mode]}
-          onValueChange={(value) => {
-            if (value.length > 0) {
-              const newMode = value[0] as "graph" | "tree";
-              setMode(newMode);
-              setKruskalStep(null);
-              setIsPlayingKruskal(false);
-              setSelected([]);
-              setDetailsNode(null);
-            }
+        <ModeTabs
+          value={mode}
+          onValueChange={(newMode) => {
+            setMode(newMode);
+            setKruskalStep(null);
+            setIsPlayingKruskal(false);
+            clearPick();
           }}
-          className="flex gap-px rounded-lg border border-gray-4 bg-gray-1 p-0.5 text-sm"
-        >
-          <Toggle
-            value="graph"
-            aria-label="Taste graph"
-            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-gray-4 data-pressed:font-medium data-pressed:text-gray-12 data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
-          >
-            Taste graph
-          </Toggle>
-          <Toggle
-            value="tree"
-            aria-label="Spanning tree"
-            className="rounded-md px-2.5 py-1 transition-colors duration-150 data-pressed:bg-gray-4 data-pressed:font-medium data-pressed:text-gray-12 data-unpressed:text-gray-11 data-unpressed:hover:text-gray-12"
-          >
-            Spanning tree
-          </Toggle>
-        </ToggleGroup>
+        />
         {mode === "tree" && (
           <div className="flex items-center gap-1">
             <Button
@@ -457,7 +385,9 @@ function Graph({
             <Button
               type="button"
               onClick={() => {
-                if (kruskalStep === null) {
+                const atEnd =
+                  kruskalStep !== null && kruskalStep >= kruskal.length - 1;
+                if (kruskalStep === null || atEnd) {
                   setKruskalStep(0);
                   setIsPlayingKruskal(true);
                 } else {
@@ -502,28 +432,20 @@ function Graph({
           </div>
         )}
         <span className="text-xs text-gray-9">
-          {nodes.length} · {edges.length}
+          {nodes.length} vertices · {edges.length} edges
           {mode === "tree" && ` · ${isTree ? "tree" : "forest"} (${mst.size})`}
           {componentCount > 1 && ` · ${componentCount} components`}
         </span>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-9">Weight:</span>
-          <input
-            type="range"
-            min="0"
-            max={maxWeight}
-            step="0.5"
-            value={weightThreshold}
-            onChange={(e) => {
-              setWeightThreshold(parseFloat(e.target.value));
-              setKruskalStep(null);
-              setIsPlayingKruskal(false);
-              setHoveredEdge(null);
-            }}
-            className="w-24"
-          />
-          <span className="text-xs text-gray-9">{weightThreshold.toFixed(1)}</span>
-        </div>
+        <WeightSlider
+          value={weightThreshold}
+          max={maxWeight}
+          onValueChange={(value) => {
+            setWeightThreshold(value);
+            setKruskalStep(null);
+            setIsPlayingKruskal(false);
+            setHoveredEdge(null);
+          }}
+        />
         {generatedAt !== null && (
           <span className="ml-auto text-xs text-gray-9">
             {period} · {generatedAt.slice(0, 10)}
@@ -532,26 +454,20 @@ function Graph({
       </div>
 
       <div className="relative">
-        {view === null || positions === null ? (
-          <div className="flex h-72 items-center justify-center text-sm text-gray-9">
-            Laying out the graph…
-          </div>
-        ) : (
           <svg
             ref={svgRef}
             viewBox={`${cam.x} ${cam.y} ${cam.w} ${camH}`}
-            className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
+            className="h-auto w-full cursor-grab touch-manipulation select-none active:cursor-grabbing"
             role="group"
             aria-label="Graph of your top Last.fm artists, connected by shared tags"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            onDoubleClick={() => setCam({ x: 0, y: 0, w: WIDTH })}
           >
             <defs>
-              {positions.map((n, i) => {
-                const r = 10 + 14 * Math.sqrt(n.plays / maxPlays);
+              {nodes.map((n, i) => {
+                const r = nodeRadius(n.plays, maxPlays);
                 return (
                   <clipPath key={n.name} id={`${graphId}-artist-${i}`}>
                     <circle cx={0} cy={0} r={r - 1.5} />
@@ -561,11 +477,9 @@ function Graph({
             </defs>
 
             {edges.map((edge) => {
-              const a = view.byName.get(edge.source);
-              const b = view.byName.get(edge.target);
-              if (!a || !b) return null;
-              const pa = view.project(a.x, a.y);
-              const pb = view.project(b.x, b.y);
+              const pa = positions[edge.source];
+              const pb = positions[edge.target];
+              if (!pa || !pb) return null;
               const key = edgeKey(edge.source, edge.target);
               const touchesHover =
                 hovered !== null &&
@@ -578,7 +492,7 @@ function Graph({
 
               let stroke = "var(--color-gray-8)";
               let width = 0.8 + 2 * (edge.weight / maxWeight);
-              let opacity = mode === "tree" && !mst.has(key) ? 0.15 : 0.6;
+              let opacity = 0.6;
               if (hovered !== null && !touchesHover) opacity *= 0.2;
               if (isHoveredEdge) {
                 stroke = "var(--bubble-blue)";
@@ -595,81 +509,76 @@ function Graph({
                 }
               }
 
-              // Kruskal step-through overrides
-              if (mode === "tree" && kruskalStep !== null) {
-                const stepIndex = kruskalIndexByKey.get(key) ?? -1;
-                if (stepIndex === -1 || stepIndex > kruskalStep) {
-                  opacity = 0;
+              if (mode === "tree") {
+                const stepIndex = kruskalIndexByKey.get(key);
+                const step =
+                  stepIndex === undefined ? undefined : kruskal[stepIndex];
+                const reached =
+                  stepIndex !== undefined &&
+                  (kruskalStep === null || stepIndex <= kruskalStep);
+                const isCurrent = kruskalStep !== null && stepIndex === kruskalStep;
+
+                stroke = "var(--color-gray-8)";
+                if (!reached) {
+                  opacity = 0.12;
+                } else if (step?.accepted) {
+                  stroke = treeColor(edge.source) ?? stroke;
+                  opacity = 0.95;
                 } else {
-                  const step = kruskal[stepIndex];
-                  if (!step.accepted) {
-                    stroke = "#ef4444";
-                    opacity = 0.6;
-                  } else {
-                    stroke = "var(--bubble-blue)";
-                    opacity = 1;
-                  }
+                  opacity = 0.05;
                 }
-                if (
-                  kruskalCurrentEdge &&
-                  edge.source === kruskalCurrentEdge.source &&
-                  edge.target === kruskalCurrentEdge.target
-                ) {
+                if (isCurrent) {
                   width = 3;
                   opacity = 1;
+                  if (!step?.accepted) stroke = "#ef4444";
                 }
+                if (hovered !== null && !touchesHover) opacity *= 0.2;
               }
 
               return (
-                <line
-                  key={key}
-                  x1={pa.x}
-                  y1={pa.y}
-                  x2={pb.x}
-                  y2={pb.y}
-                  stroke={stroke}
-                  strokeWidth={width}
-                  strokeOpacity={opacity}
-                  onMouseEnter={() => setHoveredEdge(edge)}
-                  onMouseLeave={() => setHoveredEdge(null)}
-                  className="cursor-pointer"
-                />
+                <g key={key}>
+                  <line
+                    x1={pa.x}
+                    y1={pa.y}
+                    x2={pb.x}
+                    y2={pb.y}
+                    stroke={stroke}
+                    strokeWidth={width}
+                    strokeOpacity={opacity}
+                    pointerEvents="none"
+                    className="transition-[stroke,stroke-opacity] duration-150 ease-out motion-reduce:transition-none"
+                  />
+                  <line
+                    data-edge-hit
+                    x1={pa.x}
+                    y1={pa.y}
+                    x2={pb.x}
+                    y2={pb.y}
+                    stroke="transparent"
+                    strokeWidth={12}
+                    pointerEvents="stroke"
+                    onMouseEnter={() => setHoveredEdge(edge)}
+                    onMouseLeave={() => setHoveredEdge(null)}
+                    className="cursor-pointer"
+                  />
+                </g>
               );
             })}
 
-            {positions.map((n, i) => {
-              const p = view.project(n.x, n.y);
-              const r = 10 + 14 * Math.sqrt(n.plays / maxPlays);
+            {nodes.map((n, i) => {
+              const p = positions[n.name];
+              const r = nodeRadius(n.plays, maxPlays);
               const active =
                 hovered === n.name ||
                 (pathNodes.size > 0 && pathNodes.has(n.name));
-              const dimmed =
-                hovered !== null &&
-                hovered !== n.name &&
-                !hoverNeighbors?.has(n.name);
-              const isSelected = mode === "graph" && selected.includes(n.name);
+              const dimmed = isDimmed(n.name);
+              const isSelected = isPicked(n.name);
               const nodeColor = getNodeColor(n.name);
+              const tree = mode === "tree" ? treeColor(n.name) : null;
 
               function activateNode() {
                 if (mode === "tree") return;
-                if (detailsNode === n.name) {
-                  setDetailsNode(null);
-                  return;
-                }
-                setDetailsNode(n.name);
-                if (selected.length === 0) {
-                  setSelected([n.name]);
-                } else if (selected.length === 1) {
-                  if (selected[0] !== n.name) {
-                    setSelected([selected[0], n.name]);
-                    setFrom(selected[0]);
-                    setTo(n.name);
-                  } else {
-                    setSelected([]);
-                  }
-                } else {
-                  setSelected([n.name]);
-                }
+                pick(n.name);
               }
 
               function handleNodeClick(e: React.MouseEvent) {
@@ -704,13 +613,17 @@ function Graph({
                     r={r}
                     fill="var(--gray-1)"
                     stroke={
-                      isSelected
+                      tree ??
+                      (isSelected
                         ? nodeColor
                         : active
                           ? "var(--bubble-blue)"
-                          : "var(--color-gray-7)"
+                          : "var(--color-gray-7)")
                     }
-                    strokeWidth={isSelected ? 3 : active ? 2.5 : 1.2}
+                    strokeWidth={
+                      tree !== null ? 2.5 : isSelected ? 3 : active ? 2.5 : 1.2
+                    }
+                    className="transition-[stroke] duration-150 ease-out motion-reduce:transition-none"
                   />
                   {n.image !== null && (
                     <image
@@ -723,29 +636,90 @@ function Graph({
                       clipPath={`url(#${graphId}-artist-${i})`}
                     />
                   )}
-                  <text
-                    y={r + 13}
-                    textAnchor="middle"
-                    fontSize="11"
-                    fill={isSelected ? nodeColor : "var(--color-gray-11)"}
-                    stroke="var(--gray-2)"
-                    strokeWidth="3.5"
-                    style={{ paintOrder: "stroke" }}
-                    className="pointer-events-none select-none"
-                  >
-                    {n.name}
-                  </text>
                 </g>
               );
             })}
+
+            <g aria-hidden="true" className="pointer-events-none select-none">
+              {nodes.map((n) => {
+                const show =
+                  zoomedIn ||
+                  topByPlays.has(n.name) ||
+                  n.name === hovered ||
+                  hoverNeighbors?.has(n.name) ||
+                  isPicked(n.name) ||
+                  pathNodes.has(n.name);
+                if (!show) return null;
+                const p = positions[n.name];
+                return (
+                  <text
+                    key={n.name}
+                    x={p.x}
+                    y={p.y + nodeRadius(n.plays, maxPlays) + 13}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fill={
+                      isPicked(n.name)
+                        ? getNodeColor(n.name)
+                        : "var(--color-gray-11)"
+                    }
+                    stroke="var(--gray-2)"
+                    strokeWidth="3.5"
+                    opacity={isDimmed(n.name) ? 0.3 : 1}
+                    style={{ paintOrder: "stroke" }}
+                  >
+                    {n.name}
+                  </text>
+                );
+              })}
+            </g>
           </svg>
-        )}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-md bg-gray-1/70 text-sm text-gray-12 transition-opacity duration-150 ease-out ${zoomHint ? "opacity-100" : "opacity-0"}`}
+        >
+          Hold Ctrl (or ⌘) while scrolling to zoom
+        </div>
+        <div className="absolute top-1 right-1 flex flex-col gap-px rounded-lg border border-gray-4 bg-gray-1 p-0.5">
+          {[
+            {
+              label: "Zoom in",
+              Icon: PlusIcon,
+              onClick: () => setCam((prev) => zoomCamera(prev, 0.5, 0.5, 1 / 1.4)),
+              disabled: cam.w <= 80,
+            },
+            {
+              label: "Zoom out",
+              Icon: MinusIcon,
+              onClick: () => setCam((prev) => zoomCamera(prev, 0.5, 0.5, 1.4)),
+              disabled: cam.w >= WIDTH * 2,
+            },
+            {
+              label: "Reset view",
+              Icon: ArrowsPointingInIcon,
+              onClick: () => setCam(HOME),
+              disabled: cam === HOME,
+            },
+          ].map(({ label, Icon, onClick, disabled }) => (
+            <Button
+              key={label}
+              type="button"
+              onClick={onClick}
+              disabled={disabled}
+              aria-label={label}
+              title={label}
+              className="rounded-md p-1 text-gray-11 hover:text-gray-12 data-disabled:opacity-40"
+            >
+              <Icon className="size-3.5" />
+            </Button>
+          ))}
+        </div>
         {hoveredEdgeVisible && hoveredEdge && (
           <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg border border-gray-4 bg-gray-1 px-3 py-2 text-xs">
             <div className="font-medium text-gray-12">
               {hoveredEdge.source} ↔ {hoveredEdge.target}
             </div>
-            <div className="text-gray-9">weight {hoveredEdge.weight.toFixed(1)}</div>
+            <div className="text-gray-9">weight {hoveredEdge.weight.toFixed(2)}</div>
             {hoveredEdge.sharedTags && hoveredEdge.sharedTags.length > 0 && (
               <div className="mt-1 text-gray-11">
                 {hoveredEdge.sharedTags.slice(0, 5).join(", ")}
@@ -754,88 +728,59 @@ function Graph({
             )}
           </div>
         )}
+        {hoveredArtist !== undefined && (
+          <AdjacencyOverlay
+            artist={hoveredArtist}
+            links={hoveredLinks}
+            side={
+              (positions[hoveredArtist.name]?.x ?? 0) - cam.x > cam.w / 2
+                ? "left"
+                : "right"
+            }
+          />
+        )}
       </div>
 
       {mode === "graph" && (
         <div className="space-y-2">
           <div className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:gap-3">
             <span className="shrink-0 text-gray-11">Shortest path:</span>
-            <select
+            <ArtistCombobox
+              label="Path start"
+              artists={nodes}
               value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-gray-1 px-2 py-1.5 text-sm text-gray-12"
-              aria-label="Path start artist"
-            >
-              {nameList.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-            <ArrowRightIcon className="size-4 shrink-0 text-gray-9" />
-            <select
+              onValueChange={setFrom}
+            />
+            <ArrowRightIcon className="hidden size-4 shrink-0 text-gray-9 sm:block" />
+            <ArtistCombobox
+              label="Path end"
+              artists={nodes}
               value={to}
-              onChange={(e) => setTo(e.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-gray-4 bg-gray-1 px-2 py-1.5 text-sm text-gray-12"
-              aria-label="Path end artist"
-            >
-              {nameList.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
+              onValueChange={setTo}
+            />
           </div>
-          <span className="min-w-0 text-xs text-gray-11 sm:max-w-56">
-            {from === to ? (
-              "pick two different artists"
-            ) : path === null ? (
-              <span className="text-gray-9">no path.</span>
-            ) : (
-              <span title={path.path.join(" → ")} className="block truncate">
-                {path.path.join(" → ")}
-              </span>
-            )}
-          </span>
-        </div>
-      )}
-
-      {hovered !== null && detailsNode === null && (
-        <div className="rounded-lg border border-gray-4 bg-gray-1 p-3 text-sm">
-          <div className="mb-2 font-medium text-gray-12">
-            {hoveredArtist?.name} ⋅ Adjacency list
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {edges
-              .filter((e) => e.source === hovered || e.target === hovered)
-              .sort((a, b) => b.weight - a.weight)
-              .map((e) => {
-                const neighbor = e.source === hovered ? e.target : e.source;
-                return (
-                  <div
-                    key={neighbor}
-                    className="flex items-center gap-2 rounded-md border border-gray-4 bg-gray-2 px-2 py-1"
-                  >
-                    <span className="text-gray-12">{neighbor}</span>
-                    <span className="text-xs text-gray-9">
-                      weight {e.weight.toFixed(1)}
-                    </span>
-                    {e.sharedTags && e.sharedTags.length > 0 && (
-                      <span className="text-xs text-gray-9">
-                        ({e.sharedTags.slice(0, 3).join(", ")}
-                        {e.sharedTags.length > 3 ? "..." : ""})
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            {edges.filter((e) => e.source === hovered || e.target === hovered)
-              .length === 0 && (
+          <p className="text-xs text-gray-11">
+            {from === null || to === null ? (
               <span className="text-gray-9">
-                no connections (isolated vertex)
+                Pick two artists, here or by clicking them in the graph.
               </span>
+            ) : from === to ? (
+              "Pick two different artists."
+            ) : path === null ? (
+              <span className="text-gray-9">
+                No path: they&apos;re in different components.
+              </span>
+            ) : (
+              <>
+                {path.path.join(" → ")}
+                <span className="text-gray-9">
+                  {" "}
+                  · {path.path.length - 1}{" "}
+                  {path.path.length === 2 ? "edge" : "edges"}
+                </span>
+              </>
             )}
-          </div>
+          </p>
         </div>
       )}
 
@@ -852,9 +797,9 @@ function Graph({
             </div>
             <button
               type="button"
-              onClick={() => setDetailsNode(null)}
+              onClick={clearPick}
               className="text-gray-9 hover:text-gray-12"
-              aria-label="Close details"
+              aria-label="Clear selection"
             >
               ×
             </button>
@@ -889,7 +834,7 @@ function Graph({
                     >
                       <span className="text-gray-12">{neighbor}</span>
                       <span className="text-xs text-gray-9">
-                        {e.weight.toFixed(1)}
+                        {e.weight.toFixed(2)}
                       </span>
                     </div>
                   );
@@ -911,22 +856,64 @@ function Graph({
               const acceptedCount = kruskal
                 .slice(0, Math.min(kruskalStep + 1, kruskal.length))
                 .filter((s) => s.accepted).length;
-              if (step.accepted) {
-                return `+ ${step.edge.source} ↔ ${step.edge.target} · ${acceptedCount}`;
-              } else {
-                return `✕ ${step.edge.source} ↔ ${step.edge.target} (cycle) · ${acceptedCount}`;
-              }
+              const pair = `${step.edge.source} ↔ ${step.edge.target}`;
+              const count = `${acceptedCount} ${acceptedCount === 1 ? "edge" : "edges"} kept`;
+              return step.accepted
+                ? `+ ${pair} joins two trees · ${count}`
+                : `✕ ${pair}: both ends are already in the same tree, so it would close a cycle · ${count}`;
             })()
           : mode === "tree" && edges.length === 0
             ? "no edges at this weight threshold"
-            : detailsNode !== null
-            ? `${artistByName.get(detailsNode)?.name} · click again to close`
+            : from !== null && to === null
+            ? `${from} picked · click another artist for a path, or ${from} again to unpick`
             : hoveredArtist !== undefined
               ? `${hoveredArtist.name} · ${hoveredArtist.plays.toLocaleString()} plays`
               : mode === "tree"
                 ? "Kruskal: strongest edges that never form a cycle"
                 : "Click node for details · click two for path · hover edge for tags"}
       </p>
+    </div>
+  );
+}
+
+const OVERLAY_ROWS = 6;
+
+function AdjacencyOverlay({
+  artist,
+  links,
+  side,
+}: {
+  artist: SnapshotArtist;
+  links: { neighbor: string; weight: number }[];
+  side: "left" | "right";
+}) {
+  return (
+    <div
+      className={`pointer-events-none absolute top-2 w-56 rounded-lg border border-gray-4 bg-gray-1/95 p-3 text-xs ${side === "left" ? "left-2" : "right-10"}`}
+    >
+      <div className="font-medium text-gray-12">{artist.name}</div>
+      <div className="mb-2 text-gray-9">
+        {artist.plays.toLocaleString()} plays · adjacency list
+      </div>
+      {links.length === 0 ? (
+        <div className="text-gray-9">No connections (isolated vertex)</div>
+      ) : (
+        <ul className="flex flex-col gap-1">
+          {links.slice(0, OVERLAY_ROWS).map(({ neighbor, weight }) => (
+            <li key={neighbor} className="flex justify-between gap-3">
+              <span className="truncate text-gray-12">{neighbor}</span>
+              <span className="shrink-0 text-gray-9 tabular-nums">
+                {weight.toFixed(2)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {links.length > OVERLAY_ROWS && (
+        <div className="mt-1 text-gray-9">
+          +{links.length - OVERLAY_ROWS} more
+        </div>
+      )}
     </div>
   );
 }

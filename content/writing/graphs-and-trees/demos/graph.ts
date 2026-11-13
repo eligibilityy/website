@@ -145,6 +145,7 @@ export function kruskalSteps(
   const parent = new Map(nodeNames.map((name) => [name, name]));
 
   function find(name: string): string {
+    if (!parent.has(name)) return name;
     let root = name;
     while (parent.get(root) !== root) root = parent.get(root) ?? root;
     let cursor = name;
@@ -171,4 +172,38 @@ export function kruskalSteps(
     }
   }
   return steps;
+}
+
+export type TreeMembership = { root: string; size: number };
+
+export function forestAfter(
+  nodeNames: string[],
+  steps: KruskalStep[],
+  upTo: number,
+): Map<string, TreeMembership> {
+  const parent = new Map(nodeNames.map((name) => [name, name]));
+  const size = new Map(nodeNames.map((name) => [name, 1]));
+  const find = (name: string) => {
+    let root = name;
+    while (parent.has(root) && parent.get(root) !== root) root = parent.get(root)!;
+    return root;
+  };
+
+  for (let i = 0; i <= upTo && i < steps.length; i++) {
+    const step = steps[i];
+    if (!step.accepted) continue;
+    let a = find(step.edge.source);
+    let b = find(step.edge.target);
+    if (a === b) continue;
+    if ((size.get(a) ?? 1) < (size.get(b) ?? 1)) [a, b] = [b, a];
+    parent.set(b, a);
+    size.set(a, (size.get(a) ?? 1) + (size.get(b) ?? 1));
+  }
+
+  return new Map(
+    nodeNames.map((name) => {
+      const root = find(name);
+      return [name, { root, size: size.get(root) ?? 1 }];
+    }),
+  );
 }
