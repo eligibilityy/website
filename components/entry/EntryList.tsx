@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Collection } from "@/content/types";
-import { ViewTransition } from "react";
 
 export function EntryList({
   collection,
@@ -26,18 +25,12 @@ export function EntryList({
             className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-12 transition-colors duration-150 ease-out hover:bg-gray-3"
           >
             {entry.cover !== undefined ? (
-              <ViewTransition
-                name={`cover-${entry.slug}`}
-                share="morph"
-                default="none"
-              >
-                <Image
-                  src={entry.cover}
-                  alt=""
-                  sizes="40px"
-                  className="h-7 w-10 shrink-0 rounded-[5px] object-cover"
-                />
-              </ViewTransition>
+              <Image
+                src={entry.cover}
+                alt=""
+                sizes="40px"
+                className="h-7 w-10 shrink-0 rounded-[5px] object-cover"
+              />
             ) : (
               hasCovers && (
                 <span className="h-7 w-10 shrink-0 rounded-[5px] border border-gray-4 bg-gray-2" />

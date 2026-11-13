@@ -4,7 +4,7 @@ import type { Collection } from "@/content/types";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon, ChevronRightIcon } from "@heroicons/react/16/solid";
-import { ViewTransition, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export function EntryDetails({
   slug,
@@ -22,21 +22,15 @@ export function EntryDetails({
   return (
     <div className="flex flex-col gap-7">
       {entry.cover !== undefined && (
-        <ViewTransition
-          name={`cover-${entry.slug}`}
-          share="morph"
-          default="none"
-        >
-          <Image
-            src={entry.cover}
-            alt={`${entry.title} cover`}
-            placeholder="blur"
-            preload
-            quality={90}
-            sizes="(min-width: 768px) 640px, 100vw"
-            className="h-auto w-full rounded-lg"
-          />
-        </ViewTransition>
+        <Image
+          src={entry.cover}
+          alt={`${entry.title} cover`}
+          placeholder="blur"
+          preload
+          quality={90}
+          sizes="(min-width: 768px) 640px, 100vw"
+          className="h-auto w-full rounded-lg"
+        />
       )}
 
       <header className="flex flex-col gap-1.5">

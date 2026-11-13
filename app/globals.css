@@ -53,15 +53,6 @@
   animation: stagger-in 250ms var(--curve-out) 120ms both;
 }
 
-::view-transition-group(.morph) {
-  animation-duration: 300ms;
-  animation-timing-function: var(--curve-in-out);
-}
-
-::view-transition-image-pair(.morph) {
-  animation-name: via-blur;
-}
-
 @keyframes page-out {
   55% {
     opacity: 0.4;
@@ -70,18 +61,6 @@
   to {
     opacity: 0;
     filter: blur(6px);
-  }
-}
-
-@keyframes via-blur {
-  30% {
-    filter: blur(3px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) {
-    animation: none;
   }
 }
 
