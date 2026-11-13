@@ -6,19 +6,15 @@ year: Nov 2026
 
 import { MusicGraph } from "./demos";
 
-A month ago, I learned about graphs and trees in my Discrete Mathematics class. While I understood the concepts in theory, I wanted to see how they could be applied to something more familiar. So, I decided to turn my Last.fm listening history into a graph and explore what it could reveal about my music taste.
+A month ago, I learned about graphs and trees in my Discrete Mathematics class. I understood them on paper, but I wanted to see them work on something I actually care about, so I turned my Last.fm listening history into a graph.
 
 ## Vertices and Edges
 
-In my graph, each artist is represented by a vertex, while an edge connects two artists that share one or more Last.fm tags. To keep the graph readable, each artist keeps only its three strongest connections, so two artists can share a tag without being directly connected.
+Each artist is a vertex. Two artists share an edge when they share Last.fm tags, the genre and style labels listeners give them. To keep the graph readable, I only keep each artist's three strongest connections.
 
-These tags describe how listeners associate an artist with particular genres, styles, and musical characteristics. Artists with overlapping tags are connected, forming relationships that might not be immediately obvious from their names or genres alone.
+Each edge has a weight from 0 to 1 for how much the two artists' tags overlap: I add up the smaller of their two scores for every tag, then divide by the sum of the larger ones. This is the weighted Jaccard similarity, where 1 means identical tags and 0 means nothing in common.
 
-Each edge also has a weight representing the strength of that shared association. For every tag, I take the smaller of the two artists' weights for it and add these up, then divide by the sum of the larger weights. This is called the weighted Jaccard similarity: it ranges from 0 (nothing in common) to 1 (identical tags), so a connection is strong only when both artists lean on the same tags, and an artist with many strong tags doesn't end up looking similar to everyone.
-
-Before comparing, I merge different spellings of the same tag, so "hip-hop" and "hip hop" count as one, and ignore tags that say nothing about the sound, like "seen live" or a country.
-
-The result is a weighted, undirected graph where artists are vertices and shared musical associations determine the connections between them.
+The result is a weighted, undirected graph with 50 artists and 99 edges.
 
 ## The Demo
 
@@ -28,34 +24,22 @@ The result is a weighted, undirected graph where artists are vertices and shared
 
 ## Paths
 
-A path is a sequence of vertices connected by edges. In this graph, finding a path between two artists lets me explore how they are connected through other artists in my listening history.
+To find the shortest path between two artists, I used Dijkstra's algorithm. The catch is that Dijkstra expects costs, where smaller is better, while my weights are similarities, where bigger is better. So I turned each weight into a cost: `c(e) = 1 / w(e)`.
 
-To find the shortest path, I use Dijkstra's algorithm. However, there is one important distinction: Dijkstra works with edge costs, where smaller values represent cheaper connections, while my graph uses similarity weights, where larger values represent stronger relationships.
-
-To make the two compatible, I transform each edge weight into a cost: `c(e) = 1 / w(e)`.
-
-This makes stronger connections cheaper to traverse and weaker connections more expensive. Dijkstra then finds the path with the lowest total transformed cost.
-
-The resulting path is not necessarily the route with the fewest artists or edges. Instead, it is the route that minimizes the combined cost of its connections, favoring stronger relationships along the way.
+This changes what "shortest" means. Brent Faiyaz and Steve Lacy share a direct edge, but it's weak (0.09), so it costs about 11.1. The route through Daniel Caesar and Leon Thomas takes three edges but only costs about 10.3, so Dijkstra picks it. The shortest path isn't the one with the fewest steps; it's the one made of the strongest connections.
 
 ## Trees
 
-A tree is a connected graph with no cycles. For a tree with `n` vertices, there are exactly `n - 1` edges, and every pair of vertices is connected by a unique path. Trees are useful for representing relationships without unnecessary loops, which is why they appear in structures such as file systems, DOM hierarchies, and decision trees.
+A tree is a connected graph with no cycles, and a tree with `n` vertices always has `n − 1` edges. A spanning tree keeps every vertex, but only enough edges to stay connected.
 
-A spanning tree is a tree that includes every vertex in a graph. It preserves connectivity while removing edges that are unnecessary for keeping the vertices connected.
+I used Kruskal's algorithm to build a maximum spanning tree, since my strongest edges are the ones worth keeping. It goes through the edges from strongest to weakest and accepts each one unless it would close a cycle. In the demo, each growing tree gets its own color, so a rejected edge explains itself: both of its ends are already the same color.
 
-There are two common approaches to finding one: a minimum spanning tree minimizes the total edge weight, while a maximum spanning tree maximizes it. Since my edge weights represent the strength of shared musical associations, a maximum spanning tree is more appropriate for this example.
-
-I use Kruskal's algorithm to construct it. The algorithm sorts edges from strongest to weakest, then considers each edge in order. An edge is accepted if it connects two previously disconnected parts of the graph; otherwise, it is rejected because adding it would create a cycle.
-
-My graph is not fully connected, so it cannot have a single spanning tree covering every artist. Instead, Kruskal's algorithm produces a maximum spanning forest: a collection of trees, one for each connected component. Each tree preserves the strongest connections within its component without introducing cycles.
+My graph isn't fully connected, so Kruskal gives a spanning forest instead: one tree for each connected component. The `n − 1` rule still checks out: 50 artists in 3 components gives 50 − 3 = 47 edges, which is exactly how many Kruskal kept.
 
 ## What I Took Away
 
-Turning my listening history into a graph gave me a different way to look at something I usually experience as a collection of songs and artists.
+The most useful thing the graph showed me was a mistake. My first version had an island of eight hip-hop artists, cut off from everyone else. Part of the reason was that many of them were tagged both "Hip-Hop" and "hip hop", which counted as two separate tags, so they looked extra similar to each other and all their strongest connections stayed inside the group. After I merged the spellings and switched to the Jaccard weights, the island joined the rest of the graph.
 
-I could see how artists were connected, trace paths between them, identify clusters, and recognize artists that had no retained connections to the rest of the graph. Concepts that initially felt abstract in class became easier to understand when I could interact with them using data from my own listening habits.
+That's when connected components stopped being just a definition from class. Counting them turned out to be a quick way to catch bad data.
 
-More importantly, I realized that graphs and trees are not just mathematical structures found in textbooks. They are ways of representing relationships, finding meaningful connections, and simplifying complex networks.
-
-Even the disconnected artists tell a story: not everything we enjoy has to belong to the same scene.
+Even the two artists left on their own tell a story: not everything I enjoy has to belong to the same scene.
