@@ -13,7 +13,7 @@ export function EntryList({
   const hasCovers = entries.some((entry) => entry.cover !== undefined);
 
   return (
-    <ul>
+    <ul className="w-full">
       {entries.map((entry, i) => (
         <li
           key={entry.slug}
@@ -22,7 +22,7 @@ export function EntryList({
         >
           <Link
             href={`${basePath}/${entry.slug}`}
-            className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-12 transition-colors duration-150 ease-out hover:bg-gray-3"
+            className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-11 transition-colors duration-150 ease-out hover:bg-gray-3"
           >
             {entry.cover !== undefined ? (
               <Image
@@ -36,14 +36,9 @@ export function EntryList({
                 <span className="h-7 w-10 shrink-0 rounded-[5px] border border-gray-4 bg-gray-2" />
               )
             )}
-            <div className="flex flex-col max-w-md">
-              <span>{entry.title}</span>
-              <span className="text-gray-11 text-sm truncate">
-                {entry.summary}
-              </span>
-            </div>
+            <span>{entry.title}</span>
             {entry.year !== undefined && (
-              <span className="ml-auto text-xs text-gray-9 tabular-nums">
+              <span className="ml-auto text-gray-9 tabular-nums">
                 {entry.year}
               </span>
             )}
