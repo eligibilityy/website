@@ -27,7 +27,7 @@ export function EntryDetails({
           alt={`${entry.title} cover`}
           placeholder="blur"
           preload
-          quality={90}
+          loading="eager"
           sizes="(min-width: 768px) 640px, 100vw"
           className="h-auto w-full rounded-lg"
         />
