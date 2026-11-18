@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Collection } from "@/content/types";
 
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink } from "@/components/PageTransition";
 import { ArrowUpRightIcon, ChevronRightIcon } from "@heroicons/react/16/solid";
 import type { ReactNode } from "react";
 
@@ -56,7 +56,7 @@ export function EntryDetails({
 
       {next !== undefined && (
         <div className="mt-4 border-t border-gray-4">
-          <Link
+          <TransitionLink
             href={`${collection.basePath}/${next.slug}`}
             className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-12 transition-colors duration-150 ease-out hover:bg-gray-3"
           >
@@ -73,7 +73,7 @@ export function EntryDetails({
               {collection.nextLabel}
               <ChevronRightIcon className="size-4" />
             </span>
-          </Link>
+          </TransitionLink>
         </div>
       )}
     </div>
