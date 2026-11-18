@@ -24,7 +24,7 @@ export type EntryFile = {
 export type Collection = {
   entries: Entry[];
   content: Record<string, MDXContent | undefined>;
-  basePath: "/work" | "/writing";
+  basePath: "/work" | "/showcase" | "/writing";
   nextLabel: string;
   getEntry(slug: string): Entry | undefined;
   getNextEntry(slug: string): Entry | undefined;

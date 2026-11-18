@@ -3,6 +3,7 @@ import { StaggerItem, StaggerRoot } from "@/components/Stagger";
 import { StatusLine } from "@/components/presence/StatusLine";
 import { TextLink } from "@/components/TextLink";
 import { collection as work } from "@/content/projects";
+import { collection as showcase } from "@/content/showcase";
 import { collection as writing } from "@/content/writing";
 import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
@@ -15,6 +16,7 @@ const links = [
 
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
+  { id: "showcase", title: "Showcase", collection: showcase },
   { id: "writing", title: "Writing", collection: writing },
 ];
 
