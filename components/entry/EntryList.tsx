@@ -1,26 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink } from "@/components/PageTransition";
+import { StaggerItem } from "@/components/Stagger";
 import type { Collection } from "@/content/types";
 
-export function EntryList({
-  collection,
-  staggerFrom = 0,
-}: {
-  collection: Collection;
-  staggerFrom?: number;
-}) {
+export function EntryList({ collection }: { collection: Collection }) {
   const { entries, basePath } = collection;
   const hasCovers = entries.some((entry) => entry.cover !== undefined);
 
   return (
     <ul className="w-full">
-      {entries.map((entry, i) => (
-        <li
+      {entries.map((entry) => (
+        <StaggerItem
+          as="li"
           key={entry.slug}
-          className="stagger border-t border-gray-4 first:border-t-0"
-          style={{ "--stagger": staggerFrom + i }}
+          className="border-t border-gray-4 first:border-t-0"
         >
-          <Link
+          <TransitionLink
             href={`${basePath}/${entry.slug}`}
             className="-mx-3 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-11 transition-colors duration-150 ease-out hover:bg-gray-3"
           >
@@ -42,8 +37,8 @@ export function EntryList({
                 {entry.date}
               </span>
             )}
-          </Link>
-        </li>
+          </TransitionLink>
+        </StaggerItem>
       ))}
     </ul>
   );

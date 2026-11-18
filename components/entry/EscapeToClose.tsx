@@ -1,10 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useNavigate } from "@/components/PageTransition";
 import { useEffect } from "react";
 
 export function EscapeToClose({ href }: { href: string }) {
-  const router = useRouter();
+  const navigate = useNavigate();
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -15,12 +15,12 @@ export function EscapeToClose({ href }: { href: string }) {
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable]")) return;
 
-      router.push(href);
+      navigate(href);
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [router, href]);
+  }, [navigate, href]);
 
   return null;
 }

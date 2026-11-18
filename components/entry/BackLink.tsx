@@ -1,16 +1,16 @@
-import Link from "next/link";
+import { TransitionLink } from "@/components/PageTransition";
 import { EscapeToClose } from "./EscapeToClose";
 
 export function BackLink() {
   return (
     <>
       <EscapeToClose href="/" />
-      <Link
+      <TransitionLink
         href="/"
         className="self-start transition-colors duration-150 ease-out hover:text-gray-12"
       >
         ‹ Back
-      </Link>
+      </TransitionLink>
     </>
   );
 }

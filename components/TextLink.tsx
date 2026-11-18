@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink } from "@/components/PageTransition";
 import type { ReactNode } from "react";
 
 type TextLinkProps = {
@@ -17,9 +17,9 @@ export function TextLink({
 }: TextLinkProps) {
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={className}>
+      <TransitionLink href={href} className={className}>
         {children}
-      </Link>
+      </TransitionLink>
     );
   }
 
