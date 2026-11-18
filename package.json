@@ -21,8 +21,11 @@
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "rehype-pretty-code": "^0.14.6",
     "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
+    "shiki": "^4.6.0",
     "use-lanyard": "^2.0.0"
   },
   "devDependencies": {
