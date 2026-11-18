@@ -37,7 +37,7 @@ export function EntryDetails({
         <h1 className="font-medium text-gray-12">{entry.title}</h1>
         <p>{entry.summary}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="text-gray-9">{entry.year}</span>
+          <span className="text-gray-9">{entry.date}</span>
           {entry.url !== undefined && (
             <ExternalLink href={entry.url}>Visit site</ExternalLink>
           )}

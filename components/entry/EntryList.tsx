@@ -37,9 +37,9 @@ export function EntryList({
               )
             )}
             <span>{entry.title}</span>
-            {entry.year !== undefined && (
+            {entry.date !== undefined && (
               <span className="ml-auto text-gray-9 tabular-nums">
-                {entry.year}
+                {entry.date}
               </span>
             )}
           </Link>
