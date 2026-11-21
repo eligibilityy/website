@@ -8,6 +8,7 @@ import { collection as writing } from "@/content/writing";
 import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
 import { LastUpdated } from "@/components/LastUpdated";
+import { LocalTime } from "@/components/LocalTime";
 
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
@@ -20,7 +21,10 @@ export default function Home() {
     <div className="flex flex-col gap-12">
       <StaggerRoot>
         <StaggerItem as="header" className="flex flex-col gap-3">
-          <h1 className="font-medium text-gray-12">Elijah Panique</h1>
+          <div>
+            <h1 className="font-medium text-gray-12">Elijah Panique</h1>
+            <LocalTime />
+          </div>
           <p>
             I&apos;m a first-year CS student at{" "}
             <TextLink href="https://www.dlsl.edu.ph/">

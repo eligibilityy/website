@@ -17,6 +17,7 @@
     "@prequist/lanyard": "^2.0.0",
     "@radix-ui/colors": "^3.0.0",
     "@types/mdx": "^2.0.14",
+    "calligraph": "^1.4.1",
     "motion": "^14.3.0",
     "next": "16.4.5",
     "react": "19.3.0",
