@@ -7,6 +7,7 @@ import { collection as showcase } from "@/content/showcase";
 import { collection as writing } from "@/content/writing";
 import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
+import { LastUpdated } from "@/components/LastUpdated";
 
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
@@ -54,6 +55,10 @@ export default function Home() {
             <EntryList collection={collection} />
           </section>
         ))}
+
+        <StaggerItem as="footer">
+          <LastUpdated />
+        </StaggerItem>
       </StaggerRoot>
     </div>
   );
