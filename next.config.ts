@@ -1,12 +1,24 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import { xcodeDark } from "./lib/codeTheme";
+import { execSync } from "node:child_process";
+
+function lastCommitDate() {
+  try {
+    return execSync("git log -1 --format=%cI").toString().trim();
+  } catch {
+    return new Date().toISOString();
+  }
+}
 
 const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
     agentUpgrade: "security",
+  },
+  env: {
+    LAST_UPDATED: lastCommitDate(),
   },
   images: {
     qualities: [75, 90],

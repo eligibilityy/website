@@ -50,6 +50,7 @@ const TAGS = {
   h2: motion.h2,
   li: motion.li,
   nav: motion.nav,
+  footer: motion.footer,
 };
 
 export function StaggerItem({
@@ -61,7 +62,9 @@ export function StaggerItem({
   return (
     <Component
       variants={item}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }}
+      transition={
+        reduceMotion ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }
+      }
       {...props}
     />
   );
