@@ -8,12 +8,6 @@ import { collection as writing } from "@/content/writing";
 import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
 
-const links = [
-  { label: "GitHub", href: "https://github.com/eligibilityy" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/yiliya" },
-  { label: "Twitter", href: "https://twitter.com/yiliya_iya" },
-];
-
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
   { id: "showcase", title: "Showcase", collection: showcase },
@@ -31,9 +25,19 @@ export default function Home() {
             <TextLink href="https://www.dlsl.edu.ph/">
               De La Salle Lipa
             </TextLink>{" "}
-            and the first-year representative for the Junior Philippine
-            Computer Society chapter there. I build things I hope other people
-            enjoy.
+            and the first-year representative for the Junior Philippine Computer
+            Society chapter there. I build things I hope other people enjoy.
+          </p>
+
+          <p>
+            You can find my code on{" "}
+            <TextLink href="https://github.com/eligibilityy">GitHub</TextLink>,
+            what I&apos;m up to on{" "}
+            <TextLink href="https://www.linkedin.com/in/yiliya">
+              LinkedIn
+            </TextLink>
+            , or reach out to me via{" "}
+            <TextLink href="mailto:yiliyaliya@gmail.com">email</TextLink>.
           </p>
           <StatusLine discordID={discordID} />
         </StaggerItem>
@@ -50,14 +54,6 @@ export default function Home() {
             <EntryList collection={collection} />
           </section>
         ))}
-
-        <StaggerItem as="nav" aria-label="Elsewhere" className="flex gap-4">
-          {links.map((link) => (
-            <TextLink key={link.href} href={link.href}>
-              {link.label}
-            </TextLink>
-          ))}
-        </StaggerItem>
       </StaggerRoot>
     </div>
   );
