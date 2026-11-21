@@ -9,6 +9,7 @@ import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
 import { LastUpdated } from "@/components/LastUpdated";
 import { LocalTime } from "@/components/LocalTime";
+import { Aquarium } from "@/components/Aquarium";
 
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
@@ -59,6 +60,10 @@ export default function Home() {
             <EntryList collection={collection} />
           </section>
         ))}
+
+        <StaggerItem>
+          <Aquarium />
+        </StaggerItem>
 
         <StaggerItem as="footer">
           <LastUpdated />
