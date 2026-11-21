@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "@radix-ui/colors/gray-dark.css";
-@import "@radix-ui/colors/green.css";
+@import "@radix-ui/colors/green-dark.css";
 
 :root {
   color-scheme: dark;
@@ -24,9 +24,32 @@
   --code-library-name: #b281eb;
 }
 
-/* html {
-  scrollbar-gutter: stable;
-} */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--gray-5) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-5);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-6);
+}
 
 @theme inline {
   --container-content: 640px;
@@ -54,15 +77,4 @@
 
   --ease-out: var(--curve-out);
   --ease-in-out: var(--curve-in-out);
-}
-
-@theme {
-  --animate-target-fade: target-fade 2s var(--curve-in-out);
-
-  @keyframes target-fade {
-    from,
-    40% {
-      color: var(--gray-12);
-    }
-  }
 }
