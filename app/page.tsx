@@ -27,12 +27,9 @@ export default function Home() {
             <LocalTime />
           </div>
           <p>
-            I&apos;m a first-year CS student at{" "}
-            <TextLink href="https://www.dlsl.edu.ph/">
-              De La Salle Lipa
-            </TextLink>{" "}
-            and the first-year representative for the Junior Philippine Computer
-            Society chapter there. I build things I hope other people enjoy.
+            I&apos;m a first-year CS student at De La Salle Lipa and the
+            first-year representative for the Junior Philippine Computer Society
+            chapter there. I build things I hope other people enjoy.
           </p>
 
           <p>

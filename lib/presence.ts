@@ -1,5 +1,14 @@
 import type { Types } from "@prequist/lanyard";
 
+export type PresenceSummary =
+  | {
+      kind: "spotify";
+      song: string;
+      artist: string | null;
+      trackId: string | null;
+    }
+  | { kind: "text"; text: string };
+
 export const statusDot: Record<Types.DiscordStatus, string> = {
   online: "bg-green-9",
   idle: "bg-amber-400",
@@ -7,20 +16,26 @@ export const statusDot: Record<Types.DiscordStatus, string> = {
   offline: "bg-gray-8",
 };
 
-export function describePresence(presence: Types.Presence): string {
+export function describePresence(presence: Types.Presence): PresenceSummary {
   if (presence.spotify !== null) {
-    const { song, artist } = presence.spotify;
-    // Lanyard joins multiple artists with "; ".
-    return artist !== null
-      ? `Listening to ${song} by ${artist.replaceAll("; ", ", ")}`
-      : `Listening to ${song}`;
+    const { song, artist, track_id } = presence.spotify;
+    return {
+      kind: "spotify",
+      song,
+      artist: artist?.replaceAll("; ", ", ") ?? null,
+      trackId: track_id,
+    };
   }
 
   const playing = presence.activities.find((a) => a.type === 0);
   if (playing !== undefined) {
-    return playing.details !== undefined
-      ? `${playing.name}: ${playing.details}`
-      : `I'm currently on ${playing.name}`;
+    return {
+      kind: "text",
+      text:
+        playing.details !== undefined
+          ? `${playing.name}: ${playing.details}`
+          : `I'm currently on ${playing.name}`,
+    };
   }
 
   // const custom = presence.activities.find((a) => a.type === 4);
@@ -29,8 +44,8 @@ export function describePresence(presence: Types.Presence): string {
   const fallback: Record<Types.DiscordStatus, string> = {
     online: "I'm online doing something",
     idle: "Away for a bit",
-    dnd: "Busy rn",
+    dnd: "Busy",
     offline: "Offline",
   };
-  return fallback[presence.discord_status];
+  return { kind: "text", text: fallback[presence.discord_status] };
 }
