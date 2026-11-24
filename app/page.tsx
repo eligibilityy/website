@@ -33,6 +33,13 @@ export default function Home() {
           </p>
 
           <p>
+            As of now, I&apos;m mostly working on{" "}
+            <TextLink href="/work/jukebox">Jukebox</TextLink> and{" "}
+            <TextLink href="https://habi.yiliya.studio">Habi</TextLink> on top
+            of studying. Glad to meet you : )
+          </p>
+
+          <p>
             You can find my code on{" "}
             <TextLink href="https://github.com/eligibilityy">GitHub</TextLink>,
             what I&apos;m up to on{" "}
