@@ -15,18 +15,32 @@ const MONTHS: Record<string, number> = {
   Dec: 11,
 };
 
-function parseMonthYear(dateStr?: string): number {
+function parseDate(dateStr?: string): number {
   if (!dateStr) return 0;
 
-  const [month, year] = dateStr.trim().split(/\s+/);
+  const [month, day, year] = dateStr.trim().split(/\s+/);
   const monthIndex = MONTHS[month];
+  const dayNum = Number(day);
   const yearNum = Number(year);
 
-  if (monthIndex === undefined || Number.isNaN(yearNum)) {
+  if (
+    monthIndex === undefined ||
+    !Number.isInteger(dayNum) ||
+    dayNum < 1 ||
+    dayNum > 31 ||
+    !Number.isInteger(yearNum)
+  ) {
     return 0;
   }
 
-  return Date.UTC(yearNum, monthIndex, 1);
+  const timestamp = Date.UTC(yearNum, monthIndex, dayNum);
+  const parsed = new Date(timestamp);
+
+  if (parsed.getUTCMonth() !== monthIndex || parsed.getUTCDate() !== dayNum) {
+    return 0;
+  }
+
+  return timestamp;
 }
 
 export function createCollection(
@@ -40,7 +54,7 @@ export function createCollection(
       }
       return { ...file.frontmatter, slug, cover: file.cover };
     })
-    .sort((a, b) => parseMonthYear(b.date) - parseMonthYear(a.date));
+    .sort((a, b) => parseDate(b.date) - parseDate(a.date));
 
   return {
     ...options,
