@@ -1,0 +1,81 @@
+---
+title: Aquarium
+summary: A little underwater world brought to life in your terminal
+date: Nov 22 2026
+---
+
+I've always liked messing around with the terminal, but I thought it could use a little more life. So, naturally, I decided to put an aquarium in it.
+
+`aquarium` is a small underwater world that runs right inside your terminal. Fish swim around, jellyfish drift by, bubbles float to the surface, and little critters wander along the sand. There's even a castle at the bottom.
+
+<img src="https://github.com/eligibilityy/aquarium/raw/main/docs/aquarium.gif" />
+
+## Take a look
+
+You can actually run it yourself:
+
+```bash
+npx @yiliya/aquarium
+```
+
+or install it globally so it's available as a command:
+
+```bash
+npm install -g @yiliya/aquarium
+aquarium
+```
+
+No complicated setup needed. Just run the command and let the fish do their thing.
+
+You can find the code on [GitHub](https://github.com/eligibilityy/aquarium). Give it a star if you want!
+
+## Making things feel alive
+
+I didn't want the aquarium to just be a bunch of ASCII drawings sitting on the screen. I wanted the creatures to move around, have their own little behaviors, and make the tank feel like something was actually happening.
+
+This was probably one of the more interesting parts to figure out. I ended up splitting the work into two functions: `step()` and `renderWorld()`.
+
+`step()` takes care of updating everything in the aquarium, while `renderWorld()` draws it all onto the terminal.
+
+The basic idea looks something like this:
+
+```ts
+step(world, dt);
+renderWorld(world);
+```
+
+At first, I thought making things move would be as simple as changing their positions every frame. But I eventually learned that movement also needs to account for how much time has passed. Otherwise, things could move at different speeds depending on how fast the terminal updates.
+
+It's a small detail, but figuring that out was pretty satisfying.
+
+## Putting everything together
+
+Another thing I spent some time figuring out was how to draw everything without having creatures awkwardly overlap one another.
+
+I wanted the aquarium to have a little depth, so I started drawing things in layers. The water and background go first, followed by plants, decorations, fish, and the little critters.
+
+I also played around with sine waves to make the water surface move a little. It's probably one of those details most people won't notice immediately, but I really liked how much it added to the aquarium.
+
+## A little room for randomness
+
+I wanted each aquarium to feel a little different, but I also wanted to be able to recreate one if I liked how it looked.
+
+That's why I added seeds. They let me generate the same starting aquarium whenever I use the same seed.
+
+```bash
+npx @yiliya/aquarium --seed nemo
+```
+
+It's a small feature, but it made testing and playing around with different layouts much easier.
+
+## Just for fun
+
+This project started as a silly idea, and honestly, that's still what I love most about it.
+
+I got to experiment with things I hadn't really explored before, make some questionable-looking fish, and learn a little more about animation and how things come together in the terminal.
+
+Not everything I build needs to be particularly useful. Sometimes, I just want to make something because I think it's fun.
+
+And this time, it happened to be an aquarium.
+
+Of all things.
