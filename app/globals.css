@@ -8,20 +8,15 @@
   --curve-out: cubic-bezier(0.23, 1, 0.32, 1);
   --curve-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --code-background: #292a30;
-  --code-plain: #dfdfe0;
-  --code-comment: #7f8c98;
-  --code-keyword: #ff7ab2;
-  --code-string: #ff8170;
-  --code-number: #d9c97c;
-  --code-preprocessor: #ffa14f;
-  --code-url: #6699ff;
-  --code-type-declaration: #6bdfff;
-  --code-other-declaration: #4eb0cc;
-  --code-project-type: #acf2e4;
-  --code-project-name: #78c2b3;
-  --code-library-type: #dabaff;
-  --code-library-name: #b281eb;
+  --code-background: #0a0a0a;
+  --code-plain: #ededed;
+  --code-comment: #a1a1a1;
+  --code-pink: #f05b8d;
+  --code-green: #58c760;
+  --code-blue: #62a6ff;
+  --code-purple: #b675f1;
+  --code-orange: #f99902;
+  --code-gray: #777777;
 }
 
 @supports not selector(::-webkit-scrollbar) {
