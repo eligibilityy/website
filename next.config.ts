@@ -1,6 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { xcodeDark } from "./lib/codeTheme";
+import { vercelDark } from "./lib/codeTheme";
 import { execSync } from "node:child_process";
 
 function lastCommitDate() {
@@ -45,7 +45,7 @@ const withMDX = createMDX({
     ],
     remarkRehypeOptions: { footnoteLabel: "Sources" },
     rehypePlugins: [
-      ["rehype-pretty-code", { theme: xcodeDark, keepBackground: false }],
+      ["rehype-pretty-code", { theme: vercelDark, keepBackground: false }],
     ],
   },
 });
