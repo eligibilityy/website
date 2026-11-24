@@ -3,7 +3,9 @@ import Image from "next/image";
 import { TextLink } from "@/components/TextLink";
 
 const components: MDXComponents = {
-  h2: (props) => <h2 {...props} className="mt-6 font-medium text-gray-12" />,
+  h2: (props) => (
+    <h2 {...props} className="mt-6 text-lg font-medium text-gray-12" />
+  ),
   h3: (props) => <h3 {...props} className="mt-4 font-medium text-gray-12" />,
   p: (props) => <p {...props} className="tracking-normal" />,
   code: (props) => (
