@@ -10,26 +10,111 @@ import image from "./cover.jpg";
 
 export const cover = image;
 
-## What it is
+Baypy lets you write Python using Baybayin, the old Filipino script. Instead of writing `if`, you write ᜃᜓᜅ᜔ (kung). `def` becomes ᜆᜓᜃᜓᜌᜒᜈ᜔ (tukuyin), and `print` becomes ᜁᜉᜃᜒᜆ (ipakita).
 
-Baypy lets you write Python in Baybayin, the old Filipino script. `if` becomes ᜃᜓᜅ᜔ (kung), `def` becomes ᜆᜓᜃᜓᜌᜒᜈ᜔ (tukuyin), and `print` becomes ᜁᜉᜃᜒᜆ (ipakita). You can run a file from the terminal, or open the playground and write code in your browser with nothing to install.
+For example, here's a small function written in Baypy:
 
-You don't need a Baybayin keyboard either. Type in Tagalog with normal letters, and Baypy converts it for you.
+```python
+ᜆᜓᜃᜓᜌᜒᜈ᜔ ᜊᜆᜒ(ᜉᜅᜎᜈ᜔):
+    ᜁᜊᜎᜒᜃ᜔ f"ᜃᜓᜋᜓᜐ᜔ᜆ, {ᜉᜅᜎᜈ᜔}!"
+```
+
+Under the hood, it becomes regular Python:
+
+```python
+def ᜊᜆᜒ(ᜉᜅᜎᜈ᜔):
+    return f"ᜃᜓᜋᜓᜐ᜔ᜆ, {ᜉᜅᜎᜈ᜔}!"
+```
+
+You can run Baypy files from the terminal or try it directly in the browser through its playground. You don't even need a Baybayin keyboard. Just type using regular letters, and Baypy converts them for you.
 
 ## Why I built it
 
-Mostly for fun. I saw people making programming languages in Chinese, like [zhpy](https://github.com/gasolin/zhpy), and then found [Bato](https://github.com/jjuliano/bato), which is Ruby written in Tagalog. I wanted to make something like that, and Baybayin felt like a nice fit.
+Mostly because I thought it would be fun to try. I'd seen projects like [zhpy](https://github.com/gasolin/zhpy), which lets you write Python in Chinese, and [Bato](https://github.com/jjuliano/bato), a version of Ruby written in Tagalog. That got me thinking about what a programming language using Baybayin might look like.
+
+I didn't really know what the implementation would involve at first, but I wanted to find out.
 
 ## How it works
 
-I didn't have to write a new language. Python 3 already accepts Baybayin letters in names, so only the keywords and built-ins need translating. Baypy reads your code with Python's own tokenizer, swaps those words for their Python versions, and lets Python run the result. Your own variable and function names stay in Baybayin.
+I initially thought I'd have to build an entirely new programming language, but it turns out Python already supports Baybayin characters in variable and function names. That meant I could keep Python as the actual language and focus on translating its keywords and built-ins.
 
-The playground runs real Python in the browser with Pyodide. It runs in a web worker, so the Stop button can end a program that would otherwise never finish.
+Baypy uses Python's `tokenize` module to read through the source code. Instead of doing a simple find-and-replace, it identifies individual tokens and only replaces the ones that need translating.
+
+The main translation function collects the changes first, then applies them to the original source:
+
+```python
+def _translate(source, table):
+    lines = io.StringIO(source).readlines()
+    edits = []
+
+    for tok in _tokens(source):
+        if tok.type == tokenize.NAME and tok.string in table:
+            edits.append((
+                tok.start[0],
+                tok.start[1],
+                tok.end[1],
+                table[tok.string],
+            ))
+
+    for row, c0, c1, new in sorted(edits, reverse=True):
+        line = lines[row - 1]
+        lines[row - 1] = line[:c0] + new + line[c1:]
+
+    return "".join(lines)
+```
+
+I apply the edits from the bottom of the source upwards so that changing one token doesn't mess up the positions of the others.
 
 ## Tricky parts
 
-**Python splitting my words.** Before Python 3.12, the tokenizer cuts Baybayin names apart at the vowel marks, so I had to glue the pieces back together. Those versions also treat an f-string as a single piece of text, so the code inside its braces needs translating separately.
+### Python splitting my words
 
-**Knowing what not to convert.** Typing in normal letters means converting almost everything, but not quite. Module names like `math.sqrt` have to stay in Latin, and so do escape codes and format codes inside strings.
+One thing I didn't expect was how Python handles Baybayin characters. Before Python 3.12, its tokenizer splits some Baybayin names apart at the vowel marks. I had to figure out how to put those pieces back together before translating them.
 
-**The script itself.** Baybayin has no capital letters, and e and i share a letter, as do o and u. So `Hayop` and `hayop` are the same name. And because ᜐ means `in` and ᜂ means `or`, neither can be a variable name.
+This is the part that handles it:
+
+```python
+mergeable = tok.type == tokenize.NAME or (
+    tok.type == tokenize.ERRORTOKEN
+    and ("a" + tok.string).isidentifier()
+)
+
+if pending is not None and mergeable and tok.start == pending.end:
+    pending = pending._replace(
+        string=pending.string + tok.string,
+        end=tok.end,
+    )
+    continue
+```
+
+It checks whether consecutive tokens belong together and joins them when they do. There's also some extra handling for f-strings, since older Python versions treat the whole string as one token, including the expressions inside its braces.
+
+### Knowing what not to convert
+
+At first, I thought I could just replace every matching word. But that would break things that Python still needs to recognize normally. For example, module names like `math.sqrt` have to stay in Latin characters. Escape sequences and format codes inside strings also need to be left alone.
+
+Getting the translation right meant being a little more careful about where and when replacements happen.
+
+### Running Python in the browser
+
+The playground uses Pyodide to run actual Python in the browser. I put it in a Web Worker so the code runs separately from the interface.
+
+```javascript
+worker = new Worker("worker.js");
+
+function killWorker() {
+  if (worker) worker.terminate();
+}
+```
+
+This also gave me a straightforward way to implement the Stop button. If a program gets stuck in an infinite loop, I can terminate the worker running it instead of leaving the entire page unresponsive.
+
+There's a little more going on behind the scenes, especially with handling program output and asking for user input, but that was the basic idea.
+
+### The script itself
+
+Baybayin has no capital letters, and some vowels share the same character: e and i, for example, use the same letter, as do o and u. This means `Hayop` and `hayop` are treated as the same name.
+
+There are also a few awkward cases when writing code. The characters ᜐ and ᜂ represent `in` and `or`, respectively, so they can't be used as variable names without conflicting with Python's keywords.
+
+These are small details, but they made me think more carefully about how a writing system fits into the rules of a programming language.

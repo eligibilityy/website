@@ -1,23 +1,24 @@
 ---
 title: MacOS Dynamic Island
 summary: A recreation of the Dynamic Island on the OLED MacBook Pro.
+date: Nov 18 2026
 ---
 
 import { DynamicIsland } from "./demos";
 
-Apple recently introduced their newest MacBook Pro with a PROLED XDR Display but I wasn't interested in the 2000 nits, the 10,000,000:1 contrast ratio, or the touch screen display. I found it cool that they finally added the Dynamic Island to the Mac[^1].
+When Apple introduced the new MacBook Pro, I wasn't particularly interested in the display specs. What caught my attention was something much smaller: the Dynamic Island. I thought it was pretty cool that they finally brought it to the Mac[^1].
 
-The native Dynamic Island lets you add Spotlight functionality if you have Siri AI enabled, and I saw iJustine's video on it where I noticed the cool interaction when you expand the pill and it shows Spotlight with search results[^2], and I figured I wanted to try and recreate it.
+I later saw a video by iJustine showing how it could expand into Spotlight, complete with search results. I liked the interaction so much that I wanted to see if I could recreate it myself[^2].
 
 <DynamicIsland />
 
-Apple hasn't published the island's size, so everything here is measured from Apple's product images and a screenshot from a YouTube video. I started with a few states, including music, then cut it down to two so I could get one right: idle and search.
+I couldn't find any official measurements for the Dynamic Island, so I had to estimate its size using Apple's product images and screenshots from the video. I initially played around with a few different states, including music, but eventually decided to focus on just two: idle and search. I wanted to get those right before adding anything else.
 
 ## The Island
 
 ### Shape
 
-The way the dynamic island is set up here is that it has two states: `idle` and `search` with their respective dimensions:
+I started by defining the dimensions for each state:
 
 ```ts
 export const shapes = {
@@ -26,16 +27,17 @@ export const shapes = {
 } satisfies Record<IslandState, Shape>;
 ```
 
-`satisfies` was new to me. TypeScript checks that every state has a shape, but still remembers the exact numbers instead of widening them to a general type.
+Something I learned while working on this was TypeScript's `satisfies` operator. I hadn't really used it before, but it's pretty handy. It checks that each state has the right shape without losing the specific values of the dimensions.
 
-`motion` animates the width and height directly instead of using `layout`. Layout animations resize things with a scale transform, so anything inside that isn't corrected gets stretched along with it. Animating the real size means the text never squashes mid-animation.
+For the animation, I used Motion to animate the width and height directly instead of using `layout`. Layout animations use scaling to resize elements, which can stretch the contents along with them. I didn't want the text and icons to look squashed while the island was expanding, so animating the actual dimensions worked better.
 
 ### Springs
 
-Most of these numbers are honestly pure guesses (I just estimated the durations and how bouncy the animations were from the video).
+Getting the animation to feel right took a bit of guessing. I didn't have access to the actual implementation, so I mostly estimated the timing and bounce from the video and adjusted things until they looked close enough.
 
 ```ts
 const openSpring = { type: "spring", visualDuration: 0.25, bounce: 0.3 };
+
 const closeSpring = {
   type: "spring",
   visualDuration: 0.32,
@@ -44,24 +46,38 @@ const closeSpring = {
 };
 ```
 
+These aren't exact measurements, of course. I just kept tweaking the values until the expansion and collapse felt right.
+
 ## Spotlight
 
 ### Searching
 
-You can type to search through a sample collection of apps, files, and folders. Similar to Spotlight, the most relevant result automatically appears as you type. The icon on the right also tells you which app will open the result. For example, a folder opens in Finder, while a photo opens in Photos.
+The search interaction was probably my favorite part to recreate.
 
-All of this lives in one reducer, so every key press is just an action like `{ type: "move", by: 1 }`. For screen readers, the field is a combobox and the results are a listbox, so the selected result gets announced while focus stays in the field.
+You can search through a made-up collection of apps, files, and folders. As you type, the most relevant result appears automatically, much like Spotlight. There's also an icon on the right showing which app would open the selected result. A folder opens in Finder, while a photo opens in Photos.
+
+I kept the search interactions in a single reducer. Instead of having separate bits of state for every key press, each action describes what should happen. For example, pressing the down arrow dispatches `{ type: "move", by: 1 }` to move the selection down by one result.
+
+I also wanted the search to be usable with a screen reader, so I used the combobox and listbox accessibility patterns. This lets the selected result be announced without taking focus away from the search field.
 
 ### Liquid Glass
 
-The results panel uses the Liquid Glass effect from a Spicetify theme, mcloud. It's an SVG displacement map used as a `backdrop-filter`, which bends the page behind the panel like a lens. Only Chromium supports SVG filters there, so other browsers get a regular frosted blur.
+This was probably the trickiest part to get right.
 
-This is also where I hit the bug that taught me the most. Fading the panel in made the glass go flat. It turns out that an element with `opacity` below 1, or any `filter`, becomes a backdrop root. Anything inside it can only blur what's *inside* that element, not the page behind it. So the fade lives on the glass itself, never on a parent.
+The results panel uses the Liquid Glass effect from mcloud, a Spicetify theme. It uses an SVG displacement map with `backdrop-filter` to bend the content behind it, almost like looking through a lens. Unfortunately, SVG filters in this setup only work in Chromium, so other browsers fall back to a regular frosted blur.
 
-When you scroll, results slide under the bar with the app chips, and only then does it frost, with a hard edge like on macOS. I first put that blur inside the glass, but it didn't blur the rows at all, so the bar now sits next to the glass instead. I'm kind of sad they replaced progressive blur with this :(
+I ran into a pretty confusing bug here. Whenever I tried fading the panel in, the glass effect would suddenly go flat. After a bit of digging, I found out that elements with an opacity below 1 or a CSS filter can become _backdrop roots_. This changes what an element is allowed to blur: instead of seeing the page behind it, the glass can only see content within its own backdrop root.
 
-<p className="text-xs text-gray-9">App icons belong to Apple and are only used here to show the recreation.</p>
+The fix was surprisingly simple once I understood what was happening. I moved the fade animation onto the glass itself instead of its parent.
 
-[^1]: Apple Inc. Apple unveils groundbreaking MacBook Pro with PROLED XDR Display and Touch for the first time on Mac. (October 28, 2026) [Link to Source](https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/) 
+I also wanted the search results to slide underneath the bar before getting blurred, similar to how the actual macOS interface looks. My first attempt was to put the blur inside the glass, but that didn't work with the way the elements were layered. I ended up moving the bar alongside the glass instead.
+
+It's a little detail, but I really liked how it turned out. I'm still kind of sad they replaced progressive blur with this :(
+
+<sub className="text-xs text-gray-9">
+  App icons belong to Apple and are only used here to show the recreation.
+</sub>
+
+[^1]: Apple Inc. Apple unveils groundbreaking MacBook Pro with PROLED XDR Display and Touch for the first time on Mac. (October 28, 2026) [Link to Source](https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/)
+
 [^2]: iJustine. The new PROLED MacBook Pro has a Dynamic Island 😯 (October 29, 2026) [Link to Video](https://www.youtube.com/shorts/CjVbq6h2VZw)
-

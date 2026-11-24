@@ -20,7 +20,11 @@ The result is a weighted, undirected graph with 50 artists and 99 edges.
 
 <MusicGraph />
 
-<p className="text-center text-xs">Hold Ctrl (or ⌘) and scroll, pinch, or use the buttons to zoom. Drag to pan, and click two nodes to explore the path between artists. Hover over nodes and edges to inspect their connections.</p>
+<caption className="text-center text-xs">
+  Hold Ctrl (or ⌘) and scroll, pinch, or use the buttons to zoom. Drag to pan,
+  and click two nodes to explore the path between artists. Hover over nodes and
+  edges to inspect their connections.
+</caption>
 
 ## Paths
 
@@ -30,11 +34,11 @@ This changes what "shortest" means. Brent Faiyaz and Steve Lacy share a direct e
 
 ## Trees
 
-A tree is a connected graph with no cycles, and a tree with `n` vertices always has `n − 1` edges. A spanning tree keeps every vertex, but only enough edges to stay connected.
+A tree is a connected graph with no cycles, and a tree with `n` vertices always has `n - 1` edges. A spanning tree keeps every vertex, but only enough edges to stay connected.
 
 I used Kruskal's algorithm to build a maximum spanning tree, since my strongest edges are the ones worth keeping. It goes through the edges from strongest to weakest and accepts each one unless it would close a cycle. In the demo, each growing tree gets its own color, so a rejected edge explains itself: both of its ends are already the same color.
 
-My graph isn't fully connected, so Kruskal gives a spanning forest instead: one tree for each connected component. The `n − 1` rule still checks out: 50 artists in 3 components gives 50 − 3 = 47 edges, which is exactly how many Kruskal kept.
+My graph isn't fully connected, so Kruskal gives a spanning forest instead: one tree for each connected component. The `n - 1` rule still checks out: 50 artists in 3 components gives 50 − 3 = 47 edges, which is exactly how many Kruskal kept.
 
 ## What I Took Away
 
