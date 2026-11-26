@@ -6,13 +6,17 @@ date: Nov 18 2026
 
 import { DynamicIsland } from "./demos";
 
-When Apple introduced the new MacBook Pro, I wasn't particularly interested in the display specs. What caught my attention was something much smaller: the Dynamic Island. I thought it was pretty cool that they finally brought it to the Mac[^1].
+Apple recently introduced the new PROLED MacBook Pro, but I wasn't particularly interested in the display specs or the touch-screen display. What caught my attention was something much smaller: the Dynamic Island.
+
+They already brought the smaller pill to the new iPhone 18, but I thought it was pretty cool that they finally brought it to the Mac[^1].
 
 I later saw a video by iJustine showing how it could expand into Spotlight, complete with search results. I liked the interaction so much that I wanted to see if I could recreate it myself[^2].
 
 <DynamicIsland />
 
-I couldn't find any official measurements for the Dynamic Island, so I had to estimate its size using Apple's product images and screenshots from the video. I initially played around with a few different states, including music, but eventually decided to focus on just two: idle and search. I wanted to get those right before adding anything else.
+I couldn't find any official measurements for the new Dynamic Island, so I had to estimate its size using Apple's product images and screenshots from the video.
+
+I wanted to recreate the search functionality of the Dynamic Island, so I made a small mock collection of apps, files, and folders to search through.
 
 ## The Island
 
@@ -27,9 +31,9 @@ export const shapes = {
 } satisfies Record<IslandState, Shape>;
 ```
 
-Something I learned while working on this was TypeScript's `satisfies` operator. I hadn't really used it before, but it's pretty handy. It checks that each state has the right shape without losing the specific values of the dimensions.
+Something I learned while working on this was TypeScript's `satisfies` operator. It checks that each state has the right shape without losing the specific values of the dimensions.
 
-For the animation, I used Motion to animate the width and height directly instead of using `layout`. Layout animations use scaling to resize elements, which can stretch the contents along with them. I didn't want the text and icons to look squashed while the island was expanding, so animating the actual dimensions worked better.
+For the animation, I used the greatest thing ever: [Motion](https://motion.dev/).
 
 ### Springs
 
@@ -46,7 +50,7 @@ const closeSpring = {
 };
 ```
 
-These aren't exact measurements, of course. I just kept tweaking the values until the expansion and collapse felt right.
+These aren't exact measurements of course. I just kept tweaking the values until the expansion and collapse felt right.
 
 ## Spotlight
 

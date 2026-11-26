@@ -5,13 +5,27 @@ date: Oct 20 2026
 repo: https://github.com/eligibilityy/jukebox
 ---
 
+import Image from "next/image";
+
 import image from "./cover.jpg";
+import preview1 from "./preview1.png";
+import preview2 from "./preview2.png";
 
 export const cover = image;
 
-I wanted to make something clean that I'd see pretty much every day, and nothing fits that better than a new tab page. Every new tab shows the time, a search bar and whatever I'm listening to, over an animated blur of the album art.
+Jukebox is a new tab extension that displays your currently playing song or your five most recent songs on Spotify, along with a search bar and quick dial.
 
-## What it does
+<Image
+  src={preview1}
+  alt="A new tab extension showing the current song playing on Spotify, a search bar, and quick dial links"
+/>
+
+<Image
+  src={preview2}
+  alt="A new tab extension showing the current song playing on Spotify, a search bar, and quick dial links"
+/>
+
+## Features
 
 ### Now playing
 
@@ -19,32 +33,18 @@ The current song with a live progress bar, plus your five most recent songs
 
 ### Spotify or Last.fm
 
-Sign in with Spotify, or just type a Last.fm username
+Sign in with Spotify
 
 ### Search Google
 
-Suggestions as you type, with shortcuts like `!yt` and `!gh`
+Autosuggest and bangs like `!gh` and `!yt`
 
 ### Quick dial
 
 Up to five links you can edit in place
 
-## How it works
+## Tech Stack
 
-It's built with WXT, React and TypeScript. A background worker fetches the music data instead of each tab doing it, so ten open tabs don't mean ten sets of requests. It only checks while a new tab is on screen, and stops when you switch away.
+Built with WXT, React, and TypeScript.
 
-Spotify and Last.fm share one interface, so most of the app doesn't need to know which one you're using.
-
-## Tricky parts
-
-### A progress bar without constant updates
-
-Spotify only tells you the song's position when you ask, and Jukebox asks every five seconds. In between, the bar works out the position from how much time has passed since the last update.
-
-### Failures and long pauses
-
-When a request fails, Jukebox waits longer before each retry, up to a minute. And if a song has been paused for ten minutes, it counts as nothing playing, so an old song doesn't sit on your screen forever.
-
-### Spotify's rules
-
-I'd put this on the Chrome Web Store, but letting anyone sign in needs approval from Spotify, and they've limited that to organizations. So for now, you have to build it yourself with your own Spotify app.
+A background worker fetches the music data instead of each tab doing it, so ten open tabs won't be making requests each. It'll only check while a new tab is on, and it'll stop again once you tab away.## Tricky parts

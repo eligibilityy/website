@@ -10,7 +10,7 @@ import image from "./cover.jpg";
 
 export const cover = image;
 
-Baypy lets you write Python using Baybayin, the old Filipino script. Instead of writing `if`, you write ᜃᜓᜅ᜔ (kung). `def` becomes ᜆᜓᜃᜓᜌᜒᜈ᜔ (tukuyin), and `print` becomes ᜁᜉᜃᜒᜆ (ipakita).
+Baypy lets you write Python using [Baybayin](https://en.wikipedia.org/wiki/Baybayin).
 
 For example, here's a small function written in Baypy:
 
@@ -19,28 +19,28 @@ For example, here's a small function written in Baypy:
     ᜁᜊᜎᜒᜃ᜔ f"ᜃᜓᜋᜓᜐ᜔ᜆ, {ᜉᜅᜎᜈ᜔}!"
 ```
 
-Under the hood, it becomes regular Python:
+Baypy then converts it back to normal Python syntax:
 
 ```python
 def ᜊᜆᜒ(ᜉᜅᜎᜈ᜔):
     return f"ᜃᜓᜋᜓᜐ᜔ᜆ, {ᜉᜅᜎᜈ᜔}!"
 ```
 
-You can run Baypy files from the terminal or try it directly in the browser through its playground. You don't even need a Baybayin keyboard. Just type using regular letters, and Baypy converts them for you.
+You can set it up from the [repo](https://github.com/eligibilityy/baypy) or just test out some snippets of code on its online [playground](https://eligibilityy.github.io/baypy/).
 
 ## Why I built it
 
-Mostly because I thought it would be fun to try. I'd seen projects like [zhpy](https://github.com/gasolin/zhpy), which lets you write Python in Chinese, and [Bato](https://github.com/jjuliano/bato), a version of Ruby written in Tagalog. That got me thinking about what a programming language using Baybayin might look like.
+I actually did something similar but with the modern Filipino language Tagalog 3 years ago called "Pythangina" (LOL) and it was probably one of the worst-written pieces of code ever.
 
-I didn't really know what the implementation would involve at first, but I wanted to find out.
+I'd seen projects like [zhpy](https://github.com/gasolin/zhpy), which lets you write Python in Chinese and [Bato](https://github.com/jjuliano/bato), a version of Ruby written in Tagalog. I was dozing around in my room wondering what project I could do and after looking through my old messages in the pandesal.dev Discord server it got me thinking: WOW I should have did Pythangina with Baybayin instead.
 
 ## How it works
 
-I initially thought I'd have to build an entirely new programming language, but it turns out Python already supports Baybayin characters in variable and function names. That meant I could keep Python as the actual language and focus on translating its keywords and built-ins.
+Researching through the implementations of a programming language almost made me quite literally create a new one just for the sake of this project, but I remembered that Python has a built-in `tokenize` module which breaks down Python's source code into a bunch of lexical tokens, pretty much the building blocks of syntax. Think keywords, variable names, numbers, and operators amongst others.
 
-Baypy uses Python's `tokenize` module to read through the source code. Instead of doing a simple find-and-replace, it identifies individual tokens and only replaces the ones that need translating.
+Baypy passes the source code into the `tokenize` module to intercept the keywords and built-in functions which are written in Baybayin and switches them back to their standard English equivalents before running whatever code is written.
 
-The main translation function collects the changes first, then applies them to the original source:
+It also has built in transliteration. Unless you're the reincarnate of someone from 17th Century Luzon or Visayas, you probably don't have a Baybayin keyboard installed. I added a helper which lets you type Tagalog words with Latin characters and it automatically converts them to Baybayin characters.
 
 ```python
 def _translate(source, table):
@@ -69,9 +69,7 @@ I apply the edits from the bottom of the source upwards so that changing one tok
 
 ### Python splitting my words
 
-One thing I didn't expect was how Python handles Baybayin characters. Before Python 3.12, its tokenizer splits some Baybayin names apart at the vowel marks. I had to figure out how to put those pieces back together before translating them.
-
-This is the part that handles it:
+Before Python 3.12, its tokenizer splits certain Baybayin names apart at the vowel marks. I had to make a fix that will put those pieces back together before we translate anything.
 
 ```python
 mergeable = tok.type == tokenize.NAME or (
@@ -91,13 +89,13 @@ It checks whether consecutive tokens belong together and joins them when they do
 
 ### Knowing what not to convert
 
-At first, I thought I could just replace every matching word. But that would break things that Python still needs to recognize normally. For example, module names like `math.sqrt` have to stay in Latin characters. Escape sequences and format codes inside strings also need to be left alone.
+My initial idea was that I just replace every matching word but that would've definitely broken a TON of things that Python would've needed to recognize normally, something like `math.sqrt`. Some other things I decided to leave out were escape sequences and format codes inside string.
 
 Getting the translation right meant being a little more careful about where and when replacements happen.
 
 ### Running Python in the browser
 
-The playground uses Pyodide to run actual Python in the browser. I put it in a Web Worker so the code runs separately from the interface.
+The playground uses Pyodide to run actual Python in the browser. I put it in a Web Worker so the code runs separately from the interface:
 
 ```javascript
 worker = new Worker("worker.js");
@@ -111,10 +109,12 @@ This also gave me a straightforward way to implement the Stop button. If a progr
 
 There's a little more going on behind the scenes, especially with handling program output and asking for user input, but that was the basic idea.
 
-### The script itself
+### The script itself + quick history lesson
 
-Baybayin has no capital letters, and some vowels share the same character: e and i, for example, use the same letter, as do o and u. This means `Hayop` and `hayop` are treated as the same name.
+Baybayin is a _unicameral abugida_, which is a specialized type of syllabic writing system.
 
-There are also a few awkward cases when writing code. The characters ᜐ and ᜂ represent `in` and `or`, respectively, so they can't be used as variable names without conflicting with Python's keywords.
+Being a unicameral script, it doesn't have capital letters and there are vowels that share the same exact same character: namely E and I, and O and U. Pre-colonial Tagalog originally had three core vowel sounds (a, i, u), with e and o appearing as spoken variations or through Spanish loanwords as we shifted towards the usage of the Latin alphabet.
 
-These are small details, but they made me think more carefully about how a writing system fits into the rules of a programming language.
+This means that Baybayin does not distinguish between words that differ by those vowels. For example, the Baybayin word ᜊᜒᜊᜒ can refer to either _bibi_ (duck) or _bebe_ (call sign). Another example is ᜊᜓᜆᜓ being either _buto_ (bone) or _boto_ (vote). You as a reader will have to rely on context to know which sound was intended.
+
+Making Baypy also introduced a few unique edge cases: single-character words like ᜐ (_sa_ / in) and ᜂ (_o_ / or) are locked as reserved keywords, the lack of capitalization removes lowercase alternatives for booleans like True and False (ᜆᜋ, ᜋᜎᜒ); and shared vowel markings cause distinct words like _kung_ (if) and _kong_ to collide as the exact same token (ᜃᜓᜅ᜔).
