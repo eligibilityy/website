@@ -5,7 +5,7 @@ import { PageTransitions } from "@/components/PageTransition";
 import { discordID } from "@/util/constants";
 
 import localFont from "next/font/local";
-import { Iosevka_Charon_Mono, Noto_Sans_Tagalog } from "next/font/google";
+import { Noto_Sans_Tagalog } from "next/font/google";
 
 const intern = localFont({
   src: "./fonts/intern/Intern.woff2",
@@ -33,12 +33,6 @@ const abc = localFont({
   variable: "--font-abc",
 });
 
-const iosevka = Iosevka_Charon_Mono({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-iosevka",
-});
-
 const baybayin = Noto_Sans_Tagalog({
   weight: "400",
   subsets: ["tagalog"],
@@ -56,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${intern.variable} ${abc.variable} ${iosevka.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${abc.variable} ${intern.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />
