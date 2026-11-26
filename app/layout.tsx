@@ -12,6 +12,27 @@ const intern = localFont({
   variable: "--font-intern",
 });
 
+const abc = localFont({
+  src: [
+    {
+      path: "./fonts/abc/ABCArealMono-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/abc/ABCArealMono-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/abc/ABCArealMono-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-abc",
+});
+
 const iosevka = Iosevka_Charon_Mono({
   weight: "400",
   subsets: ["latin"],
@@ -35,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${intern.variable} ${iosevka.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${intern.variable} ${abc.variable} ${iosevka.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />

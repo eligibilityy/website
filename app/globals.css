@@ -68,7 +68,7 @@
 
   --font-sans:
     var(--font-intern), Helvetica, Arial, var(--font-baybayin), sans-serif;
-  --font-mono: var(--font-iosevka), ui-monospace, monospace;
+  --font-mono: var(--font-abc), ui-monospace, monospace;
 
   --ease-out: var(--curve-out);
   --ease-in-out: var(--curve-in-out);
