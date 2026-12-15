@@ -9,14 +9,7 @@
   --curve-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   --code-background: #0a0a0a;
-  --code-plain: #ededed;
-  --code-comment: #a1a1a1;
-  --code-pink: #f05b8d;
-  --code-green: #58c760;
-  --code-blue: #62a6ff;
-  --code-purple: #b675f1;
-  --code-orange: #f99902;
-  --code-gray: #777777;
+  --code-plain: #c4c4c4;
 }
 
 @supports not selector(::-webkit-scrollbar) {
