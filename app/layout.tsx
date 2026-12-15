@@ -13,25 +13,30 @@ const intern = localFont({
   variable: "--font-intern",
 });
 
-const abc = localFont({
+const commitMono = localFont({
   src: [
     {
-      path: "./fonts/abc/ABCArealMono-Regular.woff2",
+      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Regular.otf",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/abc/ABCArealMono-Medium.woff2",
-      weight: "500",
-      style: "normal",
+      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Italic.otf",
+      weight: "400",
+      style: "italic",
     },
     {
-      path: "./fonts/abc/ABCArealMono-Bold.woff2",
+      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Regular.otf",
       weight: "700",
       style: "normal",
     },
+    {
+      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Italic.otf",
+      weight: "700",
+      style: "italic",
+    },
   ],
-  variable: "--font-abc",
+  variable: "--font-commit-mono",
 });
 
 const baybayin = Noto_Sans_Tagalog({
@@ -51,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${abc.variable} ${intern.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${intern.variable}  ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />
