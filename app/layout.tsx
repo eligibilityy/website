@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanyardKeepAlive } from "@/components/presence/LanyardKeepAlive";
+import { LinkPreviewCard } from "@/components/LinkPreview";
 import { PageTransitions } from "@/components/PageTransition";
 import { discordID } from "@/util/constants";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 md:px-0 md:pt-24">
           <PageTransitions>{children}</PageTransitions>
         </main>
+        <LinkPreviewCard />
       </body>
     </html>
   );

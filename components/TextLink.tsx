@@ -1,9 +1,13 @@
+"use client";
+
+import { LinkPreview, type LinkPreviewContent } from "@/components/LinkPreview";
 import { TransitionLink } from "@/components/PageTransition";
 import type { ReactNode } from "react";
 
 type TextLinkProps = {
   href: string;
   className?: string;
+  preview?: LinkPreviewContent;
   children: ReactNode;
 };
 
@@ -13,17 +17,14 @@ const styles =
 export function TextLink({
   href,
   className = styles,
+  preview,
   children,
 }: TextLinkProps) {
-  if (href.startsWith("/")) {
-    return (
-      <TransitionLink href={href} className={className}>
-        {children}
-      </TransitionLink>
-    );
-  }
-
-  return (
+  const link = href.startsWith("/") ? (
+    <TransitionLink href={href} className={className}>
+      {children}
+    </TransitionLink>
+  ) : (
     <a
       href={href}
       target="_blank"
@@ -33,4 +34,8 @@ export function TextLink({
       {children}
     </a>
   );
+
+  if (preview === undefined) return link;
+
+  return <LinkPreview preview={preview}>{link}</LinkPreview>;
 }

@@ -48,6 +48,7 @@ const components: MDXComponents = {
     />
   ),
   Image,
+  TextLink,
 };
 
 export function useMDXComponents(): MDXComponents {

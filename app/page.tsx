@@ -1,4 +1,5 @@
 import { EntryList } from "@/components/entry/EntryList";
+import { Aquarium } from "@/components/Aquarium";
 import { StaggerItem, StaggerRoot } from "@/components/Stagger";
 import { StatusLine } from "@/components/presence/StatusLine";
 import { TextLink } from "@/components/TextLink";
@@ -9,7 +10,9 @@ import type { Collection } from "@/content/types";
 import { discordID } from "@/util/constants";
 import { LastUpdated } from "@/components/LastUpdated";
 import { LocalTime } from "@/components/LocalTime";
-import { Aquarium } from "@/components/Aquarium";
+
+import jukeboxCover from "@/content/projects/jukebox/cover.jpg";
+import habiCover from "@/content/projects/habi/cover.jpg";
 
 const sections: { id: string; title: string; collection: Collection }[] = [
   { id: "work", title: "Work", collection: work },
@@ -34,9 +37,28 @@ export default function Home() {
 
           <p>
             As of now, I&apos;m mostly working on{" "}
-            <TextLink href="/work/jukebox">Jukebox</TextLink> and{" "}
-            <TextLink href="https://habi.yiliya.studio">Habi</TextLink> on top
-            of studying. Glad to meet you : )
+            <TextLink
+              href="/work/jukebox"
+              preview={{
+                image: jukeboxCover,
+                title: "Jukebox",
+                description: "A new tab extension for Spotify.",
+              }}
+            >
+              Jukebox
+            </TextLink>{" "}
+            and{" "}
+            <TextLink
+              href="https://habi.yiliya.studio"
+              preview={{
+                image: habiCover,
+                title: "Habi",
+                description: "A consistent design system.",
+              }}
+            >
+              Habi
+            </TextLink>{" "}
+            on top of studying. Glad to meet you : )
           </p>
 
           <p>
