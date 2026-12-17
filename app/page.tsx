@@ -24,6 +24,12 @@ const sections: { id: string; title: string; links: EntryLink[] }[] = [
   { id: "writing", title: "Writing", links: toLinks(writing) },
 ];
 
+const socials: EntryLink[] = [
+  { title: "GitHub", href: "https://github.com/eligibilityy" },
+  { title: "LinkedIn", href: "https://www.linkedin.com/in/yiliya" },
+  { title: "Email", href: "mailto:yiliyaliya@gmail.com" },
+];
+
 export default function Home() {
   return (
     <div className="flex flex-col gap-12">
@@ -38,6 +44,13 @@ export default function Home() {
             first-year representative for the Junior Philippine Computer Society
             chapter there. I build things I hope other people enjoy.
           </p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {socials.map(({ title, href }) => (
+              <li key={href}>
+                <TextLink href={href}>{title}</TextLink>
+              </li>
+            ))}
+          </ul>
         </StaggerItem>
 
         {sections.map(({ id, title, links }) => (
