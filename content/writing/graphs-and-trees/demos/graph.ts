@@ -29,9 +29,6 @@ export function dijkstra(
   from: string,
   to: string,
 ): { path: string[]; cost: number } | null {
-  // Transform similarity weights into costs: 1/weight
-  // Strong connections (high weight) become low costs, weak become high costs.
-  // Only finite positive weights are valid; anything else is unreachable.
   const costEdges = edges.map((e) => ({
     ...e,
     weight:
@@ -65,8 +62,6 @@ export function dijkstra(
   }
 
   if (!dist.has(to)) return null;
-  // Reconstruct the path, but fail safely if the predecessor chain is broken
-  // or cycles back on itself instead of reaching `from`.
   const path = [to];
   let cursor = to;
   for (let hops = 0; hops <= dist.size; hops++) {
@@ -79,16 +74,11 @@ export function dijkstra(
   return null;
 }
 
-// The vertex set is defined by nodeNames; edges with unknown endpoints are
-// invalid and excluded so disjoint-set operations never see them.
 function validEdges(nodeNames: string[], edges: SnapshotEdge[]) {
   const names = new Set(nodeNames);
   return edges.filter((e) => names.has(e.source) && names.has(e.target));
 }
 
-// Kruskal's algorithm, strongest edges first: a maximum spanning forest.
-// Edge weight here is similarity (shared tag weight), so sorting descending
-// keeps the connections that matter most while never forming a cycle.
 export function maximumSpanningEdges(
   nodeNames: string[],
   edges: SnapshotEdge[],
@@ -98,8 +88,6 @@ export function maximumSpanningEdges(
     .map((step) => step.edge);
 }
 
-// Find connected components in the graph using DFS.
-// Returns a map from node name to component ID (0, 1, 2, ...).
 export function connectedComponents(
   nodeNames: string[],
   edges: SnapshotEdge[],
@@ -129,9 +117,6 @@ export function connectedComponents(
   return componentId;
 }
 
-// Kruskal step-by-step for animation.
-// Returns the sorted edges in the order they're considered, with an indicator
-// of whether each was accepted (added to the MST) or rejected (would form a cycle).
 export type KruskalStep = {
   edge: SnapshotEdge;
   accepted: boolean;

@@ -60,7 +60,7 @@
   --color-green-9: var(--green-9);
 
   --font-sans:
-    var(--font-intern), Helvetica, Arial, var(--font-baybayin), sans-serif;
+    var(--font-archivo), Helvetica, Arial, var(--font-baybayin), sans-serif;
   --font-mono: var(--font-commit-mono), ui-monospace, monospace;
 
   --ease-out: var(--curve-out);

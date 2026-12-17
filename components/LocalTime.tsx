@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Calligraph } from "calligraph";
+import { TextRoll } from "@/components/TextRoll";
 
 const PLACE = "Lipa, PH";
 const MY_OFFSET_MINUTES = 8 * 60;
@@ -49,14 +49,9 @@ export function LocalTime() {
       onClick={() => setGap(gap ? null : describeGap())}
       className="block text-left text-gray-9 transition-colors duration-150 ease-out hover:text-gray-11"
     >
-      <Calligraph
-        aria-live="polite"
-        drift={{ x: 0, y: 6 }}
-        trend={1}
-        stagger={0.04}
-      >
-        {label}
-      </Calligraph>
+      <span aria-live="polite">
+        <TextRoll>{label}</TextRoll>
+      </span>
     </button>
   );
 }

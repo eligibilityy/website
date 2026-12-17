@@ -11,13 +11,13 @@ const components: MDXComponents = {
   code: (props) => (
     <code
       {...props}
-      className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.95em] text-gray-12"
+      className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.93em] text-gray-12"
     />
   ),
   pre: (props) => (
     <pre
       {...props}
-      className="overflow-x-auto rounded-lg bg-(--code-background) px-4 py-3 font-mono text-[14px] leading-relaxed text-(--code-plain) [&>code]:rounded-none [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]"
+      className="overflow-x-auto rounded-lg bg-(--code-background) px-4 py-3 font-mono text-[13px] leading-relaxed text-(--code-plain) [&>code]:rounded-none [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]"
     />
   ),
   ul: (props) => (

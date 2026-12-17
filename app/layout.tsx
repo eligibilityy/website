@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanyardKeepAlive } from "@/components/presence/LanyardKeepAlive";
-import { LinkPreviewCard } from "@/components/LinkPreview";
 import { PageTransitions } from "@/components/PageTransition";
 import { discordID } from "@/util/constants";
 
 import localFont from "next/font/local";
-import { Noto_Sans_Tagalog } from "next/font/google";
+import { Archivo, Noto_Sans_Tagalog } from "next/font/google";
 
-const intern = localFont({
-  src: "./fonts/intern/Intern.woff2",
-  variable: "--font-intern",
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
 });
 
 const commitMono = localFont({
@@ -56,14 +55,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${intern.variable}  ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${archivo.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />
         <main className="mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 md:px-0 md:pt-24">
           <PageTransitions>{children}</PageTransitions>
         </main>
-        <LinkPreviewCard />
       </body>
     </html>
   );

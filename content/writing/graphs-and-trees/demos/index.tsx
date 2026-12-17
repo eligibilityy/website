@@ -27,11 +27,11 @@ function EmptyGraph() {
   return (
     <div className="rounded-lg border border-dashed border-gray-6 bg-gray-2 p-6 text-sm text-gray-11">
       No listening data yet. Run{" "}
-      <code className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.95em] text-gray-12">
+      <code className="rounded-md bg-gray-3 px-1.5 py-0.5 font-mono text-[0.93em] text-gray-12">
         bun scripts/fetch-lastfm-snapshot.mjs
       </code>{" "}
-      with <code className="font-mono text-gray-12">LASTFM_API_KEY</code> and{" "}
-      <code className="font-mono text-gray-12">LASTFM_USERNAME</code> set to
+      with <code className="font-mono text-[0.93em] text-gray-12">LASTFM_API_KEY</code> and{" "}
+      <code className="font-mono text-[0.93em] text-gray-12">LASTFM_USERNAME</code> set to
       generate the snapshot this demo reads.
     </div>
   );

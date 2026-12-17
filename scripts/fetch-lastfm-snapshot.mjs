@@ -93,7 +93,7 @@ const topArtists = await lastfm("user.getTopArtists", {
 const rawArtists = topArtists.topartists?.artist ?? [];
 
 const artists = [];
-const tagMaps = new Map(); // artist name -> Map(tagKey -> { name, weight })
+const tagMaps = new Map();
 
 for (const [i, a] of rawArtists.entries()) {
   const name = a.name;
@@ -120,7 +120,7 @@ for (const [i, a] of rawArtists.entries()) {
   });
 
   process.stdout.write(`\r  tags ${i + 1}/${rawArtists.length}: ${name}`);
-  await sleep(220); // stay under Last.fm's ~5 req/sec limit
+  await sleep(220);
 }
 console.log();
 

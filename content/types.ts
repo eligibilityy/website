@@ -15,6 +15,11 @@ export type Entry = Frontmatter & {
   cover?: StaticImageData;
 };
 
+export type EntryLink = {
+  title: string;
+  href: string;
+};
+
 export type EntryFile = {
   default: MDXContent;
   frontmatter: Frontmatter;
@@ -24,7 +29,7 @@ export type EntryFile = {
 export type Collection = {
   entries: Entry[];
   content: Record<string, MDXContent | undefined>;
-  basePath: "/work" | "/showcase" | "/writing";
+  basePath: "/showcase" | "/writing";
   nextLabel: string;
   getEntry(slug: string): Entry | undefined;
   getNextEntry(slug: string): Entry | undefined;

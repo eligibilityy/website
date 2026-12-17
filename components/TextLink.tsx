@@ -1,13 +1,10 @@
-"use client";
-
-import { LinkPreview, type LinkPreviewContent } from "@/components/LinkPreview";
+import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
 import { TransitionLink } from "@/components/PageTransition";
 import type { ReactNode } from "react";
 
 type TextLinkProps = {
   href: string;
   className?: string;
-  preview?: LinkPreviewContent;
   children: ReactNode;
 };
 
@@ -17,14 +14,17 @@ const styles =
 export function TextLink({
   href,
   className = styles,
-  preview,
   children,
 }: TextLinkProps) {
-  const link = href.startsWith("/") ? (
-    <TransitionLink href={href} className={className}>
-      {children}
-    </TransitionLink>
-  ) : (
+  if (href.startsWith("/")) {
+    return (
+      <TransitionLink href={href} className={className}>
+        {children}
+      </TransitionLink>
+    );
+  }
+
+  return (
     <a
       href={href}
       target="_blank"
@@ -32,10 +32,12 @@ export function TextLink({
       className={className}
     >
       {children}
+      {href.startsWith("http") && (
+        <span className="whitespace-nowrap">
+          {"\u2060"}
+          <ArrowUpRightIcon className="ml-0.5 inline size-3.5 align-[-0.15em] text-gray-9" />
+        </span>
+      )}
     </a>
   );
-
-  if (preview === undefined) return link;
-
-  return <LinkPreview preview={preview}>{link}</LinkPreview>;
 }

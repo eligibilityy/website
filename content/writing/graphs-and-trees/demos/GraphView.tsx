@@ -236,7 +236,7 @@ export function GraphView({
   );
   function treeColor(name: string): string | null {
     const tree = forest?.get(name);
-    if (!tree || tree.size < 2) return null; // a lone vertex isn't a tree yet
+    if (!tree || tree.size < 2) return null;
     const hue = ((indexByName.get(tree.root) ?? 0) * 137.508) % 360;
     return `hsl(${hue.toFixed(1)} 70% 62%)`;
   }
@@ -299,7 +299,6 @@ export function GraphView({
         e.source === hoveredEdge.source && e.target === hoveredEdge.target,
     );
 
-  // Color palette for components
   const componentColors = [
     "var(--bubble-blue)",
     "#f43f5e",
