@@ -17,6 +17,7 @@ export type Entry = Frontmatter & {
 
 export type EntryLink = {
   title: string;
+  description?: string;
   href: string;
 };
 
