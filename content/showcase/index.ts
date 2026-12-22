@@ -1,13 +1,13 @@
 import type { Entry, EntryFile } from "@/content/types";
 import { createCollection } from "@/content/createCollection";
 
-import * as dynamicIsland from "./dynamic-island/index.mdx";
+import * as lab from "./lab/index.mdx";
 
 export type { Frontmatter } from "@/content/types";
 export type ShowcaseItem = Entry;
 
 const files: Record<string, EntryFile> = {
-  "dynamic-island": dynamicIsland,
+  lab,
 };
 
 export const collection = createCollection(files, {

@@ -72,14 +72,24 @@ function updateView(view: View, text: string): View {
   return { text, letters, nextId };
 }
 
-export function TextRoll({ children }: { children: string }) {
+export function TextRoll({
+  children,
+  delay: wait = 0,
+  layout = true,
+}: {
+  children: string;
+  delay?: number;
+  layout?: boolean;
+}) {
   const reduceMotion = useReducedMotion();
   const [view, setView] = useState(() => createView(children));
   if (view.text !== children) setView(updateView(view, children));
 
   const { letters } = view;
   const transition = (delay: number) =>
-    reduceMotion ? { duration: 0 } : { duration: DURATION, ease: EASE, delay };
+    reduceMotion
+      ? { duration: 0 }
+      : { duration: DURATION, ease: EASE, delay: wait + delay };
 
   return (
     <>
@@ -88,17 +98,26 @@ export function TextRoll({ children }: { children: string }) {
         aria-hidden
         className="relative inline-flex whitespace-pre align-top"
       >
-        <AnimatePresence initial={false} mode="popLayout">
+        <AnimatePresence initial={false} mode="popLayout" custom={wait}>
           {letters.map(({ id, char, delay }, i) => (
             <motion.span
               key={id}
-              layout={reduceMotion ? false : "position"}
+              layout={layout && !reduceMotion ? "position" : false}
               initial={below}
               animate={shown}
-              exit={{
-                ...above,
-                transition: transition((SPREAD * i) / letters.length),
+              variants={{
+                gone: (wait: number) => ({
+                  ...above,
+                  transition: reduceMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: DURATION,
+                        ease: EASE,
+                        delay: wait + (SPREAD * i) / letters.length,
+                      },
+                }),
               }}
+              exit="gone"
               transition={{ ...transition(delay), layout: transition(0) }}
             >
               {char}
