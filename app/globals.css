@@ -66,3 +66,48 @@
   --ease-out: var(--curve-out);
   --ease-in-out: var(--curve-in-out);
 }
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.presents-graph) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--curve-out);
+}
+
+::view-transition-old(.presents-graph),
+::view-transition-new(.presents-graph) {
+  animation-duration: 0.4s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(.presents-content) {
+  animation: presents-leave 0.2s ease-out both;
+}
+
+::view-transition-new(.presents-content) {
+  animation: presents-arrive 0.5s var(--curve-out) 0.2s both;
+}
+
+@keyframes presents-leave {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@keyframes presents-arrive {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
