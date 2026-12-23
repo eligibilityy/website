@@ -21,9 +21,10 @@ export function Dial({ label, onValueChange, ...range }: DialProps) {
       className="flex min-h-8 items-center gap-2.5"
     >
       <Slider.Label>{label}</Slider.Label>
-      <Slider.Control className="flex h-6 w-[130px] cursor-pointer touch-none items-center select-none">
-        <Slider.Track className="h-px w-full bg-(--ink)">
-          <Slider.Thumb className="size-3.5 bg-(--ink) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-(--ink)" />
+      <Slider.Control className="flex h-6 w-[140px] cursor-pointer touch-none items-center select-none">
+        <Slider.Track className="h-1 w-full rounded-full bg-(--ink)/20">
+          <Slider.Indicator className="rounded-full bg-(--ink)" />
+          <Slider.Thumb className="h-5 w-1.5 rounded-[3px] bg-(--ink) shadow-[0_0_0_3px_var(--paper)] transition-[scale] duration-150 ease-out data-dragging:scale-y-115 motion-reduce:transition-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-(--ink)" />
         </Slider.Track>
       </Slider.Control>
       <Slider.Value className="min-w-[2.2em] tabular-nums" />

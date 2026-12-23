@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-
-const gap = "mb-[clamp(96px,15vw,230px)] px-(--pad)";
-const heading = "text-[17px] leading-[1.45] font-semibold";
+import { Ruled } from "./Ruled";
 
 type SectionProps = {
   id: string;
@@ -9,32 +7,31 @@ type SectionProps = {
   children: ReactNode;
 };
 
-/** A section with its title in the left column. */
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={`${gap} grid grid-cols-[minmax(0,1fr)] min-[861px]:grid-cols-[var(--col)_minmax(0,1fr)]`}
-    >
-      <h2 className={`${heading} mb-3.5 min-[861px]:mb-0`}>{title}</h2>
+    <section id={id} className="mb-[clamp(96px,15vw,230px)] px-(--pad)">
+      <h2 className="mb-[clamp(28px,3.6vw,60px)] -ml-[0.05em] text-[clamp(48px,8.4vw,160px)] leading-[1.1] font-medium">
+        <Ruled leading={1.1}>{title}</Ruled>
+      </h2>
       {children}
     </section>
   );
 }
 
-/** A section that uses the full width below its title. */
-export function WideSection({ id, title, children }: SectionProps) {
-  return (
-    <section id={id} className={gap}>
-      <h2 className={`${heading} mb-3.5 min-[861px]:mb-0`}>{title}</h2>
-      {children}
-    </section>
-  );
-}
+const proseSizes = {
+  normal: "max-w-[34em] text-[clamp(19px,1.6vw,24px)] leading-[1.36]",
+  large: "max-w-[27em] text-[clamp(21px,2.3vw,38px)] leading-[1.28]",
+};
 
-export function Prose({ children }: { children: ReactNode }) {
+export function Prose({
+  size = "normal",
+  children,
+}: {
+  size?: keyof typeof proseSizes;
+  children: ReactNode;
+}) {
   return (
-    <div className="max-w-[34em] text-[clamp(19px,1.6vw,24px)] leading-[1.36] [&>p]:text-pretty [&>p+p]:mt-[1em]">
+    <div className={`${proseSizes[size]} [&>p]:text-pretty [&>p+p]:mt-[1em]`}>
       {children}
     </div>
   );

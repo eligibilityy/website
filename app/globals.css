@@ -70,7 +70,7 @@
 html:has([data-specimen]) {
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--bar) + 12px);
+  scroll-padding-top: 12px;
   background: var(--paper);
 
   --ink: #0f1214;
@@ -78,8 +78,8 @@ html:has([data-specimen]) {
   --soft: #2b4f5d;
   --mark: #0f5f7f;
   --line: #6fabc1;
+  --fill: #ffffff;
   --pad: clamp(16px, 1.7vw, 28px);
-  --bar: 52px;
   --col: 16.5%;
 
   --gray-5: var(--line);
@@ -87,6 +87,88 @@ html:has([data-specimen]) {
 
   & body {
     background: var(--paper);
+  }
+}
+
+html:has([data-scheme="light"]) {
+  --paper: #fafafa;
+  --ink: #0f1214;
+  --soft: #565e63;
+  --mark: #1b6a8c;
+  --line: #c6ccd0;
+  --fill: #ffffff;
+}
+
+html:has([data-scheme="dark"]) {
+  color-scheme: dark;
+
+  --paper: #0f1214;
+  --ink: #eef2f4;
+  --soft: #9ba7ad;
+  --mark: #7cc4e0;
+  --line: #3b474d;
+  --fill: #0f1214;
+}
+
+html:has([data-scheme="yellow"]) {
+  --paper: #f3d649;
+  --ink: #14120a;
+  --soft: #54490f;
+  --mark: #6a5200;
+  --line: #b69c22;
+  --fill: #ffffff;
+}
+
+html:has([data-scheme="pink"]) {
+  --paper: #f5bccd;
+  --ink: #170e11;
+  --soft: #633445;
+  --mark: #8c2a50;
+  --line: #cc8099;
+  --fill: #ffffff;
+}
+
+@property --paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Set by the color button, so colors only fade when a visitor changes them */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-scheme][data-fade]) {
+    transition: 0.3s var(--curve-out);
+    transition-property: --paper, --ink, --soft, --mark, --line, --fill;
   }
 }
 

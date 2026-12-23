@@ -21,19 +21,31 @@ export function Outline({ edge, arms, handles, points }: Drawing) {
       <path
         d={points}
         strokeLinecap="square"
-        className={`${line} stroke-white [stroke-width:calc(var(--point)-1.25px)]`}
+        className={`${line} stroke-(--fill) [stroke-width:calc(var(--point)-1.25px)]`}
       />
     </>
   );
 }
 
 /** A guide line that runs past both edges of the drawing. */
-export function Guide({ x, y }: { x?: number; y?: number }) {
+export function Guide({
+  x,
+  y,
+  dashed = false,
+}: {
+  x?: number;
+  y?: number;
+  dashed?: boolean;
+}) {
   const ends =
     x === undefined
       ? { x1: -9000, x2: 20000, y1: y, y2: y }
       : { x1: x, x2: x, y1: -9000, y2: 20000 };
   return (
-    <line {...ends} className={`${line} stroke-(--mark) stroke-1 opacity-45`} />
+    <line
+      {...ends}
+      strokeDasharray={dashed ? "5 5" : undefined}
+      className={`${line} stroke-(--mark) stroke-1 opacity-45`}
+    />
   );
 }

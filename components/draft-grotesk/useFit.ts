@@ -17,9 +17,13 @@ export function useFit(ref: RefObject<HTMLElement | null>, fit: () => void) {
   }, [ref]);
 }
 
-/** Width of an element's text at a font size, which stays set afterwards. */
-export function textWidth(element: HTMLElement, fontSize: number) {
-  element.style.fontSize = `${fontSize}px`;
+/** Width of an element's text at a font size, which stays set on `sized`. */
+export function textWidth(
+  element: HTMLElement,
+  fontSize: number,
+  sized = element,
+) {
+  sized.style.fontSize = `${fontSize}px`;
   const range = document.createRange();
   range.selectNodeContents(element);
   return range.getBoundingClientRect().width;

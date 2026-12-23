@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { CheckIcon, Square2StackIcon } from "@heroicons/react/16/solid";
+import { useEffect, useRef, useState } from "react";
+import { TextRoll } from "@/components/TextRoll";
 import { Dial, dialsStyles } from "./Dial";
 import {
   CAP_HEIGHT,
@@ -15,6 +17,8 @@ import {
 } from "./font";
 import { Guide, Outline } from "./Outline";
 import { buttonStyles } from "./styles";
+import { Toggle } from "./Toggle";
+import { useWidth } from "./useWidth";
 
 const characters = Object.keys(glyphs);
 const matching = (pattern: RegExp) =>
@@ -23,7 +27,7 @@ const matching = (pattern: RegExp) =>
 const capitals = matching(/^[A-Z]$/);
 const lowercase = matching(/^[a-z]$/);
 const numbers = matching(/^[0-9¹²³¼½¾]$/);
-const accented = matching(/^[À-ÖØ-öø-ÿ]$/);
+const accented = matching(/^[À-ÖØ-öø-ÿŒœŠšŸŽž]$/);
 const grouped = new Set([...capitals, ...lowercase, ...numbers, ...accented]);
 
 const groups = [
@@ -58,7 +62,7 @@ export function GlyphInspector() {
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setSelected(character);
                   }}
-                  className="cursor-pointer text-[32px] leading-[56px] hover:bg-(--ink) hover:text-(--paper) focus-visible:-outline-offset-3 aria-pressed:bg-(--ink) aria-pressed:text-(--paper)"
+                  className="cursor-pointer rounded-[10px] text-[32px] leading-[56px] transition-colors duration-150 ease-out hover:bg-(--ink) hover:text-(--paper) focus-visible:-outline-offset-3 aria-pressed:bg-(--ink) aria-pressed:text-(--paper)"
                 >
                   {character}
                 </button>
@@ -71,8 +75,8 @@ export function GlyphInspector() {
   );
 }
 
-const BOX = 2520;
-const BASELINE = 1890;
+const BOX = 2700;
+const BASELINE = 1980;
 
 function Preview({ character }: { character: string }) {
   const [weight, setWeight] = useState(WEIGHT.min);
@@ -93,7 +97,7 @@ function Preview({ character }: { character: string }) {
   const code = character.codePointAt(0)!.toString(16).toUpperCase();
 
   return (
-    <div className="sticky top-(--bar) z-2 bg-(--paper) pb-2 min-[861px]:top-[calc(var(--bar)+8px)] min-[861px]:pb-0">
+    <div className="sticky top-0 z-2 bg-(--paper) pb-2 min-[861px]:top-3 min-[861px]:pb-0">
       <div className="relative">
         <svg
           role="img"
@@ -102,10 +106,10 @@ function Preview({ character }: { character: string }) {
           className="block aspect-16/10 max-h-[calc(100svh-230px)] w-full overflow-hidden [--point:clamp(5px,0.6vw,9px)] min-[861px]:aspect-square"
         >
           {guides.map(({ name, y }) => (
-            <Guide key={name} y={y} />
+            <Guide key={name} y={y} dashed />
           ))}
-          <Guide x={left} />
-          <Guide x={left + width} />
+          <Guide x={left} dashed />
+          <Guide x={left + width} dashed />
           {showPoints ? (
             <Outline {...drawing} />
           ) : (
@@ -141,21 +145,17 @@ function Preview({ character }: { character: string }) {
           {...OPTICAL_SIZE}
           onValueChange={setOpticalSize}
         />
-        <label className="flex min-h-8 cursor-pointer items-center gap-2.5">
-          <input
-            type="checkbox"
-            checked={showPoints}
-            onChange={(event) => setShowPoints(event.target.checked)}
-            className="size-4 accent-(--ink)"
-          />
+        <Toggle checked={showPoints} onCheckedChange={setShowPoints}>
           Show points
-        </label>
+        </Toggle>
       </div>
     </div>
   );
 }
 
 function CopyCharacter({ character }: { character: string }) {
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const width = useWidth(labelRef);
   const [result, setResult] = useState<string>();
 
   useEffect(() => {
@@ -167,7 +167,7 @@ function CopyCharacter({ character }: { character: string }) {
   return (
     <button
       type="button"
-      className={`${buttonStyles} ml-auto text-[15px]`}
+      className={`${buttonStyles} ml-auto`}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(character);
@@ -177,7 +177,19 @@ function CopyCharacter({ character }: { character: string }) {
         }
       }}
     >
-      <span aria-live="polite">{result ?? "Copy character"}</span>
+      {result === "Copied" ? (
+        <CheckIcon className="size-4" />
+      ) : (
+        <Square2StackIcon className="size-4" />
+      )}
+      <span
+        style={{ width }}
+        className="block overflow-x-clip text-left whitespace-nowrap transition-[width] duration-300 ease-out motion-reduce:transition-none"
+      >
+        <span ref={labelRef} aria-live="polite" className="inline-block">
+          <TextRoll layout={false}>{result ?? "Copy character"}</TextRoll>
+        </span>
+      </span>
     </button>
   );
 }

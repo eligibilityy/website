@@ -1,7 +1,7 @@
 import raw from "./glyphs.json";
 
-/** Values for the four drawings: text, bold text, display, bold display. */
-type Corners = [number, number, number, number];
+/** Values for the six drawings: Regular, SemiBold and Bold for text, then for display. */
+type Corners = [number, number, number, number, number, number];
 
 type Glyph = {
   /** Name in the font */
@@ -11,7 +11,7 @@ type Glyph = {
   /** Path commands: M, L, C and Z */
   s: string;
   /** Coordinates for those commands in each drawing */
-  p: [number[], number[], number[], number[]];
+  p: number[][];
 };
 
 type FontData = {
@@ -26,20 +26,25 @@ export const { glyphs, kern, size, version } = raw as unknown as FontData;
 
 export const CAP_HEIGHT = 1410;
 export const DESCENDER = -410;
-export const WEIGHT = { min: 400, max: 600 };
+export const WEIGHT = { min: 400, max: 700 };
 export const OPTICAL_SIZE = { min: 14, max: 32 };
 
 export const xHeight = (opticalSize: number) =>
   1085 - (28 * (opticalSize - 14)) / 18;
 
-/** How much each of the four drawings counts at this weight and size. */
+/** How much each of the six drawings counts at this weight and size. */
 export function mix(weight: number, opticalSize: number): Corners {
-  const bold = (weight - 400) / 200;
+  const bold = Math.max(0, (weight - 600) / 100);
+  const regular = Math.max(0, (600 - weight) / 200);
+  const semibold = 1 - bold - regular;
   const display = (opticalSize - 14) / 18;
+  const text = 1 - display;
   return [
-    (1 - bold) * (1 - display),
-    bold * (1 - display),
-    (1 - bold) * display,
+    regular * text,
+    semibold * text,
+    bold * text,
+    regular * display,
+    semibold * display,
     bold * display,
   ];
 }
