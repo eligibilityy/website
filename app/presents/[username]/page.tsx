@@ -54,7 +54,7 @@ export default async function UserPresentsPage({
             className="size-10 rounded-full bg-gray-3"
           />
           <h1 className="text-lg font-medium text-gray-12">
-            {username}’s year in presents
+            {username}&apos;s year in presents
           </h1>
         </header>
       </ContentTransition>
