@@ -5,11 +5,12 @@ import { PageTransitions } from "@/components/PageTransition";
 import { discordID } from "@/util/constants";
 
 import localFont from "next/font/local";
-import { Archivo, Noto_Sans_Tagalog } from "next/font/google";
+import { Noto_Sans_Tagalog } from "next/font/google";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
+const draftGrotesk = localFont({
+  src: "./fonts/draft-grotesk/DraftGrotesk-Variable.woff2",
+  weight: "400 700",
+  variable: "--font-draft-grotesk",
 });
 
 const commitMono = localFont({
@@ -56,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${draftGrotesk.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />

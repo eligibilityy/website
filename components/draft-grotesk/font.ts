@@ -1,16 +1,11 @@
 import raw from "./glyphs.json";
 
-/** Values for the six drawings: Regular, SemiBold and Bold for text, then for display. */
 type Corners = [number, number, number, number, number, number];
 
 type Glyph = {
-  /** Name in the font */
   n: string;
-  /** Width in each drawing */
   a: Corners;
-  /** Path commands: M, L, C and Z */
   s: string;
-  /** Coordinates for those commands in each drawing */
   p: number[][];
 };
 
@@ -21,7 +16,6 @@ type FontData = {
   version: string;
 };
 
-/** Written by `scripts/make_site_data.py` in the typeface project. */
 export const { glyphs, kern, size, version } = raw as unknown as FontData;
 
 export const CAP_HEIGHT = 1410;
@@ -32,7 +26,6 @@ export const OPTICAL_SIZE = { min: 14, max: 32 };
 export const xHeight = (opticalSize: number) =>
   1085 - (28 * (opticalSize - 14)) / 18;
 
-/** How much each of the six drawings counts at this weight and size. */
 export function mix(weight: number, opticalSize: number): Corners {
   const bold = Math.max(0, (weight - 600) / 100);
   const regular = Math.max(0, (600 - weight) / 200);
@@ -59,7 +52,6 @@ export type Drawing = {
   points: string;
 };
 
-/** Path data for one glyph, with its points and curve handles. */
 export function drawGlyph(
   { s, p }: Glyph,
   amounts: Corners,
@@ -78,7 +70,6 @@ export function drawGlyph(
     index += 2;
     return `${x} ${y}`;
   };
-  // A line this short shows only its round or square ends.
   const mark = (point: string) => `M${point}h.1`;
 
   for (const command of s) {
@@ -101,7 +92,6 @@ export function drawGlyph(
   return drawing;
 }
 
-/** Width of a word, with its kerning. */
 export function wordWidth(word: string, amounts: Corners) {
   return [...word].reduce(
     (total, _, i) => total + letterAdvance(word, i, amounts),
@@ -114,7 +104,6 @@ function letterAdvance(word: string, i: number, amounts: Corners) {
   return blend(glyphs[word[i]].a, amounts) + (pair ? blend(pair, amounts) : 0);
 }
 
-/** Every letter of a word joined into one drawing. */
 export function drawWord(word: string, amounts: Corners, baseline: number) {
   const drawing: Drawing = { edge: "", arms: "", handles: "", points: "" };
   let left = -blend(glyphs[word[0]].a, amounts) * 0.07;

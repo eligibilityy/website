@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { CAP_HEIGHT, xHeight } from "./font";
 
-/** Font units in one em, and the space above and below the baseline. */
 const EM = 2048;
 const ASCENT = 1984;
 const DESCENT = 494;
@@ -10,14 +9,11 @@ const middleToBaseline = (ASCENT - DESCENT) / 2;
 const lowercase = CAP_HEIGHT - xHeight(32);
 
 type RuledProps = {
-  /** The line height of the text inside */
   leading: number;
-  /** Draw the lowercase height too */
   hasLowercase?: boolean;
   children: ReactNode;
 };
 
-/** One line of text on guide lines that cross the whole page. */
 export function Ruled({ leading, hasLowercase = true, children }: RuledProps) {
   return (
     <span className="relative isolate block">

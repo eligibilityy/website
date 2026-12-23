@@ -1,14 +1,12 @@
 import { AnimatePresence, motion, type Transition } from "motion/react";
 import { useScrollLock } from "./useScrollLock";
 
-/** A light blur over the whole page, with stronger ones towards the island. */
 const layers = [
   { blur: 4, mask: undefined },
   { blur: 12, mask: "linear-gradient(transparent 10%, #000 60%)" },
   { blur: 32, mask: "linear-gradient(transparent 40%, #000 95%)" },
 ];
 
-/** Blurs the page and stops it from scrolling while the island is open. */
 export function IslandBackdrop({
   open,
   transition,

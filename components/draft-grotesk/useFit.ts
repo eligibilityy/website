@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, type RefObject } from "react";
 
-/** Runs `fit` when the element changes size and when the font has loaded. */
 export function useFit(ref: RefObject<HTMLElement | null>, fit: () => void) {
   const onChange = useEffectEvent(fit);
 
@@ -17,7 +16,6 @@ export function useFit(ref: RefObject<HTMLElement | null>, fit: () => void) {
   }, [ref]);
 }
 
-/** Width of an element's text at a font size, which stays set on `sized`. */
 export function textWidth(
   element: HTMLElement,
   fontSize: number,

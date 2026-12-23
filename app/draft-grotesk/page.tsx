@@ -2,7 +2,6 @@ import { ArrowDownTrayIcon } from "@heroicons/react/16/solid";
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { ColorScheme } from "@/components/draft-grotesk/ColorScheme";
 import {
@@ -25,12 +24,6 @@ import { size, version } from "@/components/draft-grotesk/font";
 import { passage } from "@/components/draft-grotesk/passage";
 import { buttonStyles } from "@/components/draft-grotesk/styles";
 import { TransitionLink } from "@/components/PageTransition";
-
-const draftGrotesk = localFont({
-  src: "../fonts/draft-grotesk/DraftGrotesk-Variable.woff2",
-  weight: "400 700",
-  variable: "--font-draft-grotesk",
-});
 
 const description =
   "Draft Grotesk is a free, open source sans serif for interfaces and headlines. It has four weights in one variable font.";
@@ -79,7 +72,7 @@ export default function DraftGroteskPage() {
   return (
     <div
       data-specimen
-      className={`${draftGrotesk.variable} bg-(--paper) font-(family-name:--font-draft-grotesk) text-[17px] leading-[1.45] text-(--ink) subpixel-antialiased overflow-x-clip`}
+      className="overflow-x-clip bg-(--paper) text-[17px] leading-[1.45] text-(--ink) subpixel-antialiased"
     >
       <ColorScheme />
       <a

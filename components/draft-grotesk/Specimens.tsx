@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { EditableText } from "./EditableText";
 import { Ruled } from "./Ruled";
 import { textWidth, useFit } from "./useFit";
@@ -55,7 +55,6 @@ function FittedWord({ style, weight, word, estimate }: Specimen) {
   const figureRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
-  // const [size, setSize] = useState<number>();
 
   function fit() {
     const text = textRef.current;
@@ -68,7 +67,6 @@ function FittedWord({ style, weight, word, estimate }: Specimen) {
     const next = Math.max(SMALLEST, Math.min(room * 0.3, wanted));
     line.style.fontSize = `${next}px`;
     if (next === SMALLEST) text.style.whiteSpace = "normal";
-    // setSize(Math.round(next));
   }
 
   useFit(figureRef, fit);
@@ -81,8 +79,6 @@ function FittedWord({ style, weight, word, estimate }: Specimen) {
     >
       <figcaption className="grid grid-cols-[1fr_1fr_1fr_auto] text-sm leading-[1.45] font-normal text-(--soft) min-[861px]:grid-cols-[var(--col)_var(--col)_1fr_auto]">
         <span>{style}</span>
-        {/* <span>{weight}</span>
-        <span className="tabular-nums">{size && `${size}px`}</span> */}
       </figcaption>
       <div ref={lineRef} style={{ fontSize: estimate }}>
         <Ruled leading={1.12}>

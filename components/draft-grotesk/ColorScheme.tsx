@@ -7,7 +7,6 @@ import { schemes } from "./schemes";
 const KEY = "draft-grotesk-color";
 const CHANGE = "draft-grotesk-color-change";
 
-/** Used when the browser blocks storage. */
 let unsaved: string | null = null;
 
 function subscribe(onChange: () => void) {
@@ -42,7 +41,6 @@ function change(id: string) {
   window.dispatchEvent(new Event(CHANGE));
 }
 
-/** Applies the saved colors before the page is first painted. */
 const applySaved = `try{var s=localStorage.getItem("${KEY}");if(s)document.querySelector("[data-scheme]").dataset.scheme=s}catch{}`;
 
 export function ColorScheme() {
@@ -63,7 +61,6 @@ export function ColorScheme() {
 
 const neverChanges = () => () => {};
 
-/** Steps to the next page color. */
 export function ColorButton({ className }: { className: string }) {
   const index = useIndex();
   const isReady = useSyncExternalStore(

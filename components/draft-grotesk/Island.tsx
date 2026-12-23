@@ -9,7 +9,6 @@ import { IslandBackdrop } from "./IslandBackdrop";
 import { sections } from "./sections";
 import { useWidth } from "./useWidth";
 
-/** Starts gently and settles slowly. Shared, so every part moves together. */
 const EASE = [0.32, 0.72, 0, 1] as const;
 const DURATION = 0.5;
 
@@ -25,7 +24,6 @@ function subscribe(onChange: () => void) {
 const topOf = (id: string) =>
   document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
 
-/** The section on screen, or null while the hero is showing. */
 function getCurrent() {
   const hero = document.getElementById("top");
   if (!hero || hero.getBoundingClientRect().bottom >= 60) return null;
@@ -40,7 +38,6 @@ function getCurrent() {
 
 const getServerCurrent = () => null;
 
-/** Names the section on screen after the hero, and opens into the full list. */
 export function Island() {
   const current = useSyncExternalStore(subscribe, getCurrent, getServerCurrent);
 
@@ -107,7 +104,6 @@ function Navigation({ current }: { current: string }) {
           }}
           className="flex h-10 shrink-0 cursor-pointer items-center justify-between rounded-[20px] pr-3 pl-4 whitespace-nowrap"
         >
-          {/* Clips a longer name while the pill grows, so it can't push the arrow */}
           <span className="flex h-full min-w-0 flex-1 items-center overflow-hidden">
             <span ref={labelRef} className="shrink-0">
               <TextRoll layout={false}>{open ? "Close" : title}</TextRoll>

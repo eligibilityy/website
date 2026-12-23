@@ -5,7 +5,6 @@ type EditableTextProps = Omit<ComponentProps<"p">, "children"> & {
   children: string;
 };
 
-/** Sample text that visitors can replace with their own. */
 export function EditableText({
   label,
   className,

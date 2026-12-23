@@ -9,7 +9,6 @@ import { useScrollLock } from "./useScrollLock";
 
 const dialog = Dialog.createHandle();
 
-/** Starts the download and opens the dialog over the page. */
 export function DownloadLink({
   className,
   children,
@@ -31,16 +30,13 @@ export function DownloadLink({
 const motionStyles =
   "transition-[opacity,scale,translate] duration-300 ease-out data-ending-style:duration-200 motion-reduce:transition-none";
 
-/** Asks for feedback once the download has started. */
 export function DownloadDialog() {
-  // Inside the page, so the dialog gets its font.
   const containerRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useScrollLock(open);
 
   return (
     <div ref={containerRef}>
-      {/* The page has its own scroll lock, because of Lenis */}
       <Dialog.Root handle={dialog} modal="trap-focus" onOpenChange={setOpen}>
         <Dialog.Portal container={containerRef}>
           <Dialog.Backdrop

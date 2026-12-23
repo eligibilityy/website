@@ -60,7 +60,8 @@
   --color-green-9: var(--green-9);
 
   --font-sans:
-    var(--font-archivo), Helvetica, Arial, var(--font-baybayin), sans-serif;
+    var(--font-draft-grotesk), Helvetica, Arial, var(--font-baybayin),
+    sans-serif;
   --font-mono: var(--font-commit-mono), ui-monospace, monospace;
 
   --ease-out: var(--curve-out);
@@ -164,7 +165,6 @@ html:has([data-scheme="pink"]) {
   initial-value: transparent;
 }
 
-/* Set by the color button, so colors only fade when a visitor changes them */
 @media (prefers-reduced-motion: no-preference) {
   html:has([data-scheme][data-fade]) {
     transition: 0.3s var(--curve-out);

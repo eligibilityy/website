@@ -12,7 +12,6 @@ const words = (
   </span>
 );
 
-/** One line with text spacing and one with headline spacing, at the same size. */
 export function SpacingComparison() {
   const boxRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);

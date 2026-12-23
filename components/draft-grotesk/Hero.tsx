@@ -19,7 +19,6 @@ import { REPO, sections } from "./sections";
 const BASELINES = [1500, 3230];
 const HEIGHT = 3290;
 
-/** Wide enough for the second word at every weight and size. */
 const WIDTH =
   Math.max(
     ...[WEIGHT.min, WEIGHT.max].flatMap((weight) =>
@@ -29,11 +28,9 @@ const WIDTH =
     ),
   ) - 160;
 
-/** Where a position falls between two edges, from 0 to 1. */
 const share = (position: number, start: number, end: number) =>
   Math.max(0, Math.min(1, (position - start) / (end - start)));
 
-/** The value a share of the way through a range. */
 const between = ({ min, max }: { min: number; max: number }, amount: number) =>
   min + (max - min) * amount;
 

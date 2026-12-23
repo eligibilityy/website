@@ -1,4 +1,3 @@
-/** Page colors, in the order the button steps through. The rest of each scheme is in globals.css. */
 export const schemes = [
   { id: "blue", name: "Blue", paper: "#a9dcee" },
   { id: "light", name: "Light", paper: "#fafafa" },

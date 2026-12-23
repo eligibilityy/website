@@ -2,7 +2,6 @@ import type { Drawing } from "./font";
 
 const line = "fill-none [vector-effect:non-scaling-stroke]";
 
-/** A glyph outline with its points and curve handles. `--point` sets their size. */
 export function Outline({ edge, arms, handles, points }: Drawing) {
   return (
     <>
@@ -27,7 +26,6 @@ export function Outline({ edge, arms, handles, points }: Drawing) {
   );
 }
 
-/** A guide line that runs past both edges of the drawing. */
 export function Guide({
   x,
   y,

@@ -1,6 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
 
-/** The element's width, or undefined until it has been measured. */
 export function useWidth(ref: RefObject<HTMLElement | null>) {
   const [width, setWidth] = useState<number>();
 

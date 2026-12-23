@@ -1,4 +1,3 @@
-/** Sections in page order. The hero links to the ones marked `main`. */
 export const sections = [
   { id: "information", title: "Information", main: true },
   { id: "alphabet", title: "Alphabet", main: false },
@@ -13,7 +12,6 @@ export const sections = [
 
 export const REPO = "https://github.com/eligibilityy/draft-grotesk";
 
-/** Always the newest release on GitHub. */
 export const DOWNLOAD = `${REPO}/releases/latest/download/DraftGrotesk.zip`;
 
 export const NEW_ISSUE = `${REPO}/issues/new`;
