@@ -67,6 +67,47 @@
   --ease-in-out: var(--curve-in-out);
 }
 
+html:has([data-specimen]) {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--bar) + 12px);
+  background: var(--paper);
+
+  --ink: #0f1214;
+  --paper: #a9dcee;
+  --soft: #2b4f5d;
+  --mark: #0f5f7f;
+  --line: #6fabc1;
+  --pad: clamp(16px, 1.7vw, 28px);
+  --bar: 52px;
+  --col: 16.5%;
+
+  --gray-5: var(--line);
+  --gray-6: var(--mark);
+
+  & body {
+    background: var(--paper);
+  }
+}
+
+@layer base {
+  [data-specimen] :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  [data-specimen] ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-specimen]) {
+    scroll-behavior: auto;
+  }
+}
+
 ::view-transition {
   pointer-events: none;
 }

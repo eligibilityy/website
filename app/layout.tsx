@@ -55,11 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />
-        <main className="mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 md:px-0 md:pt-24">
+        <main className="mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 has-data-specimen:max-w-none has-data-specimen:p-0 md:px-0 md:pt-24">
           <PageTransitions>{children}</PageTransitions>
         </main>
       </body>

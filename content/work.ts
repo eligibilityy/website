@@ -2,6 +2,11 @@ import type { EntryLink } from "@/content/types";
 
 export const work: EntryLink[] = [
   {
+    title: "Draft Grotesk",
+    description: "A typeface for apps, websites and headlines",
+    href: "/draft-grotesk",
+  },
+  {
     title: "ilao",
     description: "A small app launcher for Windows",
     href: "https://ilao.yiliya.studio",
