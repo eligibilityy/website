@@ -20,25 +20,25 @@ export const { glyphs, kern, size, version } = raw as unknown as FontData;
 
 export const CAP_HEIGHT = 1410;
 export const DESCENDER = -410;
-export const WEIGHT = { min: 400, max: 700 };
+export const WEIGHT = { min: 300, max: 900 };
 export const OPTICAL_SIZE = { min: 14, max: 32 };
 
 export const xHeight = (opticalSize: number) =>
   1085 - (28 * (opticalSize - 14)) / 18;
 
 export function mix(weight: number, opticalSize: number): Corners {
-  const bold = Math.max(0, (weight - 600) / 100);
-  const regular = Math.max(0, (600 - weight) / 200);
-  const semibold = 1 - bold - regular;
+  const light = Math.max(0, (400 - weight) / 100);
+  const black = Math.max(0, (weight - 400) / 500);
+  const regular = 1 - light - black;
   const display = (opticalSize - 14) / 18;
   const text = 1 - display;
   return [
+    light * text,
     regular * text,
-    semibold * text,
-    bold * text,
+    black * text,
+    light * display,
     regular * display,
-    semibold * display,
-    bold * display,
+    black * display,
   ];
 }
 

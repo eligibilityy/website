@@ -26,7 +26,7 @@ import { buttonStyles } from "@/components/draft-grotesk/styles";
 import { TransitionLink } from "@/components/PageTransition";
 
 const description =
-  "Draft Grotesk is a free, open source sans serif for interfaces and headlines. It has four weights in one variable font.";
+  "Draft Grotesk is a free, open source sans serif for interfaces and headlines. It has seven weights in one variable font.";
 
 export const metadata: Metadata = {
   title: { absolute: "Draft Grotesk" },
@@ -43,14 +43,17 @@ const alphabet = [
 ];
 
 const styles = [
+  { name: "Light", weight: 300 },
   { name: "Regular", weight: 400 },
   { name: "Medium", weight: 500 },
   { name: "SemiBold", weight: 600 },
   { name: "Bold", weight: 700 },
+  { name: "ExtraBold", weight: 800 },
+  { name: "Black", weight: 900 },
 ];
 
 const details = [
-  { term: "Weights", text: "Any weight from 400 to 700" },
+  { term: "Weights", text: "Any weight from 300 to 900" },
   { term: "Optical size", text: "14pt to 32pt" },
   {
     term: "File",
@@ -58,14 +61,14 @@ const details = [
   },
   {
     term: "Languages",
-    text: "Basque, Catalan, Danish, English, Estonian, Faroese, Filipino, Finnish, French, German, Icelandic, Indonesian, Irish, Italian, Malay, Norwegian, Portuguese, Spanish, Swahili and Swedish",
+    text: "Albanian, Basque, Catalan, Croatian, Czech, Danish, Dutch, English, Esperanto, Estonian, Faroese, Filipino, Finnish, French, German, Hungarian, Icelandic, Indonesian, Irish, Italian, Latvian, Lithuanian, Malay, Maltese, Northern Sami, Norwegian, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swahili, Swedish, Turkish and Welsh",
   },
 ];
 
 const fontFace = `@font-face {
   font-family: "Draft Grotesk";
   src: url("DraftGrotesk-Variable.woff2") format("woff2");
-  font-weight: 400 700;
+  font-weight: 300 900;
 }`;
 
 export default function DraftGroteskPage() {
@@ -88,8 +91,8 @@ export default function DraftGroteskPage() {
           <Prose size="normal">
             <p>
               Draft Grotesk is a typeface for apps, websites and headlines. It
-              comes in Regular, Medium, SemiBold and Bold, and the variable font
-              covers every weight in between.
+              comes in seven weights, Light to Black, and the variable font covers
+              every weight in between.
             </p>
             <p>
               Draft Grotesk takes Inter as its foundation. Now, I try to redraw

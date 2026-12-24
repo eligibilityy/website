@@ -41,6 +41,21 @@ const features: Feature[] = [
     sample: "¿QUÉ? «SÍ»",
   },
   {
+    tag: "frac",
+    name: "Fractions",
+    sample: "1/2 cup, 3/4 in",
+  },
+  {
+    tag: "sups",
+    name: "Superscript",
+    sample: "m2, cm3",
+  },
+  {
+    tag: "subs",
+    name: "Subscript",
+    sample: "H2O, CO2",
+  },
+  {
     tag: "calt",
     name: "Contextual alternates",
     sample: "(A-Z) 10:45\n3x4 -> 12",

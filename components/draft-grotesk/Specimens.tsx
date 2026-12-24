@@ -14,6 +14,12 @@ type Specimen = {
 
 const specimens: Specimen[] = [
   {
+    style: "Light",
+    weight: 300,
+    word: "Światłocień",
+    estimate: "17.5vw",
+  },
+  {
     style: "Regular",
     weight: 400,
     word: "Smörgåsbord",
@@ -36,6 +42,18 @@ const specimens: Specimen[] = [
     weight: 700,
     word: "Chefs-d’œuvre",
     estimate: "15vw",
+  },
+  {
+    style: "ExtraBold",
+    weight: 800,
+    word: "Příležitost",
+    estimate: "17.5vw",
+  },
+  {
+    style: "Black",
+    weight: 900,
+    word: "Gyönyörű",
+    estimate: "18vw",
   },
 ];
 

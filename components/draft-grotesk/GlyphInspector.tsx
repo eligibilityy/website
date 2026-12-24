@@ -26,8 +26,8 @@ const matching = (pattern: RegExp) =>
 
 const capitals = matching(/^[A-Z]$/);
 const lowercase = matching(/^[a-z]$/);
-const numbers = matching(/^[0-9¹²³¼½¾]$/);
-const accented = matching(/^[À-ÖØ-öø-ÿŒœŠšŸŽž]$/);
+const numbers = matching(/^[0-9¹²³¼½¾⁰⁴-⁹₀-₉⅓-⅞]$/);
+const accented = matching(/^[À-ÖØ-öø-ſǦǧȘ-țẀ-ẅẞỲỳ]$/);
 const grouped = new Set([...capitals, ...lowercase, ...numbers, ...accented]);
 
 const groups = [
@@ -79,7 +79,7 @@ const BOX = 2700;
 const BASELINE = 1980;
 
 function Preview({ character }: { character: string }) {
-  const [weight, setWeight] = useState(WEIGHT.min);
+  const [weight, setWeight] = useState(400);
   const [opticalSize, setOpticalSize] = useState(OPTICAL_SIZE.max);
   const [showPoints, setShowPoints] = useState(true);
 
