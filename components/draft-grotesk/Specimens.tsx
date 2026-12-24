@@ -8,6 +8,7 @@ import { textWidth, useFit } from "./useFit";
 type Specimen = {
   style: string;
   weight: number;
+  italic?: boolean;
   word: string;
   estimate: string;
 };
@@ -24,6 +25,13 @@ const specimens: Specimen[] = [
     weight: 400,
     word: "Smörgåsbord",
     estimate: "17.3vw",
+  },
+  {
+    style: "Regular Italic",
+    weight: 400,
+    italic: true,
+    word: "Affogato al caffè",
+    estimate: "13.3vw",
   },
   {
     style: "Medium",
@@ -50,6 +58,13 @@ const specimens: Specimen[] = [
     estimate: "17.5vw",
   },
   {
+    style: "ExtraBold Italic",
+    weight: 800,
+    italic: true,
+    word: "Handgemaakt",
+    estimate: "14.6vw",
+  },
+  {
     style: "Black",
     weight: 900,
     word: "Gyönyörű",
@@ -69,7 +84,13 @@ export function Specimens() {
   );
 }
 
-function FittedWord({ style, weight, word, estimate }: Specimen) {
+function FittedWord({
+  style,
+  weight,
+  italic = false,
+  word,
+  estimate,
+}: Specimen) {
   const figureRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -98,7 +119,11 @@ function FittedWord({ style, weight, word, estimate }: Specimen) {
       <figcaption className="grid grid-cols-[1fr_1fr_1fr_auto] text-sm leading-[1.45] font-normal text-(--soft) min-[861px]:grid-cols-[var(--col)_var(--col)_1fr_auto]">
         <span>{style}</span>
       </figcaption>
-      <div ref={lineRef} style={{ fontSize: estimate }}>
+      <div
+        ref={lineRef}
+        style={{ fontSize: estimate }}
+        className={italic ? "italic" : undefined}
+      >
         <Ruled leading={1.12}>
           <EditableText
             ref={textRef}

@@ -178,6 +178,10 @@ html:has([data-scheme="pink"]) {
     outline-offset: 3px;
   }
 
+  [data-specimen] .italic {
+    font-family: var(--font-draft-grotesk-italic), var(--font-sans);
+  }
+
   [data-specimen] ::selection {
     background: var(--ink);
     color: var(--paper);

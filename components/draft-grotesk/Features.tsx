@@ -36,6 +36,21 @@ const features: Feature[] = [
     sample: "1,117.10\n4,809.65",
   },
   {
+    tag: "zero",
+    name: "Slashed zero",
+    sample: "Room 100, 0O",
+  },
+  {
+    tag: "ss05",
+    name: "Circled numbers and arrows",
+    sample: "1 2 3 → ↗",
+  },
+  {
+    tag: "ss06",
+    name: "Solid circled numbers and arrows",
+    sample: "1 2 3 → ↗",
+  },
+  {
     tag: "case",
     name: "Capital punctuation",
     sample: "¿QUÉ? «SÍ»",

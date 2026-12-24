@@ -20,13 +20,14 @@ import { ReadingSample } from "@/components/draft-grotesk/ReadingSample";
 import { Prose, Section } from "@/components/draft-grotesk/Section";
 import { Ruled } from "@/components/draft-grotesk/Ruled";
 import { Specimens } from "@/components/draft-grotesk/Specimens";
-import { size, version } from "@/components/draft-grotesk/font";
+import { italicSize, size, version } from "@/components/draft-grotesk/font";
+import { ItalicScope } from "@/components/draft-grotesk/ItalicScope";
 import { passage } from "@/components/draft-grotesk/passage";
 import { buttonStyles } from "@/components/draft-grotesk/styles";
 import { TransitionLink } from "@/components/PageTransition";
 
 const description =
-  "Draft Grotesk is a free, open source sans serif for interfaces and headlines. It has seven weights in one variable font.";
+  "Draft Grotesk is a free, open source sans serif for interfaces and headlines. It has seven weights, each with an italic.";
 
 export const metadata: Metadata = {
   title: { absolute: "Draft Grotesk" },
@@ -42,6 +43,8 @@ const alphabet = [
   "0123456789",
 ];
 
+const italicLines = ["abcdefghijklm", "nopqrstuvwxyz"];
+
 const styles = [
   { name: "Light", weight: 300 },
   { name: "Regular", weight: 400 },
@@ -53,11 +56,15 @@ const styles = [
 ];
 
 const details = [
-  { term: "Weights", text: "Any weight from 300 to 900" },
+  { term: "Weights", text: "Any weight from 300 to 900, upright and italic" },
   { term: "Optical size", text: "14pt to 32pt" },
   {
     term: "File",
-    text: `One ${size} KB variable font, or separate files for each style`,
+    text: `Two variable fonts, ${size} KB upright and ${italicSize} KB italic, or separate files for each style`,
+  },
+  {
+    term: "Symbols",
+    text: "Arrows, circled numbers, maths signs, currencies and pictograms",
   },
   {
     term: "Languages",
@@ -69,6 +76,13 @@ const fontFace = `@font-face {
   font-family: "Draft Grotesk";
   src: url("DraftGrotesk-Variable.woff2") format("woff2");
   font-weight: 300 900;
+}
+
+@font-face {
+  font-family: "Draft Grotesk";
+  src: url("DraftGrotesk-Italic-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
 }`;
 
 export default function DraftGroteskPage() {
@@ -91,8 +105,8 @@ export default function DraftGroteskPage() {
           <Prose size="normal">
             <p>
               Draft Grotesk is a typeface for apps, websites and headlines. It
-              comes in seven weights, Light to Black, and the variable font covers
-              every weight in between.
+              comes in seven weights, Light to Black, each with an italic, and the
+              variable fonts cover every weight in between.
             </p>
             <p>
               Draft Grotesk takes Inter as its foundation. Now, I try to redraw
@@ -146,46 +160,65 @@ export default function DraftGroteskPage() {
         </p>
       </section>
 
-      <Section id="features" title="Features">
-        <Features />
-      </Section>
-
-      <Section id="specimens" title="Specimens">
-        <p className="text-(--soft)">Click any sample to type your own.</p>
-        <Specimens />
-      </Section>
-
-      <Section id="text" title="Text">
-        <ReadingSample>
-          {passage.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </ReadingSample>
-        <p className="mt-2.5 text-(--soft)">
-          From{" "}
-          <InlineLink href="https://www.gutenberg.org/ebooks/57900">
-            Lighthouses and Lightships
-          </InlineLink>{" "}
-          by W. H. Davenport Adams, 1870.
-        </p>
-      </Section>
-
-      <Section id="optical" title="Optical size">
-        <div>
+      <ItalicScope>
+        <Section id="italic" title="Italic" italic>
           <Prose>
             <p>
-              Between sizes 14 and 32, the letters move closer together and the
-              strokes get slightly thinner. The browser does this for you.
+              The italic is more than the upright letters leaning over. It leans
+              10 degrees, and letters like a, f and y have their own handwritten
+              shapes.
             </p>
           </Prose>
-          <SpacingComparison />
-          <SizeSamples />
-        </div>
-      </Section>
+          <p className="mt-[clamp(48px,6vw,96px)] -ml-[0.05em] text-[10.6vw] leading-[1.04] whitespace-nowrap italic min-[861px]:text-[11.2vw]">
+            {italicLines.map((line) => (
+              <Ruled key={line} leading={1.04}>
+                {line}
+              </Ruled>
+            ))}
+          </p>
+        </Section>
 
-      <Section id="glyphs" title="Glyphs">
-        <GlyphInspector />
-      </Section>
+        <Section id="features" title="Features">
+          <Features />
+        </Section>
+
+        <Section id="specimens" title="Specimens">
+          <p className="text-(--soft)">Click any sample to type your own.</p>
+          <Specimens />
+        </Section>
+
+        <Section id="text" title="Text">
+          <ReadingSample>
+            {passage.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </ReadingSample>
+          <p className="mt-2.5 text-(--soft)">
+            From{" "}
+            <InlineLink href="https://www.gutenberg.org/ebooks/57900">
+              Lighthouses and Lightships
+            </InlineLink>{" "}
+            by W. H. Davenport Adams, 1870.
+          </p>
+        </Section>
+
+        <Section id="optical" title="Optical size">
+          <div>
+            <Prose>
+              <p>
+                Between sizes 14 and 32, the letters move closer together and the
+                strokes get slightly thinner. The browser does this for you.
+              </p>
+            </Prose>
+            <SpacingComparison />
+            <SizeSamples />
+          </div>
+        </Section>
+
+        <Section id="glyphs" title="Glyphs">
+          <GlyphInspector />
+        </Section>
+      </ItalicScope>
 
       <Section id="use" title="Use">
         <div>

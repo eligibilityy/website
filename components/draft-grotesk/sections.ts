@@ -1,6 +1,7 @@
 export const sections = [
   { id: "information", title: "Information", main: true },
   { id: "alphabet", title: "Alphabet", main: false },
+  { id: "italic", title: "Italic", main: true },
   { id: "features", title: "Features", main: true },
   { id: "specimens", title: "Specimens", main: true },
   { id: "text", title: "Text", main: true },

@@ -1,9 +1,8 @@
-import raw from "./glyphs.json";
+import raw from "./font.json";
 
 type Corners = [number, number, number, number, number, number];
 
-type Glyph = {
-  n: string;
+export type Glyph = {
   a: Corners;
   s: string;
   p: number[][];
@@ -11,12 +10,14 @@ type Glyph = {
 
 type FontData = {
   glyphs: Record<string, Glyph>;
+  names: Record<string, string>;
   kern: Record<string, Corners>;
   size: number;
+  italicSize: number;
   version: string;
 };
 
-export const { glyphs, kern, size, version } = raw as unknown as FontData;
+export const { glyphs, names, kern, size, italicSize, version } = raw as unknown as FontData;
 
 export const CAP_HEIGHT = 1410;
 export const DESCENDER = -410;
