@@ -60,7 +60,8 @@
   --color-green-9: var(--green-9);
 
   --font-sans:
-    var(--font-draft-grotesk-extended), var(--font-draft-grotesk), Helvetica,
+    var(--font-draft-grotesk-extended), var(--font-draft-grotesk-cyrillic),
+    var(--font-draft-grotesk), Helvetica,
     Arial, var(--font-baybayin), sans-serif;
   --font-mono: var(--font-commit-mono), ui-monospace, monospace;
 
@@ -180,6 +181,10 @@ html:has([data-scheme="pink"]) {
 
   [data-specimen] .italic {
     font-family: var(--font-draft-grotesk-italic), var(--font-sans);
+  }
+
+  [data-specimen] .small-caps-sample {
+    font-family: var(--font-draft-grotesk-small-caps), var(--font-sans);
   }
 
   [data-specimen] ::selection {

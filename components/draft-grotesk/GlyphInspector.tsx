@@ -34,7 +34,8 @@ const matching = (pattern: RegExp) =>
 const capitals = matching(/^[A-Z]$/);
 const lowercase = matching(/^[a-z]$/);
 const numbers = matching(/^[0-9¹²³¼½¾⁰⁴-⁹₀-₉⅓-⅞]$/);
-const accented = matching(/^[À-ÖØ-öø-ſǦǧȘ-țẀ-ẅẞỲỳ]$/);
+const accented = matching(/^[À-ÖØ-öø-ſƠơƯưǦǧȘ-țẀ-ẅẞẠ-ỹ]$/);
+const cyrillic = matching(/^[Ѐ-ԯ]$/);
 const circled = matching(/^[①-⑩⓪⓿❶-❿ⓘ]$/);
 const arrows = matching(/^[←-⇿⤀-⥿]$/);
 const pictograms = matching(/^[⌂⌕⌘⌥⌃⌫⎋⏎⏏⏭⏮⏴-⏺■-➿]$/).filter(
@@ -45,6 +46,7 @@ const grouped = new Set([
   ...lowercase,
   ...numbers,
   ...accented,
+  ...cyrillic,
   ...circled,
   ...arrows,
   ...pictograms,
@@ -62,6 +64,7 @@ const groups = [
   { name: "Circled numbers", characters: circled },
   { name: "Pictograms", characters: pictograms },
   { name: "Accented letters", characters: accented },
+  { name: "Cyrillic", characters: cyrillic },
 ];
 
 export function GlyphInspector() {

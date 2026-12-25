@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { smallCapsFont } from "./smallCaps";
 import { Toggle } from "./Toggle";
+import { useNear } from "./useNear";
 
 type Feature = {
   tag: string;
   name: string;
   sample: string;
+  smallCaps?: boolean;
 };
 
 const features: Feature[] = [
@@ -51,6 +54,28 @@ const features: Feature[] = [
     sample: "1 2 3 → ↗",
   },
   {
+    tag: "ss07",
+    name: "Slanted R",
+    sample: "River Road",
+  },
+  {
+    tag: "ss08",
+    name: "Stroke accents",
+    sample: "Łąka, garçon",
+  },
+  {
+    tag: "smcp",
+    name: "Small capitals",
+    sample: "Quay & Vault",
+    smallCaps: true,
+  },
+  {
+    tag: "c2sc",
+    name: "Capitals to small capitals",
+    sample: "NASA 2026",
+    smallCaps: true,
+  },
+  {
     tag: "case",
     name: "Capital punctuation",
     sample: "¿QUÉ? «SÍ»",
@@ -83,8 +108,14 @@ const features: Feature[] = [
 ];
 
 export function Features() {
+  const ref = useRef<HTMLDivElement>(null);
+  const near = useNear(ref);
+
   return (
-    <div className="grid gap-x-7 gap-y-[clamp(40px,5vw,80px)] min-[861px]:grid-cols-2">
+    <div
+      ref={ref}
+      className={`grid gap-x-7 gap-y-[clamp(40px,5vw,80px)] min-[861px]:grid-cols-2 ${near ? smallCapsFont.variable : ""}`}
+    >
       {features.map((feature) => (
         <FeatureSample key={feature.tag} {...feature} />
       ))}
@@ -92,7 +123,7 @@ export function Features() {
   );
 }
 
-function FeatureSample({ tag, name, sample }: Feature) {
+function FeatureSample({ tag, name, sample, smallCaps }: Feature) {
   const [on, setOn] = useState(true);
 
   return (
@@ -103,7 +134,7 @@ function FeatureSample({ tag, name, sample }: Feature) {
       </Toggle>
       <p
         style={{ fontFeatureSettings: `"${tag}" ${on ? 1 : 0}` }}
-        className="-ml-[0.03em] text-[clamp(40px,6vw,104px)] leading-[1.15] whitespace-pre"
+        className={`-ml-[0.03em] text-[clamp(40px,6vw,104px)] leading-[1.15] whitespace-pre ${smallCaps ? "small-caps-sample" : ""}`}
       >
         {sample}
       </p>

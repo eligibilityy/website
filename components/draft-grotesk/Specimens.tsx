@@ -40,10 +40,24 @@ const specimens: Specimen[] = [
     estimate: "15.2vw",
   },
   {
+    style: "Medium Italic",
+    weight: 500,
+    italic: true,
+    word: "Космонавт",
+    estimate: "16.5vw",
+  },
+  {
     style: "SemiBold",
     weight: 600,
     word: "Typographer",
     estimate: "17.2vw",
+  },
+  {
+    style: "SemiBold Italic",
+    weight: 600,
+    italic: true,
+    word: "Cà phê sữa đá",
+    estimate: "14.5vw",
   },
   {
     style: "Bold",
