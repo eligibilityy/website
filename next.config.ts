@@ -44,7 +44,13 @@ const withMDX = createMDX({
     ],
     remarkRehypeOptions: { footnoteLabel: "Sources" },
     rehypePlugins: [
-      ["rehype-pretty-code", { theme: vercodeDark, keepBackground: false }],
+      [
+        "rehype-pretty-code",
+        {
+          theme: { light: "github-light", dark: vercodeDark },
+          keepBackground: false,
+        },
+      ],
     ],
   },
 });

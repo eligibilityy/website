@@ -45,7 +45,7 @@ export function UsernameForm() {
           aria-invalid={error}
           aria-describedby={error ? "username-error" : undefined}
           onChange={() => setError(false)}
-          className="w-full max-w-60 min-w-0 rounded-full bg-gray-3 px-4 py-1.5 text-base text-gray-12 outline-offset-2 placeholder:text-gray-9 focus-visible:outline-2 focus-visible:outline-white sm:text-sm"
+          className="w-full max-w-60 min-w-0 rounded-full bg-gray-3 px-4 py-1.5 text-base text-gray-12 outline-offset-2 placeholder:text-gray-9 focus-visible:outline-2 focus-visible:outline-gray-12 sm:text-sm"
         />
         <button
           type="submit"
@@ -56,7 +56,7 @@ export function UsernameForm() {
         </button>
       </div>
       {error && (
-        <p id="username-error" role="alert" className="text-xs text-[#ff9592]">
+        <p id="username-error" role="alert" className="text-xs text-danger">
           Enter a GitHub username using letters, numbers and hyphens
         </p>
       )}

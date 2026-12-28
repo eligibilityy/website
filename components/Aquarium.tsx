@@ -9,23 +9,23 @@ const FPS = 8;
 const STARTING_FISH = 4;
 
 const TONES = {
-  surface: "#6699ff",
-  ripple: "rgb(102 153 255 / 0.45)",
-  sand: "rgb(217 201 124 / 0.7)",
+  surface: "light-dark(#2f62d0, #6699ff)",
+  ripple: "light-dark(rgb(51 102 204 / 0.5), rgb(102 153 255 / 0.45))",
+  sand: "light-dark(rgb(150 122 20 / 0.7), rgb(217 201 124 / 0.7))",
   rock: "var(--gray-9)",
-  weed: "#78c2b3",
+  weed: "light-dark(#2b8a78, #78c2b3)",
   kelp: "var(--green-9)",
-  coral: "#ff8170",
+  coral: "light-dark(#d9432f, #ff8170)",
   castle: "var(--gray-10)",
-  flag: "#ff7ab2",
-  bubble: "rgb(107 223 255 / 0.7)",
+  flag: "light-dark(#cf3a7c, #ff7ab2)",
+  bubble: "light-dark(rgb(20 130 170 / 0.7), rgb(107 223 255 / 0.7))",
   eye: "var(--gray-12)",
-  orange: "#ffa14f",
-  pink: "#ff7ab2",
-  lavender: "#dabaff",
-  mint: "#acf2e4",
-  yellow: "#d9c97c",
-  blue: "#6699ff",
+  orange: "light-dark(#c76a10, #ffa14f)",
+  pink: "light-dark(#cf3a7c, #ff7ab2)",
+  lavender: "light-dark(#8b4fc7, #dabaff)",
+  mint: "light-dark(#14907a, #acf2e4)",
+  yellow: "light-dark(#8f7a12, #d9c97c)",
+  blue: "light-dark(#2f62d0, #6699ff)",
 };
 
 type Tone = keyof typeof TONES;

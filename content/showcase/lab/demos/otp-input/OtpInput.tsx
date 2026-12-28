@@ -23,14 +23,14 @@ const ringX = (index: number) =>
   `calc(${index * 100}% + ${index * CELL_GAP}px)`;
 
 const BORDER = {
-  idle: "#606060",
-  accent: "#ffffff",
+  idle: "var(--gray-8)",
+  accent: "var(--gray-12)",
   error: "#e5484d",
-  cell: "#3a3a3a",
+  cell: "var(--gray-6)",
 };
 
 const LINK =
-  "rounded-sm font-medium text-white outline-offset-4 transition-colors duration-150 ease-out hover:text-gray-11 focus-visible:outline-2 focus-visible:outline-white";
+  "rounded-sm font-medium text-gray-12 outline-offset-4 transition-colors duration-150 ease-out hover:text-gray-11 focus-visible:outline-2 focus-visible:outline-gray-12";
 
 type Status = "typing" | "checking" | "error" | "verified";
 type State = { status: Status; value: string; resent: boolean };
@@ -127,7 +127,7 @@ export function OtpInput() {
               </p>
               <PhoneCheckIcon
                 checked={verified}
-                className="size-6 text-white"
+                className="size-6 text-gray-12"
               />
             </div>
 
@@ -173,21 +173,23 @@ export function OtpInput() {
                   </div>
                   <motion.span
                     className={`absolute top-0 left-0 ${CELL_SHAPE}`}
-                    style={{ width: CELL_WIDTH }}
-                    initial={false}
-                    animate={{
-                      x: ringX(active),
-                      opacity: locked ? 0 : 1,
+                    style={{
+                      width: CELL_WIDTH,
                       borderColor: error
                         ? BORDER.error
                         : focused
                           ? BORDER.accent
                           : BORDER.idle,
+                      transition: `border-color ${error ? 0 : 0.15}s ease-out`,
+                    }}
+                    initial={false}
+                    animate={{
+                      x: ringX(active),
+                      opacity: locked ? 0 : 1,
                     }}
                     transition={{
                       x: error ? ringSweep : ringSpring,
                       opacity: { duration: 0.1 },
-                      borderColor: { duration: error ? 0 : 0.15 },
                     }}
                   />
                 </div>
@@ -234,7 +236,7 @@ export function OtpInput() {
                           <motion.p
                             key="error"
                             id={`${id}-error`}
-                            className="text-[#ff9592]"
+                            className="text-danger"
                             {...swap}
                           >
                             {ERROR}
@@ -300,7 +302,7 @@ function Spinner() {
       strokeWidth={2.5}
       strokeLinecap="round"
       aria-hidden
-      className="size-5 animate-spin text-white [animation-duration:0.7s]"
+      className="size-5 animate-spin text-gray-12 [animation-duration:0.7s]"
     >
       <circle cx="10" cy="10" r="8" opacity={0.25} />
       <path d="M10 2a8 8 0 0 1 8 8" />
@@ -320,10 +322,11 @@ function Cell({
   delay: number;
 }) {
   return (
-    <motion.span
-      initial={false}
-      animate={{ borderColor: lit ? BORDER.accent : BORDER.cell }}
-      transition={{ duration: 0.2, delay }}
+    <span
+      style={{
+        borderColor: lit ? BORDER.accent : BORDER.cell,
+        transition: `border-color 0.2s ease-out ${delay}s`,
+      }}
       className={`relative text-base tabular-nums ${CELL_SHAPE}`}
     >
       <motion.span
@@ -341,6 +344,6 @@ function Cell({
       >
         <TextRoll delay={delay}>{char ?? EMPTY}</TextRoll>
       </span>
-    </motion.span>
+    </span>
   );
 }

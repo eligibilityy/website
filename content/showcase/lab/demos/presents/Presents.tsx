@@ -203,7 +203,7 @@ export function Presents({
                 setActive((current) => current ?? days.length - 1);
             }}
             onBlur={() => setActive(null)}
-            className="overflow-x-auto overflow-y-hidden rounded-sm outline-offset-4 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-white [&::-webkit-scrollbar]:hidden"
+            className="overflow-x-auto overflow-y-hidden rounded-sm outline-offset-4 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-gray-12 [&::-webkit-scrollbar]:hidden"
           >
             <svg
               aria-hidden

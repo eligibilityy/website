@@ -46,7 +46,7 @@ export function PresentCard({ day, x, y }: { day: Day; x: number; y: number }) {
       <div className="absolute bottom-0 left-0 -translate-x-1/2">
         <motion.div
           {...card}
-          className="origin-bottom rounded-xl border border-gray-5 bg-gray-2 px-3 py-2 text-center shadow-lg shadow-black/40"
+          className="origin-bottom rounded-xl border border-gray-5 bg-gray-2 px-3 py-2 text-center shadow-lg shadow-black/10 dark:shadow-black/40"
           style={{ width: CARD_WIDTH }}
         >
           <motion.div

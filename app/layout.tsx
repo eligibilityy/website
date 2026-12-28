@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { LanyardKeepAlive } from "@/components/presence/LanyardKeepAlive";
 import { PageTransitions } from "@/components/PageTransition";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { themeScript } from "@/lib/theme";
 import { discordID } from "@/util/constants";
 
 import localFont from "next/font/local";
@@ -87,11 +89,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${draftGrotesk.variable} ${draftGroteskExtended.variable} ${draftGroteskCyrillic.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="bg-background text-sm leading-relaxed text-gray-11 min-h-full flex flex-col">
         <LanyardKeepAlive discordID={discordID} />
-        <main className="mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 has-data-specimen:max-w-none has-data-specimen:p-0 md:px-0 md:pt-24">
+        <main className="relative mx-auto flex w-full max-w-content flex-col gap-12 px-6 pt-16 pb-24 has-data-specimen:max-w-none has-data-specimen:p-0 md:px-0 md:pt-24">
+          <ThemeToggle />
           <PageTransitions>{children}</PageTransitions>
         </main>
       </body>

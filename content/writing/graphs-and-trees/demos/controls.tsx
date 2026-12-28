@@ -107,7 +107,7 @@ export function ArtistCombobox({
 
       <Combobox.Portal>
         <Combobox.Positioner sideOffset={4} className="z-50 outline-none">
-          <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-gray-4 bg-gray-1 p-1 text-sm shadow-lg shadow-black/40 transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity">
+          <Combobox.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-gray-4 bg-gray-1 p-1 text-sm shadow-lg shadow-black/10 dark:shadow-black/40 transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-opacity">
             <Combobox.Empty>
               <div className="px-2 py-3 text-gray-9">No artists match.</div>
             </Combobox.Empty>
