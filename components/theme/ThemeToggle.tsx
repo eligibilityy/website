@@ -44,7 +44,7 @@ export function ThemeToggle() {
       onPointerEnter={warmUp}
       onFocus={warmUp}
       onClick={toggle}
-      className="absolute top-16 right-6 z-20 -mt-[7px] -mr-2.5 grid size-9 place-items-center rounded-full text-gray-9 outline-offset-2 transition-colors duration-150 ease-out hover:bg-gray-3 hover:text-gray-12 focus-visible:outline-2 focus-visible:outline-gray-12 md:top-24 md:right-0 [html:has([data-specimen])_&]:hidden"
+      className="absolute top-16 right-6 z-20 -mt-[5px] -mr-2.5 grid size-9 place-items-center rounded-full text-gray-9 outline-offset-2 transition-colors duration-150 ease-out hover:bg-gray-3 hover:text-gray-12 focus-visible:outline-2 focus-visible:outline-gray-12 md:top-24 md:right-0 [html:has([data-specimen])_&]:hidden"
     >
       <SunIcon className="hidden size-4 dark:block" />
       <MoonIcon className="size-4 dark:hidden" />

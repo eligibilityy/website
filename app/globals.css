@@ -8,6 +8,10 @@
 
 :root {
   color-scheme: light;
+  --font-site:
+    var(--font-soft-more), var(--font-liya-grotesk-cyrillic),
+    var(--font-soft-main);
+  --prose: color-mix(in oklab, var(--gray-12) 35%, var(--gray-11));
   --bubble-blue: #007aff;
   --curve-out: cubic-bezier(0.23, 1, 0.32, 1);
   --curve-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -81,19 +85,28 @@
 
   --color-green-9: var(--green-9);
   --color-danger: var(--danger);
+  --color-prose: var(--prose);
 
   --font-sans:
-    var(--font-draft-grotesk-extended), var(--font-draft-grotesk-cyrillic),
-    var(--font-draft-grotesk), Helvetica,
-    Arial, var(--font-baybayin), sans-serif;
-  --font-mono: var(--font-commit-mono), ui-monospace, monospace;
+    var(--font-site), Helvetica, Arial, var(--font-baybayin), sans-serif;
+  --font-mono: var(--font-liya-mono), ui-monospace, monospace;
+  --font-mono--font-feature-settings: normal;
 
   --ease-out: var(--curve-out);
   --ease-in-out: var(--curve-in-out);
 }
 
+html:not(:has([data-specimen])) {
+  --text-xs: 14px;
+  --text-sm: 16px;
+  font-feature-settings: "ss07", "ss10", "ss11", "ss14";
+}
+
 html:has([data-specimen]) {
   color-scheme: light;
+  --font-site:
+    var(--font-draft-grotesk-extended), var(--font-draft-grotesk-cyrillic),
+    var(--font-draft-grotesk);
   scroll-behavior: smooth;
   scroll-padding-top: 12px;
   background: var(--paper);

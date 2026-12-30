@@ -39,7 +39,7 @@ export default function Home() {
             <h1 className="font-medium text-gray-12">Elijah Panique</h1>
             <LocalTime />
           </div>
-          <p>
+          <p className="text-pretty text-prose">
             I&apos;m a first-year CS student at De La Salle Lipa and the
             first-year representative for the Junior Philippine Computer Society
             chapter there. I build things I hope other people enjoy.

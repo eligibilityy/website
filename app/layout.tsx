@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanyardKeepAlive } from "@/components/presence/LanyardKeepAlive";
+import { liyaSoft } from "@/components/liya-soft/typeface";
 import { PageTransitions } from "@/components/PageTransition";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { themeScript } from "@/lib/theme";
@@ -13,6 +14,7 @@ const draftGrotesk = localFont({
   src: "./fonts/draft-grotesk/DraftGrotesk-Variable.woff2",
   weight: "300 900",
   variable: "--font-draft-grotesk",
+  preload: false,
 });
 
 const draftGroteskExtended = localFont({
@@ -45,30 +47,45 @@ const draftGroteskCyrillic = localFont({
   ],
 });
 
-const commitMono = localFont({
+const liyaGroteskCyrillic = localFont({
+  src: "./fonts/liya-grotesk/LiyaGrotesk-Cyrillic.woff2",
+  weight: "300 900",
+  variable: "--font-liya-grotesk-cyrillic",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0400-045F, U+0490-0493, U+0496-049B, U+04A0-04A3, U+04AA-04AB, U+04AE-04B3, U+04B6-04B7, U+04BA-04BB, U+04D8-04D9, U+04E2-04E3, U+04E8-04E9, U+04EE-04EF",
+    },
+  ],
+});
+
+const liyaMono = localFont({
   src: [
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Regular.otf",
+      path: "./fonts/liya-mono/LiyaMonoSoft-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Italic.otf",
+      path: "./fonts/liya-mono/LiyaMonoSoft-Italic.woff2",
       weight: "400",
       style: "italic",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Regular.otf",
+      path: "./fonts/liya-mono/LiyaMonoSoft-Bold.woff2",
       weight: "700",
       style: "normal",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Italic.otf",
+      path: "./fonts/liya-mono/LiyaMonoSoft-BoldItalic.woff2",
       weight: "700",
       style: "italic",
     },
   ],
-  variable: "--font-commit-mono",
+  variable: "--font-liya-mono",
 });
 
 const baybayin = Noto_Sans_Tagalog({
@@ -90,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${draftGrotesk.variable} ${draftGroteskExtended.variable} ${draftGroteskCyrillic.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${liyaSoft} ${liyaGroteskCyrillic.variable} ${draftGrotesk.variable} ${draftGroteskExtended.variable} ${draftGroteskCyrillic.variable} ${liyaMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

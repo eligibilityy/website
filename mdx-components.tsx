@@ -7,7 +7,7 @@ const components: MDXComponents = {
     <h2 {...props} className="mt-6 text-lg font-medium text-gray-12" />
   ),
   h3: (props) => <h3 {...props} className="mt-4 font-medium text-gray-12" />,
-  p: (props) => <p {...props} className="tracking-normal" />,
+  p: (props) => <p {...props} className="tracking-normal text-prose in-[sub,figcaption]:text-inherit" />,
   code: (props) => (
     <code
       {...props}
@@ -21,10 +21,10 @@ const components: MDXComponents = {
     />
   ),
   ul: (props) => (
-    <ul {...props} className="list-disc space-y-1 pl-5 text-gray-11" />
+    <ul {...props} className="list-disc space-y-1 pl-5 text-prose" />
   ),
   ol: (props) => (
-    <ol {...props} className="list-decimal space-y-1 pl-5 text-gray-11" />
+    <ol {...props} className="list-decimal space-y-1 pl-5 text-prose" />
   ),
   a: ({ href = "", children, ...props }) =>
     href.startsWith("#") ? (
@@ -44,7 +44,7 @@ const components: MDXComponents = {
   section: (props) => (
     <section
       {...props}
-      className="mt-6 flex flex-col gap-2 border-t border-gray-4 pt-6 text-xs text-gray-9 [&_li]:scroll-mt-24 [&_li:target]:text-gray-12 [&_ol]:text-gray-9 [&>h2]:mt-0 [&>h2]:text-gray-11"
+      className="mt-6 flex flex-col gap-2 border-t border-gray-4 pt-6 text-xs text-gray-9 [&_li]:scroll-mt-24 [&_li:target]:text-gray-12 [&_ol]:text-gray-9 [&_p]:text-inherit [&>h2]:mt-0 [&>h2]:text-gray-11"
     />
   ),
   Image,
