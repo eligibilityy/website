@@ -86,7 +86,7 @@
     var(--font-draft-grotesk-extended), var(--font-draft-grotesk-cyrillic),
     var(--font-draft-grotesk), Helvetica,
     Arial, var(--font-baybayin), sans-serif;
-  --font-mono: var(--font-commit-mono), ui-monospace, monospace;
+  --font-mono: var(--font-liya-mono), ui-monospace, monospace;
 
   --ease-out: var(--curve-out);
   --ease-in-out: var(--curve-in-out);

@@ -45,30 +45,30 @@ const draftGroteskCyrillic = localFont({
   ],
 });
 
-const commitMono = localFont({
+const liyaMono = localFont({
   src: [
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Regular.otf",
+      path: "./fonts/liya-mono/LiyaMono-Regular.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-400-Italic.otf",
+      path: "./fonts/liya-mono/LiyaMono-Italic.woff2",
       weight: "400",
       style: "italic",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Regular.otf",
+      path: "./fonts/liya-mono/LiyaMono-Bold.woff2",
       weight: "700",
       style: "normal",
     },
     {
-      path: "./fonts/commit-mono-yiliya/CommitMonoYiliya-700-Italic.otf",
+      path: "./fonts/liya-mono/LiyaMono-BoldItalic.woff2",
       weight: "700",
       style: "italic",
     },
   ],
-  variable: "--font-commit-mono",
+  variable: "--font-liya-mono",
 });
 
 const baybayin = Noto_Sans_Tagalog({
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${draftGrotesk.variable} ${draftGroteskExtended.variable} ${draftGroteskCyrillic.variable} ${commitMono.variable} ${baybayin.variable} dark h-full antialiased`}
+      className={`${draftGrotesk.variable} ${draftGroteskExtended.variable} ${draftGroteskCyrillic.variable} ${liyaMono.variable} ${baybayin.variable} dark h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
